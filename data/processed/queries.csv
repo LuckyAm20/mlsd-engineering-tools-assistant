@@ -50,3 +50,24 @@ q048,http_load,http,train,Нужен нагрузочный тест веб се
 q049,out_of_scope,other,test,Чем редактировать PDF документ?,author_scenario
 q050,out_of_scope,other,test,Нужно изменить текст внутри PDF без конвертации,author_scenario
 q051,out_of_scope,other,test,Нужна программа для исправления страниц в PDF файле,author_scenario
+q052,network_offload_config,network,validation,Нужно включить или отключить TCP segmentation offload на сетевом интерфейсе Linux,validation_scenario
+q053,network_offload_config,network,validation,Хочу изменить параметры GRO и TSO для Ethernet карты,validation_scenario
+q054,network_offload_config,network,validation,Чем переключить сетевые offload функции TSO и GRO для выбранного NIC,validation_scenario
+q055,http_resume_download,http,validation,HTTP сервер поддерживает Range нужно докачать частично сохранённый файл после обрыва,validation_scenario
+q056,http_resume_download,http,validation,Хочу продолжить прерванную HTTPS загрузку с сохранённого байтового смещения,validation_scenario
+q057,http_resume_download,http,validation,Чем возобновить скачивание файла по HTTP вместо повторной передачи уже полученных байтов,validation_scenario
+q058,performance_counter_report,performance,validation,Нужна готовая сводка cycles instructions IPC и cache misses для одной Linux команды,validation_scenario
+q059,performance_counter_report,performance,validation,Чем получить встроенный отчёт аппаратных счётчиков процесса без написания tracing скрипта,validation_scenario
+q060,performance_counter_report,performance,validation,Нужен встроенный отчёт по CPU циклам инструкциям и промахам кэша за запуск программы,validation_scenario
+q061,network_firewall_rules,network,validation,Нужно настроить правила firewall Linux и разрешить входящие TCP соединения на порт 443,validation_scenario
+q062,network_firewall_rules,network,validation,Чем изменить правила пакетной фильтрации и запретить доступ к порту с выбранного IP,validation_scenario
+q063,network_firewall_rules,network,validation,Хочу добавить правило сетевого экрана которое разрешает один адрес и блокирует остальные,validation_scenario
+q064,storage_ext4_repair,storage,validation,Нужно проверить и исправить структуру повреждённой файловой системы ext4,validation_scenario
+q065,storage_ext4_repair,storage,validation,Чем восстановить повреждённые inode и записи каталогов на разделе ext4,validation_scenario
+q066,storage_ext4_repair,storage,validation,Хочу исправить логические ошибки файловой системы Linux после некорректного выключения,validation_scenario
+q067,container_rollout,other,validation,Нужно развернуть новую версию контейнерного приложения в Kubernetes без остановки сервиса,validation_scenario
+q068,container_rollout,other,validation,Чем управлять rolling update и откатом версии моего приложения в кластере Kubernetes,validation_scenario
+q069,container_rollout,other,validation,Хочу выполнить rollout контейнерного сервиса и дождаться готовности новых pod,validation_scenario
+q070,ocr_scanned_images,other,validation,Чем распознать текст на сканированных изображениях JPG и сохранить его в текстовый файл,validation_scenario
+q071,ocr_scanned_images,other,validation,Нужно извлечь печатные слова с фотографии документа в формате PNG,validation_scenario
+q072,ocr_scanned_images,other,validation,Хочу преобразовать сканы страниц из изображений в доступный для поиска текст,validation_scenario
