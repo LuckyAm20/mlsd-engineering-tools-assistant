@@ -1,5 +1,6 @@
 # uv and local environments
 .venv/
+.venv-eda/
 .uv_cache/
 
 # Python caches and tooling
@@ -8,6 +9,7 @@ __pycache__/
 .ruff_cache/
 .pytest_cache/
 .mypy_cache/
+.ipynb_checkpoints/
 
 # Local configuration/secrets
 .env

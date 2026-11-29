@@ -23,7 +23,9 @@ format = "ruff format ."
 format-check = "ruff format --check ."
 hooks-install = "pre-commit install"
 hooks = "pre-commit run --all-files"
-check = { sequence = ["lint", "format-check", "hooks"] }
+data-check = "python scripts/build_dataset.py --check"
+test = "python -m unittest discover -s tests -v"
+check = { sequence = ["lint", "format-check", "data-check", "test", "hooks"] }
 
 [tool.ruff]
 line-length = 100
