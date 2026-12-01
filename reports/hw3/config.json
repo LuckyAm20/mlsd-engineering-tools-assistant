@@ -1,0 +1,61 @@
+{
+  "baseline": "bm25_ru",
+  "candidate_k": 18,
+  "challenger": "lambdamart",
+  "counts": {
+    "families_by_split": {
+      "test": 3,
+      "train": 11,
+      "validation": 10
+    },
+    "judgments": 1296,
+    "queries": 72,
+    "queries_by_split": {
+      "test": 9,
+      "train": 33,
+      "validation": 30
+    },
+    "tools": 18
+  },
+  "cv_folds": 3,
+  "dependencies": {
+    "lightgbm": "4.6.0",
+    "nltk": "3.9.2",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.15.3"
+  },
+  "input_sha256": {
+    "data/processed/queries.csv": "f64b3d33661a1dd5ebd3fb0abde26fcc450f6198473384d023b3dfd34ad1fc84",
+    "data/processed/relevance_labels.csv": "d32a49d442e770237c44d8e18f8e3a3c6730162a146af02417c129252a414137",
+    "data/raw/tools.csv": "87c92104a77e208594ddbfd8fbc5f47a2596df2ed299848b5c216a4b4e71f1f2"
+  },
+  "pilot_candidate": "bm25_ru",
+  "profiles": {
+    "lambdamart": {
+      "cv_family_ndcg_at5": 0.8893878129306085,
+      "cv_family_recall_at3": 0.8484848484848485,
+      "name": "shallow",
+      "params": {
+        "max_depth": 2,
+        "min_child_samples": 12,
+        "n_estimators": 40,
+        "num_leaves": 4
+      }
+    },
+    "logistic": {
+      "cv_family_ndcg_at5": 0.8899019671707987,
+      "cv_family_recall_at3": 0.8636363636363636,
+      "name": "c_1",
+      "params": {
+        "C": 1.0
+      }
+    }
+  },
+  "seed": 42,
+  "served_k": 3,
+  "tau": 2.8009762145911488,
+  "test_confirmation": null,
+  "validation_promotion": false
+}
