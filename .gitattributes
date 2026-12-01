@@ -10,3 +10,4 @@
 
 # Preserve upstream documentation and notices byte-for-byte.
 data/raw/documents/** -text -whitespace
+data/raw/hw3_documents/** -text -whitespace

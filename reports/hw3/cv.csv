@@ -1,0 +1,13 @@
+model,profile,fold,fit_families,held_families,held_family_ids,family_ndcg_at5,family_recall_at3,selected
+logistic,c_0_1,1,7,4,debug_kernel|mon_host|perf_stress|storage_iops,0.7770499741,0.7916666667,False
+logistic,c_0_1,2,7,4,debug_syscalls|http_debug|mon_alert|perf_command,0.923770642,0.875,False
+logistic,c_0_1,3,8,3,http_load|network_nic|network_packets,0.9938719952,0.9444444444,False
+logistic,c_1,1,7,4,debug_kernel|mon_host|perf_stress|storage_iops,0.7780557714,0.7916666667,True
+logistic,c_1,2,7,4,debug_syscalls|http_debug|mon_alert|perf_command,0.923770642,0.875,True
+logistic,c_1,3,8,3,http_load|network_nic|network_packets,0.9938719952,0.9444444444,True
+lambdamart,shallow,1,7,4,debug_kernel|mon_host|perf_stress|storage_iops,0.7967714753,0.7083333333,True
+lambdamart,shallow,2,7,4,debug_syscalls|http_debug|mon_alert|perf_command,0.907651775,0.9166666667,True
+lambdamart,shallow,3,8,3,http_load|network_nic|network_packets,0.9885243136,0.9444444444,True
+lambdamart,medium,1,7,4,debug_kernel|mon_host|perf_stress|storage_iops,0.7755082793,0.6666666667,False
+lambdamart,medium,2,7,4,debug_syscalls|http_debug|mon_alert|perf_command,0.8592892599,0.8333333333,False
+lambdamart,medium,3,8,3,http_load|network_nic|network_packets,0.9898653767,0.9444444444,False

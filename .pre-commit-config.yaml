@@ -1,4 +1,4 @@
-exclude: ^data/raw/documents/
+exclude: ^data/raw/(documents|hw3_documents)/
 repos:
   - repo: local
     hooks:
@@ -15,6 +15,18 @@ repos:
       - id: document-snapshots
         name: Documentation snapshot checksums
         entry: uv run --locked python scripts/fetch_documents.py
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: hw3-source-snapshots
+        name: Expanded catalog document checksums
+        entry: uv run --locked python scripts/verify_hw3_documents.py
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: hw3-expanded-data
+        name: Expanded catalog dataset consistency
+        entry: uv run --locked python scripts/build_hw3_100.py --check
         language: system
         pass_filenames: false
         always_run: true
