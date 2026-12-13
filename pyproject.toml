@@ -8,7 +8,8 @@ dependencies = []
 
 [dependency-groups]
 dev = [
-    { include-group = "hw3" },
+    { include-group = "api" },
+    "httpx2>=2.17,<3",
     "poethepoet>=0.35,<1.0",
     "pre-commit>=4.0,<5.0",
     "ruff>=0.12,<1.0",
@@ -20,6 +21,11 @@ hw3 = [
     "pandas==2.2.3",
     "scikit-learn==1.7.2",
     "scipy==1.15.3",
+]
+api = [
+    { include-group = "hw3" },
+    "fastapi>=0.165,<1",
+    "uvicorn>=0.35,<1",
 ]
 notebook = [
     "ipykernel==6.29.5",
@@ -43,6 +49,7 @@ test = "python -m unittest discover -s tests -v"
 check = { sequence = ["lint", "format-check", "data-check", "test", "hooks"] }
 hw3 = "python -m scripts.run_hw3"
 hw3-100 = "python -m scripts.run_hw3_100"
+serve = "python -m uvicorn service.app:app --host 127.0.0.1 --port 8000 --no-access-log"
 
 [tool.ruff]
 line-length = 100

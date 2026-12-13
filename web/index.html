@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f5f9">
+    <title>Подбор инженерных утилит</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">&gt;_</span>
+          <span>Engineering Tools Discovery Assistant</span>
+        </div>
+        <nav class="navigation" aria-label="Режим работы">
+          <a id="nav-search" href="#search" aria-current="page">Поиск</a>
+          <a id="nav-catalog" href="#catalog">Каталог</a>
+        </nav>
+        <div class="availability">
+          <span id="catalog-status" class="catalog-status" role="status">Проверяем каталог…</span>
+          <button id="retry-readiness" class="plain-button" type="button" hidden>Повторить проверку</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell content">
+      <div id="search-view">
+        <h1>Подбор инженерных утилит</h1>
+        <p class="intro">Опишите задачу, чтобы найти подходящие утилиты и фрагменты их официальной документации.</p>
+
+        <div class="search-panel">
+          <form id="search-form" class="search-form" action="/api/v1/search" method="post">
+            <label for="query">Инженерная задача</label>
+            <textarea id="query" name="query" rows="4" required placeholder="Например, как найти утечку памяти в программе на C++?" aria-describedby="query-length"></textarea>
+            <div class="form-actions">
+              <button id="submit-query" class="primary-button" type="submit">Найти утилиты</button>
+              <span id="query-length" class="query-length">0 / 1000</span>
+            </div>
+            <p id="search-status" class="search-status" role="status" aria-atomic="true"></p>
+          </form>
+
+          <section class="examples" aria-labelledby="examples-heading">
+            <h2 id="examples-heading">Примеры запросов</h2>
+            <ul>
+              <li><button type="button" class="example" data-query="Тест пропускной способности TCP и UDP между клиентом и сервером">Пропускная способность TCP/UDP</button></li>
+              <li><button type="button" class="example" data-query="Как проверить износ и температуру накопителя по SMART?">Состояние накопителя по SMART</button></li>
+              <li><button type="button" class="example" data-query="Как записать системные вызовы и ошибки запущенного процесса Linux по PID?">Системные вызовы процесса</button></li>
+              <li><button type="button" class="example" data-query="Как изменить текст внутри PDF без конвертации?">Редактирование PDF</button></li>
+            </ul>
+          </section>
+        </div>
+
+        <section id="results" class="results" aria-labelledby="results-heading" hidden>
+          <h2 id="results-heading" tabindex="-1">Рекомендации</h2>
+          <p class="results-help">Перед выбором сверьте возможности и ограничения утилиты с вашей задачей.</p>
+          <div id="recommendations" class="recommendations"></div>
+        </section>
+      </div>
+
+      <section id="catalog-view" aria-labelledby="catalog-heading" hidden>
+        <h1 id="catalog-heading">Каталог утилит</h1>
+        <p id="catalog-feedback" class="search-status" role="status"></p>
+        <button id="retry-catalog" class="plain-button" type="button" hidden>Загрузить ещё раз</button>
+        <ul id="catalog-tools" class="catalog-tools"></ul>
+      </section>
+      <noscript><p class="search-status">Для поиска включите JavaScript в браузере.</p></noscript>
+    </main>
+  </body>
+</html>
