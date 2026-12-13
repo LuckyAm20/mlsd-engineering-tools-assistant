@@ -48,7 +48,7 @@ class Excerpt:
     line_end: int
 
 
-def excerpt_candidates(document: str) -> Iterator[tuple[Excerpt, list[str]]]:
+def excerpt_candidates(document: str, *, max_lines: int = 4) -> Iterator[tuple[Excerpt, list[str]]]:
     lines = document.splitlines()
     buffer = []
     start = 1
@@ -59,8 +59,8 @@ def excerpt_candidates(document: str) -> Iterator[tuple[Excerpt, list[str]]]:
             buffer.append(line)
             continue
         # Split long passages at source line boundaries. A long individual line is capped.
-        for offset in range(0, len(buffer), 4):
-            passage = buffer[offset : offset + 4]
+        for offset in range(0, len(buffer), max_lines):
+            passage = buffer[offset : offset + max_lines]
             if len(passage) > 1 and re.fullmatch(r"[=~\-]{3,}", passage[-1].strip()):
                 passage.pop()
             text = "\n".join(passage)
@@ -78,15 +78,21 @@ def excerpt_candidates(document: str) -> Iterator[tuple[Excerpt, list[str]]]:
 
 
 class PassageIndex:
-    def __init__(self, content: str):
-        candidates = list(excerpt_candidates(content))
+    def __init__(
+        self, content: str, *, max_lines: int = 4, ignored_terms: frozenset[str] = frozenset()
+    ):
+        candidates = list(excerpt_candidates(content, max_lines=max_lines))
         if not candidates:
             raise ValueError("Source document has no indexable excerpt")
         self.excerpts, tokens = zip(*candidates, strict=True)
         self.index = BM25Index(list(tokens))
+        self.ignored_terms = ignored_terms
 
     def select(self, query_terms: list[str], card_terms: list[str]) -> Excerpt:
         # English card vocabulary helps select an excerpt for a Russian query.
+        if self.ignored_terms:
+            query_terms = [term for term in query_terms if term not in self.ignored_terms]
+            card_terms = [term for term in card_terms if term not in self.ignored_terms]
         query_scores = self.index.score(query_terms)
         card_scores = self.index.score(card_terms)
         best = int((query_scores + 0.25 * card_scores).argmax())
