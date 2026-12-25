@@ -1,0 +1,4 @@
+split,queries,families,answerable_queries,expert_validated_queries,noanswer_queries,proposed_queries
+train,33,11,33,33,0,0
+validation,30,10,18,30,12,0
+test,9,3,6,9,3,0

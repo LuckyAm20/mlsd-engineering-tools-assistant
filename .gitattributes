@@ -7,3 +7,6 @@
 *.lock text eol=lf
 .gitattributes text eol=lf
 .gitignore text eol=lf
+
+# Preserve upstream documentation and notices byte-for-byte.
+data/raw/documents/** -text -whitespace

@@ -1,0 +1,73 @@
+query_id,family_id,split,query_text,review_status,content_terms,coverage_ru,coverage_bilingual,best_relevant_coverage,coverage_document
+q001,storage_iops,train,Как измерить IOPS SSD случайными чтениями?,author_domain_expert,5,0.4,0.4,0.2,0.0
+q002,storage_iops,train,Хочу сравнить задержку операций записи на диске под нагрузкой,author_domain_expert,8,0.125,0.125,0.125,0.0
+q003,storage_iops,train,Нужен генератор разных профилей дискового IO для бенчмарка,author_domain_expert,7,0.14285714285714285,0.14285714285714285,0.0,0.14285714285714285
+q004,storage_health,test,Какая утилита покажет SMART ошибки и здоровье диска?,author_domain_expert,6,0.5,0.5,,0.16666666666666666
+q005,storage_health,test,Надо проверить износ и температуру накопителя,author_domain_expert,5,0.0,0.0,,0.0
+q006,storage_health,test,Как узнать о деградации SSD по его диагностическим атрибутам,author_domain_expert,6,0.3333333333333333,0.3333333333333333,,0.0
+q007,storage_nvme,validation,Как получить NVMe identify controller и список namespaces?,author_domain_expert,6,0.16666666666666666,0.3333333333333333,0.3333333333333333,0.6666666666666666
+q008,storage_nvme,validation,Нужно прочитать журнал здоровья NVMe устройства,author_domain_expert,6,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.16666666666666666
+q009,storage_nvme,validation,Хочу посмотреть служебные данные и состояние контроллера нового SSD,author_domain_expert,8,0.125,0.125,0.125,0.0
+q010,network_bandwidth,test,Как измерить TCP throughput между двумя машинами?,author_domain_expert,6,0.6666666666666666,0.8333333333333334,,0.3333333333333333
+q011,network_bandwidth,test,Нужно проверить скорость сети и UDP потери,author_domain_expert,6,0.5,0.5,,0.16666666666666666
+q012,network_bandwidth,test,Чем прогнать сетевой тест пропускной способности клиент-сервер,author_domain_expert,7,0.42857142857142855,0.42857142857142855,,0.0
+q013,network_packets,train,Чем захватить пакеты на интерфейсе с фильтром?,author_domain_expert,4,0.25,0.25,0.25,0.0
+q014,network_packets,train,Нужно увидеть содержимое сетевого трафика при проблемах TCP,author_domain_expert,7,0.2857142857142857,0.2857142857142857,0.2857142857142857,0.14285714285714285
+q015,network_packets,train,Как сохранить дамп пакетов для последующего разбора протокола,author_domain_expert,6,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.0
+q016,network_nic,train,Как посмотреть статистику ошибок сетевой карты Linux?,author_domain_expert,6,0.5,0.5,0.5,0.16666666666666666
+q017,network_nic,train,Нужно проверить скорость и duplex Ethernet интерфейса,author_domain_expert,6,0.5,0.5,0.5,0.3333333333333333
+q018,network_nic,train,Сетевой линк нестабилен хочу проверить драйвер и счётчики NIC,author_domain_expert,8,0.375,0.5,0.5,0.125
+q019,debug_syscalls,train,Как посмотреть системные вызовы процесса?,author_domain_expert,4,0.5,0.5,0.25,0.0
+q020,debug_syscalls,train,Нужно понять почему программа не может открыть файл,author_domain_expert,7,0.0,0.0,0.0,0.0
+q021,debug_syscalls,train,Хочу увидеть обращения к сокетам и файлам во время запуска,author_domain_expert,7,0.2857142857142857,0.2857142857142857,0.2857142857142857,0.0
+q022,debug_kernel,train,Чем отследить kernel tracepoints и задержки вызовов через eBPF?,author_domain_expert,7,0.5714285714285714,0.7142857142857143,0.5714285714285714,0.42857142857142855
+q023,debug_kernel,train,Нужна динамическая трассировка событий ядра,author_domain_expert,5,0.8,0.8,0.8,0.0
+q024,debug_kernel,train,Хочу быстро посчитать вызовы функции ядра без пересборки программы,author_domain_expert,8,0.25,0.25,0.25,0.0
+q025,debug_cpu,validation,Как найти горячие функции и CPU bottleneck Linux процесса?,author_domain_expert,7,0.42857142857142855,0.42857142857142855,0.2857142857142857,0.2857142857142857
+q026,debug_cpu,validation,Программа тормозит хочу построить профиль вызовов CPU,author_domain_expert,7,0.2857142857142857,0.2857142857142857,0.2857142857142857,0.14285714285714285
+q027,debug_cpu,validation,Нужно понять какая часть кода больше всего нагружает процессор,author_domain_expert,8,0.0,0.0,0.0,0.0
+q028,perf_stress,train,Как создать высокую нагрузку на CPU и RAM для стресс теста?,author_domain_expert,7,0.14285714285714285,0.2857142857142857,0.2857142857142857,0.2857142857142857
+q029,perf_stress,train,Нужно проверить стабильность сервера под интенсивной нагрузкой,author_domain_expert,7,0.14285714285714285,0.14285714285714285,0.0,0.0
+q030,perf_stress,train,Хочу воспроизвести ресурсное давление на систему,author_domain_expert,5,0.0,0.0,0.0,0.0
+q031,perf_command,train,Как сравнить скорость выполнения двух shell команд статистически?,author_domain_expert,7,0.5714285714285714,0.5714285714285714,0.42857142857142855,0.14285714285714285
+q032,perf_command,train,Хочу измерить время команды с прогревом и повторениями,author_domain_expert,6,0.16666666666666666,0.16666666666666666,0.16666666666666666,0.0
+q033,perf_command,train,Нужно найти более быстрый вариант скрипта через серию замеров,author_domain_expert,9,0.0,0.0,0.0,0.0
+q034,mon_host,train,Чем экспортировать метрики CPU памяти и диска для Prometheus?,author_domain_expert,6,0.5,0.5,0.3333333333333333,0.3333333333333333
+q035,mon_host,train,Надо получать показатели Linux хоста в формате metrics,author_domain_expert,7,0.2857142857142857,0.42857142857142855,0.42857142857142855,0.2857142857142857
+q036,mon_host,train,Ищу агент который отдаёт показатели ОС в систему мониторинга,author_domain_expert,8,0.125,0.125,0.0,0.0
+q037,mon_alert,train,Как настроить сбор временных рядов и оповещения по метрикам?,author_domain_expert,6,0.8333333333333334,0.8333333333333334,0.6666666666666666,0.0
+q038,mon_alert,train,Нужно обнаруживать превышение порога ошибок на сервисе,author_domain_expert,6,0.0,0.0,0.0,0.0
+q039,mon_alert,train,Хочу хранить метрики и запускать правила alerting,author_domain_expert,6,0.16666666666666666,0.3333333333333333,0.3333333333333333,0.16666666666666666
+q040,mon_dashboard,validation,В чём строить дашборды по метрикам Prometheus?,author_domain_expert,4,0.75,0.75,0.75,0.25
+q041,mon_dashboard,validation,Нужны графики для обзора состояния приложений,author_domain_expert,5,0.4,0.4,0.2,0.0
+q042,mon_dashboard,validation,Ищу интерфейс с панелями мониторинга и визуализацией,author_domain_expert,5,0.4,0.4,0.2,0.0
+q043,http_debug,train,Как отправить GET запрос и посмотреть HTTP заголовки?,author_domain_expert,6,0.16666666666666666,0.16666666666666666,0.16666666666666666,0.3333333333333333
+q044,http_debug,train,Нужно проверить ответ API и TLS соединение вручную,author_domain_expert,7,0.2857142857142857,0.2857142857142857,0.2857142857142857,0.2857142857142857
+q045,http_debug,train,Хочу воспроизвести запрос к веб сервису из терминала,author_domain_expert,6,0.3333333333333333,0.3333333333333333,0.16666666666666666,0.0
+q046,http_load,train,Чем нагрузить HTTP сервер множеством параллельных запросов?,author_domain_expert,6,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.16666666666666666
+q047,http_load,train,Хочу замерить RPS и задержку API при большой конкуренции,author_domain_expert,7,0.2857142857142857,0.2857142857142857,0.14285714285714285,0.14285714285714285
+q048,http_load,train,Нужен нагрузочный тест веб сервиса с заданным числом соединений,author_domain_expert,8,0.25,0.25,0.25,0.0
+q049,out_of_scope,test,Чем редактировать PDF документ?,author_domain_expert,3,0.0,0.0,,0.3333333333333333
+q050,out_of_scope,test,Нужно изменить текст внутри PDF без конвертации,author_domain_expert,6,0.0,0.0,,0.16666666666666666
+q051,out_of_scope,test,Нужна программа для исправления страниц в PDF файле,author_domain_expert,6,0.0,0.0,,0.16666666666666666
+q052,network_offload_config,validation,Нужно включить или отключить TCP segmentation offload на сетевом интерфейсе Linux,author_domain_expert,9,0.3333333333333333,0.3333333333333333,0.1111111111111111,0.4444444444444444
+q053,network_offload_config,validation,Хочу изменить параметры GRO и TSO для Ethernet карты,author_domain_expert,7,0.2857142857142857,0.2857142857142857,0.2857142857142857,0.42857142857142855
+q054,network_offload_config,validation,Чем переключить сетевые offload функции TSO и GRO для выбранного NIC,author_domain_expert,8,0.0,0.125,0.125,0.5
+q055,http_resume_download,validation,HTTP сервер поддерживает Range нужно докачать частично сохранённый файл после обрыва,author_domain_expert,11,0.09090909090909091,0.09090909090909091,0.09090909090909091,0.18181818181818182
+q056,http_resume_download,validation,Хочу продолжить прерванную HTTPS загрузку с сохранённого байтового смещения,author_domain_expert,8,0.0,0.0,0.0,0.125
+q057,http_resume_download,validation,Чем возобновить скачивание файла по HTTP вместо повторной передачи уже полученных байтов,author_domain_expert,10,0.2,0.2,0.2,0.1
+q058,performance_counter_report,validation,Нужна готовая сводка cycles instructions IPC и cache misses для одной Linux команды,author_domain_expert,11,0.09090909090909091,0.09090909090909091,0.09090909090909091,0.5454545454545454
+q059,performance_counter_report,validation,Чем получить встроенный отчёт аппаратных счётчиков процесса без написания tracing скрипта,author_domain_expert,9,0.1111111111111111,0.2222222222222222,0.0,0.1111111111111111
+q060,performance_counter_report,validation,Нужен встроенный отчёт по CPU циклам инструкциям и промахам кэша за запуск программы,author_domain_expert,10,0.1,0.1,0.1,0.1
+q061,network_firewall_rules,validation,Нужно настроить правила firewall Linux и разрешить входящие TCP соединения на порт 443,author_domain_expert,11,0.2727272727272727,0.2727272727272727,,0.18181818181818182
+q062,network_firewall_rules,validation,Чем изменить правила пакетной фильтрации и запретить доступ к порту с выбранного IP,author_domain_expert,9,0.1111111111111111,0.1111111111111111,,0.1111111111111111
+q063,network_firewall_rules,validation,Хочу добавить правило сетевого экрана которое разрешает один адрес и блокирует остальные,author_domain_expert,11,0.0,0.0,,0.0
+q064,storage_ext4_repair,validation,Нужно проверить и исправить структуру повреждённой файловой системы ext4,author_domain_expert,8,0.0,0.0,,0.125
+q065,storage_ext4_repair,validation,Чем восстановить повреждённые inode и записи каталогов на разделе ext4,author_domain_expert,7,0.14285714285714285,0.14285714285714285,,0.2857142857142857
+q066,storage_ext4_repair,validation,Хочу исправить логические ошибки файловой системы Linux после некорректного выключения,author_domain_expert,10,0.2,0.2,,0.1
+q067,container_rollout,validation,Нужно развернуть новую версию контейнерного приложения в Kubernetes без остановки сервиса,author_domain_expert,9,0.1111111111111111,0.1111111111111111,,0.1111111111111111
+q068,container_rollout,validation,Чем управлять rolling update и откатом версии моего приложения в кластере Kubernetes,author_domain_expert,9,0.1111111111111111,0.1111111111111111,,0.2222222222222222
+q069,container_rollout,validation,Хочу выполнить rollout контейнерного сервиса и дождаться готовности новых pod,author_domain_expert,9,0.0,0.0,,0.0
+q070,ocr_scanned_images,validation,Чем распознать текст на сканированных изображениях JPG и сохранить его в текстовый файл,author_domain_expert,9,0.0,0.0,,0.1111111111111111
+q071,ocr_scanned_images,validation,Нужно извлечь печатные слова с фотографии документа в формате PNG,author_domain_expert,8,0.0,0.0,,0.125
+q072,ocr_scanned_images,validation,Хочу преобразовать сканы страниц из изображений в доступный для поиска текст,author_domain_expert,8,0.0,0.0,,0.0
