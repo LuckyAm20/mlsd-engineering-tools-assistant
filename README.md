@@ -196,6 +196,77 @@ uv run --locked python -m scripts.evaluate_rag_demo --catalog 100 \
 пересчитаны на `source_reviewed_v1` по сохранённым ответам. В отчёте приведены
 сравнение с BM25, разбор ошибок и исходный JSON.
 
+## ДЗ №4. Сервис рекомендаций
+
+Node.js обслуживает веб-интерфейс и передаёт запросы в FastAPI. Сервис
+использует BM25 по карточкам каталога. Под названием найденной утилиты показано
+её назначение по-русски. Ссылка и номера строк видны сразу, а дословную цитату
+можно открыть в блоке «Фрагмент документации». Если подходящих результатов нет,
+сервис сообщает об этом.
+[Архитектура и замеры](docs/ml_system_design_doc.md#4-внедрение)
+
+### Docker Compose
+
+```bash
+docker compose up --build --wait
+docker compose ps
+curl -fsS http://127.0.0.1:8080/readyz
+```
+
+Откройте [веб-интерфейс](http://127.0.0.1:8080). Если порт занят, задайте другой, например
+`WEB_PORT=18084 docker compose up --build --wait`, и используйте этот порт в браузере
+и в командах ниже. Для проверки инференса из терминала:
+
+```bash
+curl -fsS http://127.0.0.1:8080/api/v1/search \
+  -H 'Content-Type: application/json' \
+  --data '{"query":"Чем измерить TCP и UDP пропускную способность сети?"}'
+
+curl -fsS http://127.0.0.1:8080/api/v1/search \
+  -H 'Content-Type: application/json' \
+  --data '{"query":"Чем распознать текст на отсканированном архивном документе?"}'
+```
+
+В первом ответе ожидается `iperf3`, во втором - `status: no_answer` и пустой
+список рекомендаций. Путь `/openapi.json` возвращает описание API. Контейнеры
+останавливаются командой `docker compose down`.
+
+По умолчанию загружается каталог из 100 утилит. Отдельный стенд для учебного пилота
+с 18 утилитами запускается на порту 8081:
+
+```bash
+APP_CATALOG_SIZE=18 WEB_PORT=8081 docker compose -p mlsd-pilot up --build --wait
+```
+
+### Запуск процессов без Docker
+
+Нужны Python 3.11, uv и Node.js 24. В разных терминалах из корня проекта:
+
+```bash
+uv sync --locked --python 3.11
+uv run --locked poe serve
+```
+
+```bash
+WEB_HOST=127.0.0.1 WEB_PORT=8080 node web/server.mjs
+```
+
+### Нагрузка и проверки
+
+```bash
+uv run --locked python -m scripts.load_test_hw4 \
+  --base-url http://127.0.0.1:8080 \
+  --concurrency 1 4 8 24 --requests 600 --warmup 50 \
+  --output /tmp/hw4-load.json
+
+uv run --locked poe check
+```
+
+Короткие серии на двух каталогах и длительный прогон на 24 000 запросов сохранены
+в [отчёте](reports/hw4/load_test.json). Команды для каждого режима приведены
+в [дизайн-доке](docs/ml_system_design_doc.md#43-требования-к-работе-системы-и-нагрузочная-проверка).
+Опция `--raw-csv /tmp/hw4-load.csv` сохраняет результат каждого запроса.
+
 ## Локальный запуск
 
 Зависимости управляются через **uv**. `pyproject.toml` описывает проект и dev-зависимости.

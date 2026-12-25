@@ -1,0 +1,352 @@
+{
+  "service": "BM25 RU with documentary excerpts",
+  "request_path": "HTTP client -> Node.js gateway -> FastAPI -> BM25 RU",
+  "server_environment": {
+    "mode": "docker_compose",
+    "configured_limits": {
+      "api": {
+        "cpus": 2,
+        "memory_mib": 768,
+        "workers": 1,
+        "max_inflight_default": 8
+      },
+      "web": {
+        "cpus": 1,
+        "memory_mib": 256
+      }
+    }
+  },
+  "acceptance": {
+    "concurrency": 4,
+    "p95_success_ms_max": 250,
+    "successful_rps_min": 15,
+    "require_all_samples_valid_http_200": true
+  },
+  "runs": [
+    {
+      "target": "http://127.0.0.1:18084",
+      "catalog": {
+        "status": "ready",
+        "catalog_size": 100,
+        "catalog_version": "hw3-100:3ef34d071158b53af4afb7ebc20d05076705fd80a8974e8b1a3e0a8c7240360a"
+      },
+      "client": {
+        "python": "3.11.17",
+        "platform": "Linux-5.15.133.1-microsoft-standard-WSL2-x86_64-with-glibc2.35"
+      },
+      "workload": {
+        "mode": "closed_loop_keep_alive",
+        "requests_per_tier": 600,
+        "warmup_per_tier": 50,
+        "timeout_seconds": 5,
+        "issue_deadline_seconds": 120,
+        "cases": [
+          {
+            "id": "bandwidth",
+            "query": "Чем измерить TCP и UDP пропускную способность сети?",
+            "expected": "ok"
+          },
+          {
+            "id": "smart",
+            "query": "Как проверить износ и температуру накопителя по SMART?",
+            "expected": "ok"
+          },
+          {
+            "id": "syscalls",
+            "query": "Как записать системные вызовы запущенного процесса в Linux?",
+            "expected": "ok"
+          },
+          {
+            "id": "ocr",
+            "query": "Чем распознать текст на отсканированном архивном документе?",
+            "expected": "no_answer"
+          },
+          {
+            "id": "pdf",
+            "query": "Как изменить текст внутри PDF без конвертации?",
+            "expected": "no_answer"
+          }
+        ]
+      },
+      "tiers": [
+        {
+          "concurrency": 1,
+          "requested": 600,
+          "completed": 600,
+          "unfinished": 0,
+          "elapsed_seconds": 1.378825,
+          "outcomes": {
+            "ok": 600,
+            "overloaded": 0,
+            "http_error": 0,
+            "transport_error": 0,
+            "invalid_reply": 0
+          },
+          "http_statuses": {
+            "200": 600
+          },
+          "expected_status_mismatches": 0,
+          "responses_per_second": 435.153,
+          "successful_per_second": 435.153,
+          "all_latency_ms": {
+            "p50": 2.291,
+            "p95": 3.023,
+            "p99": 3.583
+          },
+          "successful_latency_ms": {
+            "p50": 2.291,
+            "p95": 3.023,
+            "p99": 3.583
+          }
+        },
+        {
+          "concurrency": 4,
+          "requested": 600,
+          "completed": 600,
+          "unfinished": 0,
+          "elapsed_seconds": 1.026185,
+          "outcomes": {
+            "ok": 600,
+            "overloaded": 0,
+            "http_error": 0,
+            "transport_error": 0,
+            "invalid_reply": 0
+          },
+          "http_statuses": {
+            "200": 600
+          },
+          "expected_status_mismatches": 0,
+          "responses_per_second": 584.69,
+          "successful_per_second": 584.69,
+          "all_latency_ms": {
+            "p50": 6.361,
+            "p95": 8.795,
+            "p99": 12.453
+          },
+          "successful_latency_ms": {
+            "p50": 6.361,
+            "p95": 8.795,
+            "p99": 12.453
+          }
+        },
+        {
+          "concurrency": 8,
+          "requested": 600,
+          "completed": 600,
+          "unfinished": 0,
+          "elapsed_seconds": 0.87554,
+          "outcomes": {
+            "ok": 600,
+            "overloaded": 0,
+            "http_error": 0,
+            "transport_error": 0,
+            "invalid_reply": 0
+          },
+          "http_statuses": {
+            "200": 600
+          },
+          "expected_status_mismatches": 0,
+          "responses_per_second": 685.292,
+          "successful_per_second": 685.292,
+          "all_latency_ms": {
+            "p50": 11.621,
+            "p95": 15.346,
+            "p99": 17.343
+          },
+          "successful_latency_ms": {
+            "p50": 11.621,
+            "p95": 15.346,
+            "p99": 17.343
+          }
+        },
+        {
+          "concurrency": 24,
+          "requested": 600,
+          "completed": 600,
+          "unfinished": 0,
+          "elapsed_seconds": 0.680744,
+          "outcomes": {
+            "ok": 303,
+            "overloaded": 297,
+            "http_error": 0,
+            "transport_error": 0,
+            "invalid_reply": 0
+          },
+          "http_statuses": {
+            "200": 303,
+            "503": 297
+          },
+          "expected_status_mismatches": 0,
+          "responses_per_second": 881.388,
+          "successful_per_second": 445.101,
+          "all_latency_ms": {
+            "p50": 21.729,
+            "p95": 67.974,
+            "p99": 79.139
+          },
+          "successful_latency_ms": {
+            "p50": 25.973,
+            "p95": 74.892,
+            "p99": 117.554
+          }
+        }
+      ]
+    },
+    {
+      "target": "http://127.0.0.1:18085",
+      "catalog": {
+        "status": "ready",
+        "catalog_size": 18,
+        "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86"
+      },
+      "client": {
+        "python": "3.11.17",
+        "platform": "Linux-5.15.133.1-microsoft-standard-WSL2-x86_64-with-glibc2.35"
+      },
+      "workload": {
+        "mode": "closed_loop_keep_alive",
+        "requests_per_tier": 600,
+        "warmup_per_tier": 50,
+        "timeout_seconds": 5,
+        "issue_deadline_seconds": 120,
+        "cases": [
+          {
+            "id": "bandwidth",
+            "query": "Чем измерить TCP и UDP пропускную способность сети?",
+            "expected": "ok"
+          },
+          {
+            "id": "smart",
+            "query": "Как проверить износ и температуру накопителя по SMART?",
+            "expected": "ok"
+          },
+          {
+            "id": "syscalls",
+            "query": "Как записать системные вызовы запущенного процесса в Linux?",
+            "expected": "ok"
+          },
+          {
+            "id": "ocr",
+            "query": "Чем распознать текст на отсканированном архивном документе?",
+            "expected": "no_answer"
+          },
+          {
+            "id": "pdf",
+            "query": "Как изменить текст внутри PDF без конвертации?",
+            "expected": "no_answer"
+          }
+        ]
+      },
+      "tiers": [
+        {
+          "concurrency": 4,
+          "requested": 600,
+          "completed": 600,
+          "unfinished": 0,
+          "elapsed_seconds": 0.682414,
+          "outcomes": {
+            "ok": 600,
+            "overloaded": 0,
+            "http_error": 0,
+            "transport_error": 0,
+            "invalid_reply": 0
+          },
+          "http_statuses": {
+            "200": 600
+          },
+          "expected_status_mismatches": 0,
+          "responses_per_second": 879.232,
+          "successful_per_second": 879.232,
+          "all_latency_ms": {
+            "p50": 4.508,
+            "p95": 5.883,
+            "p99": 6.535
+          },
+          "successful_latency_ms": {
+            "p50": 4.508,
+            "p95": 5.883,
+            "p99": 6.535
+          }
+        }
+      ]
+    }
+  ],
+  "extended_run": {
+    "target": "http://127.0.0.1:18084",
+    "catalog": {
+      "status": "ready",
+      "catalog_size": 100,
+      "catalog_version": "hw3-100:3ef34d071158b53af4afb7ebc20d05076705fd80a8974e8b1a3e0a8c7240360a"
+    },
+    "client": {
+      "python": "3.11.17",
+      "platform": "Linux-5.15.133.1-microsoft-standard-WSL2-x86_64-with-glibc2.35"
+    },
+    "workload": {
+      "mode": "closed_loop_keep_alive",
+      "requests_per_tier": 24000,
+      "warmup_per_tier": 200,
+      "timeout_seconds": 5,
+      "issue_deadline_seconds": 180.0,
+      "cases": [
+        {
+          "id": "bandwidth",
+          "query": "Чем измерить TCP и UDP пропускную способность сети?",
+          "expected": "ok"
+        },
+        {
+          "id": "smart",
+          "query": "Как проверить износ и температуру накопителя по SMART?",
+          "expected": "ok"
+        },
+        {
+          "id": "syscalls",
+          "query": "Как записать системные вызовы запущенного процесса в Linux?",
+          "expected": "ok"
+        },
+        {
+          "id": "ocr",
+          "query": "Чем распознать текст на отсканированном архивном документе?",
+          "expected": "no_answer"
+        },
+        {
+          "id": "pdf",
+          "query": "Как изменить текст внутри PDF без конвертации?",
+          "expected": "no_answer"
+        }
+      ]
+    },
+    "tiers": [
+      {
+        "concurrency": 4,
+        "requested": 24000,
+        "completed": 24000,
+        "unfinished": 0,
+        "elapsed_seconds": 38.491601,
+        "outcomes": {
+          "ok": 24000,
+          "overloaded": 0,
+          "http_error": 0,
+          "transport_error": 0,
+          "invalid_reply": 0
+        },
+        "http_statuses": {
+          "200": 24000
+        },
+        "expected_status_mismatches": 0,
+        "responses_per_second": 623.513,
+        "successful_per_second": 623.513,
+        "all_latency_ms": {
+          "p50": 6.291,
+          "p95": 8.828,
+          "p99": 10.507
+        },
+        "successful_latency_ms": {
+          "p50": 6.291,
+          "p95": 8.828,
+          "p99": 10.507
+        }
+      }
+    ]
+  }
+}
