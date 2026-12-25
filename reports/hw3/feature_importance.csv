@@ -1,0 +1,9 @@
+feature,gain,split_count
+tfidf_char,1358.646268,45
+tfidf_word,365.6493192,22
+bm25_bilingual,103.0554817,9
+document_length,29.16339064,10
+query_coverage,9.277220741,20
+bm25_ru,5.510868947,6
+name_overlap,0,0
+token_jaccard,0,0

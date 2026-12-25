@@ -1,0 +1,80 @@
+{
+  "candidate_k": 100,
+  "catalog_size": 100,
+  "documents": {
+    "chunk_tokens": 128,
+    "chunks": 976,
+    "max_chunks_per_tool": 16,
+    "sources": 100,
+    "stride": 96
+  },
+  "fusion": {
+    "card_weight": 0.65,
+    "k": 60
+  },
+  "input_sha256": {
+    "data/processed/hw3_100_queries.csv": "66e7114f19a7fc3c0773e562fc2a702636cdfa7988a33177d008ba0f911cf273",
+    "data/processed/hw3_100_relevance_labels.csv": "b1ef33c885235d62d49a744e8d632dde3061bf85f6d95eafeef717afba7b56f4",
+    "data/processed/hw3_100_tools.csv": "9e35488c6af495ae80db34c02a3b3a66e7e5cbec59d6bab26d22351d0ca47a75",
+    "data/raw/documents_manifest.csv": "1422fb04cd18bd4b694417ef251a315176849cd5a08fa17e5c4e7f79030d15fc",
+    "data/raw/hw3_100_label_review.json": "15a9e947ded54d34c9a97f11020cc06d93dc2ebcac8b7090e9f85bdb7eca1a49",
+    "data/raw/hw3_documents_manifest.csv": "5b310f22052cc560d84d030fa708fcf57f931aa0f58ee2f0194f6052dde8d493"
+  },
+  "offline_preference": "bm25_ru",
+  "pair_count": 34200,
+  "ranker_parameters": {
+    "deterministic": true,
+    "force_col_wise": true,
+    "label_gain": [
+      0,
+      1,
+      3
+    ],
+    "lambdarank_truncation_level": 6,
+    "learning_rate": 0.05,
+    "max_depth": 3,
+    "min_child_samples": 24,
+    "n_estimators": 70,
+    "n_jobs": 1,
+    "num_leaves": 7,
+    "objective": "lambdarank",
+    "random_state": 42,
+    "reg_lambda": 1.0,
+    "verbosity": -1
+  },
+  "relevance_review": "source_reviewed_v1",
+  "response_k": 3,
+  "splits": {
+    "test": {
+      "n_answerable_families": 15,
+      "n_answerable_queries": 45,
+      "n_families": 20,
+      "n_no_answer_families": 5,
+      "n_no_answer_queries": 15,
+      "n_queries": 60
+    },
+    "train": {
+      "n_answerable_families": 65,
+      "n_answerable_queries": 195,
+      "n_families": 65,
+      "n_no_answer_families": 0,
+      "n_no_answer_queries": 0,
+      "n_queries": 195
+    },
+    "validation": {
+      "n_answerable_families": 24,
+      "n_answerable_queries": 72,
+      "n_families": 29,
+      "n_no_answer_families": 5,
+      "n_no_answer_queries": 15,
+      "n_queries": 87
+    }
+  },
+  "support": {
+    "column": "lexical_support",
+    "document_weight": 0.25
+  },
+  "test_confirmation": null,
+  "threshold": 6.814175649307593,
+  "validation_promotion": false
+}

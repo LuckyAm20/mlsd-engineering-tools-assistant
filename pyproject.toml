@@ -8,9 +8,24 @@ dependencies = []
 
 [dependency-groups]
 dev = [
+    { include-group = "hw3" },
     "poethepoet>=0.35,<1.0",
     "pre-commit>=4.0,<5.0",
     "ruff>=0.12,<1.0",
+]
+hw3 = [
+    "lightgbm==4.6.0",
+    "nltk==3.9.2",
+    "numpy==2.2.6",
+    "pandas==2.2.3",
+    "scikit-learn==1.7.2",
+    "scipy==1.15.3",
+]
+notebook = [
+    "ipykernel==6.29.5",
+    "jupyterlab>=4,<5",
+    "nbconvert>=7,<8",
+    "matplotlib==3.10.8",
 ]
 
 [tool.uv]
@@ -26,6 +41,8 @@ hooks = "pre-commit run --all-files"
 data-check = "python scripts/build_dataset.py --check"
 test = "python -m unittest discover -s tests -v"
 check = { sequence = ["lint", "format-check", "data-check", "test", "hooks"] }
+hw3 = "python -m scripts.run_hw3"
+hw3-100 = "python -m scripts.run_hw3_100"
 
 [tool.ruff]
 line-length = 100

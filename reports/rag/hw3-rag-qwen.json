@@ -1,0 +1,2060 @@
+{
+  "schema_version": 1,
+  "catalog_size": 18,
+  "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+  "slice": {
+    "queries": "data/processed/queries.csv",
+    "split": "test",
+    "judgments": "data/processed/relevance_labels.csv",
+    "query_ids": [
+      "q004",
+      "q005",
+      "q006",
+      "q010",
+      "q011",
+      "q012",
+      "q049",
+      "q050",
+      "q051"
+    ],
+    "n_queries": 9,
+    "n_families": 3
+  },
+  "model": "qwen2.5:3b",
+  "timeout_seconds": 120.0,
+  "basis": "paired_generated_outputs",
+  "n_model_comparisons": 6,
+  "implementation_sha256": {
+    "rag_demo.py": "7dbd5cd92fc62d2e5e5183279091d7d52337b94a011bf2e80ddb2f3b8763a1ce",
+    "rag_generation.py": "4a205ef7e3cada4f1fde0d5f040cf37b220ace55de58f84e86128a2b4fca0cda"
+  },
+  "context_diagnostics": {
+    "retrieved_top3": {
+      "n_queries": 9,
+      "n_families": 3,
+      "n_answerable": 6,
+      "n_no_answer": 3,
+      "n_answerable_hits": 6,
+      "n_correct_refusals": 3,
+      "answerable_hit_at3": 1.0,
+      "answerable_recall_at3": 0.75,
+      "no_answer_accuracy": 1.0,
+      "mean_snippets": 0.8888888888888888,
+      "mean_source_text_chars": 117.22222222222223,
+      "n_nonempty_contexts": 6,
+      "mean_snippets_nonempty": 1.3333333333333333,
+      "mean_source_text_chars_nonempty": 175.83333333333334,
+      "answerable_context_relevant_coverage": 0.75
+    },
+    "all_18": {
+      "n_queries": 9,
+      "n_families": 3,
+      "n_answerable": 6,
+      "n_no_answer": 3,
+      "n_answerable_hits": null,
+      "n_correct_refusals": 3,
+      "answerable_hit_at3": null,
+      "answerable_recall_at3": null,
+      "no_answer_accuracy": 1.0,
+      "mean_snippets": 12.0,
+      "mean_source_text_chars": 2806.777777777778,
+      "n_nonempty_contexts": 6,
+      "mean_snippets_nonempty": 18.0,
+      "mean_source_text_chars_nonempty": 4210.166666666667,
+      "answerable_context_relevant_coverage": 1.0
+    }
+  },
+  "generation_counts": {
+    "retrieved_top3": {
+      "not_requested": 0,
+      "no_context": 3,
+      "generated": 6,
+      "fallback": 0
+    },
+    "all_18": {
+      "not_requested": 0,
+      "no_context": 3,
+      "generated": 6,
+      "fallback": 0
+    }
+  },
+  "service_outputs_including_fallback": {
+    "retrieved_top3": {
+      "n_queries": 9,
+      "n_families": 3,
+      "n_answerable": 6,
+      "n_no_answer": 3,
+      "n_answerable_hits": 6,
+      "n_correct_refusals": 3,
+      "answerable_hit_at3": 1.0,
+      "answerable_recall_at3": 0.75,
+      "no_answer_accuracy": 1.0
+    },
+    "all_18": {
+      "n_queries": 9,
+      "n_families": 3,
+      "n_answerable": 6,
+      "n_no_answer": 3,
+      "n_answerable_hits": 6,
+      "n_correct_refusals": 3,
+      "answerable_hit_at3": 1.0,
+      "answerable_recall_at3": 0.8333333333333334,
+      "no_answer_accuracy": 1.0
+    }
+  },
+  "paired_generated": {
+    "query_ids": [
+      "q004",
+      "q005",
+      "q006",
+      "q010",
+      "q011",
+      "q012"
+    ],
+    "n_queries": 6,
+    "quality": {
+      "retrieved_top3": {
+        "n_queries": 6,
+        "n_families": 2,
+        "n_answerable": 6,
+        "n_no_answer": 0,
+        "n_answerable_hits": 6,
+        "n_correct_refusals": 0,
+        "answerable_hit_at3": 1.0,
+        "answerable_recall_at3": 0.75,
+        "no_answer_accuracy": null
+      },
+      "all_18": {
+        "n_queries": 6,
+        "n_families": 2,
+        "n_answerable": 6,
+        "n_no_answer": 0,
+        "n_answerable_hits": 6,
+        "n_correct_refusals": 0,
+        "answerable_hit_at3": 1.0,
+        "answerable_recall_at3": 0.8333333333333334,
+        "no_answer_accuracy": null
+      }
+    }
+  },
+  "notes": [
+    "Gold relevance is grade > 0; this is the complete frozen nine-query test slice, not a population estimate.",
+    "Both contexts share the calibrated gate and identical retrieved prefix; all 18 adds snippets without ranking them.",
+    "Context characters count source text only, not prompt tokens or cost.",
+    "Only paired_generated compares model outputs; service metrics include refusal gating and fallback.",
+    "Reason faithfulness requires manual assessment; identifier/link validation alone does not establish it.",
+    "Paired calls alternate condition order; observed times are local observations, not a controlled latency benchmark."
+  ],
+  "queries": [
+    {
+      "query_id": "q004",
+      "family_id": "storage_health",
+      "query_text": "Какая утилита покажет SMART ошибки и здоровье диска?",
+      "gold_tool_ids": [
+        "nvme_cli",
+        "smartmontools"
+      ],
+      "contexts": {
+        "retrieved_top3": {
+          "query_text": "Какая утилита покажет SMART ошибки и здоровье диска?",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "retrieved_tool_ids": [
+            "smartmontools"
+          ],
+          "sources": [
+            {
+              "source_id": "doc:smartmontools:1-4",
+              "tool_id": "smartmontools",
+              "name": "smartmontools",
+              "source_url": "https://github.com/smartmontools/smartmontools/blob/bd6a8303b107c882c284303d6500130d89f4b53e/README.md",
+              "text": "## About Smartmontools\nThe smartmontools package contains two utility programs (`smartctl` and `smartd`) \nto control and monitor storage systems using the **Self-Monitoring, Analysis and \nReporting Technology System** (SMART) built into most modern ATA/SATA, SCSI/SAS and NVMe disks.",
+              "line_start": 1,
+              "line_end": 4,
+              "text_chars": 283,
+              "text_sha256": "3c2ad1374758c107a7ea53908980646eb4f3d702da6071e9836d4b9cc27c8d2b"
+            }
+          ]
+        },
+        "all_18": {
+          "query_text": "Какая утилита покажет SMART ошибки и здоровье диска?",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "retrieved_tool_ids": [
+            "smartmontools"
+          ],
+          "sources": [
+            {
+              "source_id": "doc:smartmontools:1-4",
+              "tool_id": "smartmontools",
+              "name": "smartmontools",
+              "source_url": "https://github.com/smartmontools/smartmontools/blob/bd6a8303b107c882c284303d6500130d89f4b53e/README.md",
+              "text": "## About Smartmontools\nThe smartmontools package contains two utility programs (`smartctl` and `smartd`) \nto control and monitor storage systems using the **Self-Monitoring, Analysis and \nReporting Technology System** (SMART) built into most modern ATA/SATA, SCSI/SAS and NVMe disks.",
+              "line_start": 1,
+              "line_end": 4,
+              "text_chars": 283,
+              "text_sha256": "3c2ad1374758c107a7ea53908980646eb4f3d702da6071e9836d4b9cc27c8d2b"
+            },
+            {
+              "source_id": "doc:bpftrace:12-13",
+              "tool_id": "bpftrace",
+              "name": "bpftrace",
+              "source_url": "https://github.com/bpftrace/bpftrace/blob/a210d36f00b8aed3eed672deb02aea941f3171c8/README.md",
+              "text": "bpftrace is a general purpose tracing tool and language for Linux. It leverages [eBPF](https://ebpf.io/what-is-ebpf/) to provide powerful, efficient tracing capabilities with minimal overhead.\nbpftrace uses [LLVM](https://llvm.org/) as a compiler backend, and [libbpf](https://github.com/libbpf/libbpf) for interacting with the Linux BPF subsystem, including kernel dynamic tracing ([kprobes](https://docs.kernel.org/trace/kprobes.html), [hardware and software perf events](https://docs.ebpf.io/linux/program-type/BPF_PROG_TYPE_PERF_EVENT/)), user-level dynamic tracing ([USDT](https://docs.ebpf.io/linux/concepts/usdt/),",
+              "line_start": 12,
+              "line_end": 13,
+              "text_chars": 621,
+              "text_sha256": "e1c9d55197cd4ed86da55a7eed1eb9ef0096aecc75dfbd284d5af7989d7e8efc"
+            },
+            {
+              "source_id": "doc:curl:32-35",
+              "tool_id": "curl",
+              "name": "curl",
+              "source_url": "https://github.com/curl/curl/blob/05e974cce55daf5586da59e078464cf8469f60bc/README.md",
+              "text": "Contact us on a suitable [mailing list](https://curl.se/mail/) or\nuse GitHub [issues](https://github.com/curl/curl/issues)/\n[pull requests](https://github.com/curl/curl/pulls)/\n[discussions](https://github.com/curl/curl/discussions).",
+              "line_start": 32,
+              "line_end": 35,
+              "text_chars": 233,
+              "text_sha256": "d5522b35603e2fc2594e400fbed3d563ac0c0cf504a4fe3a1718c1fec4843dc6"
+            },
+            {
+              "source_id": "doc:ethtool:838-841",
+              "tool_id": "ethtool",
+              "name": "ethtool",
+              "source_url": "https://git.kernel.org/pub/scm/network/ethtool/ethtool.git/tree/ethtool.8.in?id=bae2dbda89883ba47a8c6e3d1533aaff4f9b3e8f",
+              "text": ".B \\-S \\-\\-statistics\nQueries the specified network device for standard (IEEE, IETF, etc.), or NIC-\nand driver-specific statistics. NIC- and driver-specific statistics are\nrequested when no group of statistics is specified.",
+              "line_start": 838,
+              "line_end": 841,
+              "text_chars": 223,
+              "text_sha256": "d7ef9f234e495cf9fdadf29a4bbe48ab0523bb22960fce1b4469a87eeacc588e"
+            },
+            {
+              "source_id": "doc:fio:75-78",
+              "tool_id": "fio",
+              "name": "fio",
+              "source_url": "https://github.com/axboe/fio/blob/4b513f9591cc858c03bf9584f6aad3c3a40869e4/README.rst",
+              "text": "Fio was written by Jens Axboe <axboe@kernel.dk> to enable flexible testing of\nthe Linux I/O subsystem and schedulers. He got tired of writing specific test\napplications to simulate a given workload, and found that the existing I/O\nbenchmark/test tools out there weren't flexible enough to do what he wanted.",
+              "line_start": 75,
+              "line_end": 78,
+              "text_chars": 307,
+              "text_sha256": "d765de683ddb745fc0aa5ea044f8bf7595076d1857ed3d251987e00725bdf2fd"
+            },
+            {
+              "source_id": "doc:grafana:10-13",
+              "tool_id": "grafana",
+              "name": "Grafana",
+              "source_url": "https://github.com/grafana/grafana/blob/ec2981390a5e11c3fd10f34abc3f59feb01157bb/README.md",
+              "text": "- **Visualizations:** Fast and flexible client side graphs with a multitude of options. Panel plugins offer many different ways to visualize metrics and logs.\n- **Dynamic Dashboards:** Create dynamic & reusable dashboards with template variables that appear as dropdowns at the top of the dashboard.\n- **Explore Metrics:** Explore your data through ad-hoc queries and dynamic drilldown. Split view and compare different time ranges, queries and data sources side by side.\n- **Explore Logs:** Experience the magic of switching from metrics to logs with preserved label filters. Quickly search through all your logs or streaming them live.",
+              "line_start": 10,
+              "line_end": 13,
+              "text_chars": 637,
+              "text_sha256": "53cd3ab330731b1d80a6359e45298bf46157dbd0c3624d8b91b28bb473d6fa31"
+            },
+            {
+              "source_id": "doc:hey:23-23",
+              "tool_id": "hey",
+              "name": "hey",
+              "source_url": "https://github.com/rakyll/hey/blob/5626f79b8698df6daf9b25799c9805c6acc96740/README.md",
+              "text": "hey runs provided number of requests in the provided concurrency level and prints stats.",
+              "line_start": 23,
+              "line_end": 23,
+              "text_chars": 88,
+              "text_sha256": "afa4bb42bd6da175a5162d1709a790c34bc0c24d87924b2e85b39b4749073a6b"
+            },
+            {
+              "source_id": "doc:htop:15-15",
+              "tool_id": "htop",
+              "name": "htop",
+              "source_url": "https://github.com/htop-dev/htop/blob/b9dc8aae875cfe2f6f21131bd86c56b8b4c8ef6d/README.md",
+              "text": "`htop` is a cross-platform interactive process viewer.",
+              "line_start": 15,
+              "line_end": 15,
+              "text_chars": 54,
+              "text_sha256": "18feaf3fdcef73bb73f445ccc5b3583709d55c779fd523c4fb1740905ed8602c"
+            },
+            {
+              "source_id": "doc:hyperfine:3-3",
+              "tool_id": "hyperfine",
+              "name": "hyperfine",
+              "source_url": "https://github.com/sharkdp/hyperfine/blob/c5161524980522320c7d3425e714cc0965a869a5/README.md",
+              "text": "A command-line benchmarking tool.",
+              "line_start": 3,
+              "line_end": 3,
+              "text_chars": 33,
+              "text_sha256": "84488157a7559bbf573ff49343cfd9bc4588a6a75818c6d0bd0af91c2eb71433"
+            },
+            {
+              "source_id": "doc:iperf3:3-3",
+              "tool_id": "iperf3",
+              "name": "iperf3",
+              "source_url": "https://github.com/esnet/iperf/blob/51465ed648d477e26b7de3b5d998637e93a631b4/README.md",
+              "text": "iperf3:  A TCP, UDP, and SCTP network bandwidth measurement tool",
+              "line_start": 3,
+              "line_end": 3,
+              "text_chars": 64,
+              "text_sha256": "54f408016c20d6db00de3d4cc86918417021dd3a0aaa836aa1739a04c546f7da"
+            },
+            {
+              "source_id": "doc:node_exporter:66-69",
+              "tool_id": "node_exporter",
+              "name": "node_exporter",
+              "source_url": "https://github.com/prometheus/node_exporter/blob/0192dd896337e6eeb5935024cd5d8aec431caf3a/README.md",
+              "text": "    command:\n      - '--path.rootfs=/host'\n    network_mode: host\n    pid: host",
+              "line_start": 66,
+              "line_end": 69,
+              "text_chars": 79,
+              "text_sha256": "37e26e7b0bfa665210098755f70b52f4080e0ca793538fc88f388c5feb1e440f"
+            },
+            {
+              "source_id": "doc:nvme_cli:4-6",
+              "tool_id": "nvme_cli",
+              "name": "nvme-cli",
+              "source_url": "https://github.com/linux-nvme/nvme-cli/blob/3016f3bd74414a925389b2de0613941f6e573a79/README.md",
+              "text": "`nvme-cli` is the command line tool for managing NVMe devices. It is\nbuilt on the `libnvme` library. Together they support local NVMe drives,\nNVMe-oF fabrics (TCP, RDMA, FC), and many vendor-specific plugins.",
+              "line_start": 4,
+              "line_end": 6,
+              "text_chars": 208,
+              "text_sha256": "a0c48f0126192eae0151a28c23892aef4f08567142229fcf56ce06b467b860a2"
+            },
+            {
+              "source_id": "doc:perf:76-77",
+              "tool_id": "perf",
+              "name": "perf",
+              "source_url": "https://github.com/torvalds/linux/blob/946d9ed1aa021d572467a1cdcdc2991f89b788a1/tools/perf/Documentation/perf.txt",
+              "text": "covers hardware level (CPU/PMU, Performance Monitoring Unit) features\nand software features (software counters, tracepoints) as well.",
+              "line_start": 76,
+              "line_end": 77,
+              "text_chars": 133,
+              "text_sha256": "ef38e4b1f2adb6107c4c46e2bd7253f8756331b999865ce80ff1195c9dc90daa"
+            },
+            {
+              "source_id": "doc:prometheus:27-30",
+              "tool_id": "prometheus",
+              "name": "Prometheus",
+              "source_url": "https://github.com/prometheus/prometheus/blob/ccdfcea89903f5966d3f6b73631f1b37f907dbeb/README.md",
+              "text": "* A **multi-dimensional** data model (time series defined by metric name and set of key/value dimensions)\n* PromQL, a **powerful and flexible query language** to leverage this dimensionality\n* No dependency on distributed storage; **single server nodes are autonomous**\n* An HTTP **pull model** for time series collection",
+              "line_start": 27,
+              "line_end": 30,
+              "text_chars": 321,
+              "text_sha256": "3fd5590b2ba34e9123c46f6ca6b7e482c2d7d68c325e04feb98153deba5b90a5"
+            },
+            {
+              "source_id": "doc:strace:4-4",
+              "tool_id": "strace",
+              "name": "strace",
+              "source_url": "https://github.com/strace/strace/blob/0cfc7cf26b4cd5ff3c1511d4ec1d68f88d3240a1/README.md",
+              "text": "This is [strace](https://strace.io) -- a diagnostic, debugging and instructional userspace utility with a traditional command-line interface for Linux.  It is used to monitor and tamper with interactions between processes and the Linux kernel, which include system calls, signal deliveries, and changes of process state.  The operation of strace is made possible by the kernel feature known as [ptrace](http://man7.org/linux/man-pages/man2/ptrace.2.html).",
+              "line_start": 4,
+              "line_end": 4,
+              "text_chars": 455,
+              "text_sha256": "2bbdcf7e5d5c0908b332a5794cc78bb4e9841f3823672f6d34cb578e2b210aa9"
+            },
+            {
+              "source_id": "doc:stress_ng:366-369",
+              "tool_id": "stress_ng",
+              "name": "stress-ng",
+              "source_url": "https://github.com/ColinIanKing/stress-ng/blob/331734720fd287233e8110782f8e9d87709abe79/README.md",
+              "text": "Run a mix of 4 I/O stressors and check for changes in disk S.M.A.R.T. metadata:\n```\nsudo stress-ng --iomix 4 --smart -t 30s\nstress-ng: info:  [1171471] setting to a 30 second run per stressor",
+              "line_start": 366,
+              "line_end": 369,
+              "text_chars": 191,
+              "text_sha256": "1be8d6690f92d16d701d1a00de2c8962aa48fc270ede3e9daeafbf4211a495ca"
+            },
+            {
+              "source_id": "doc:tcpdump:239-240",
+              "tool_id": "tcpdump",
+              "name": "tcpdump",
+              "source_url": "https://github.com/the-tcpdump-group/tcpdump/blob/3541bd5d38635e208d7dd47cc6ea2af00dd7ef0c/README.md",
+              "text": "  - Change something in the local protocol implementation and\n    redo the steps above.",
+              "line_start": 239,
+              "line_end": 240,
+              "text_chars": 87,
+              "text_sha256": "3bb2219bc26aabaf87661e5267e1efb1c3a3c2466f2e0985a6f8dca9d1ef2fdc"
+            },
+            {
+              "source_id": "doc:wrk:3-5",
+              "tool_id": "wrk",
+              "name": "wrk",
+              "source_url": "https://github.com/wg/wrk/blob/a211dd5a7050b1f9e8a9870b95513060e72ac4a0/README.md",
+              "text": "  wrk is a modern HTTP benchmarking tool capable of generating significant\n  load when run on a single multi-core CPU. It combines a multithreaded\n  design with scalable event notification systems such as epoll and kqueue.",
+              "line_start": 3,
+              "line_end": 5,
+              "text_chars": 222,
+              "text_sha256": "8be61b7a2ff2d7dde1294f6b470c131fdca9e608b8bbf5f4ff5b71c7932628f6"
+            }
+          ]
+        }
+      },
+      "answers": {
+        "retrieved_top3": {
+          "query_text": "Какая утилита покажет SMART ошибки и здоровье диска?",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "status": "ok",
+          "generation_used": true,
+          "generation_state": "generated",
+          "recommendations": [
+            {
+              "tool_id": "smartmontools",
+              "reason": "smartmontools предоставляет smartctl, который может показывать ошибки и здоровье диска с использованием технологии SMART.",
+              "source_ids": [
+                "doc:smartmontools:1-4"
+              ],
+              "name": "smartmontools",
+              "source_url": "https://github.com/smartmontools/smartmontools/blob/bd6a8303b107c882c284303d6500130d89f4b53e/README.md"
+            }
+          ]
+        },
+        "all_18": {
+          "query_text": "Какая утилита покажет SMART ошибки и здоровье диска?",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "status": "ok",
+          "generation_used": true,
+          "generation_state": "generated",
+          "recommendations": [
+            {
+              "tool_id": "smartmontools",
+              "reason": "smartmontools содержит утилиты для управления и мониторинга хранилищ с использованием технологии Self-Monitoring, Analysis and Reporting Technology System (SMART), которая встроена в большинство современных дисков ATA/SATA, SCSI/SAS и NVMe.",
+              "source_ids": [
+                "doc:smartmontools:1-4"
+              ],
+              "name": "smartmontools",
+              "source_url": "https://github.com/smartmontools/smartmontools/blob/bd6a8303b107c882c284303d6500130d89f4b53e/README.md"
+            },
+            {
+              "tool_id": "stress_ng",
+              "reason": "stress-ng может быть использован для проверки изменения метаданных SMART диска путем запуска нагрузки на 30 секунд.",
+              "source_ids": [
+                "doc:stress_ng:366-369"
+              ],
+              "name": "stress-ng",
+              "source_url": "https://github.com/ColinIanKing/stress-ng/blob/331734720fd287233e8110782f8e9d87709abe79/README.md"
+            }
+          ]
+        }
+      },
+      "observed_answer_seconds": {
+        "retrieved_top3": 2.9581799649749883,
+        "all_18": 2.0937503710156307
+      }
+    },
+    {
+      "query_id": "q005",
+      "family_id": "storage_health",
+      "query_text": "Надо проверить износ и температуру накопителя",
+      "gold_tool_ids": [
+        "nvme_cli",
+        "smartmontools"
+      ],
+      "contexts": {
+        "retrieved_top3": {
+          "query_text": "Надо проверить износ и температуру накопителя",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "retrieved_tool_ids": [
+            "smartmontools"
+          ],
+          "sources": [
+            {
+              "source_id": "doc:smartmontools:5-5",
+              "tool_id": "smartmontools",
+              "name": "smartmontools",
+              "source_url": "https://github.com/smartmontools/smartmontools/blob/bd6a8303b107c882c284303d6500130d89f4b53e/README.md",
+              "text": "In many cases, these utilities will provide advanced warning of disk degradation and failure.",
+              "line_start": 5,
+              "line_end": 5,
+              "text_chars": 93,
+              "text_sha256": "6016a4b47c602c88a53da61dc1dd30d5dd985917c7812d3c20539f92e60c88a1"
+            }
+          ]
+        },
+        "all_18": {
+          "query_text": "Надо проверить износ и температуру накопителя",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "retrieved_tool_ids": [
+            "smartmontools"
+          ],
+          "sources": [
+            {
+              "source_id": "doc:smartmontools:5-5",
+              "tool_id": "smartmontools",
+              "name": "smartmontools",
+              "source_url": "https://github.com/smartmontools/smartmontools/blob/bd6a8303b107c882c284303d6500130d89f4b53e/README.md",
+              "text": "In many cases, these utilities will provide advanced warning of disk degradation and failure.",
+              "line_start": 5,
+              "line_end": 5,
+              "text_chars": 93,
+              "text_sha256": "6016a4b47c602c88a53da61dc1dd30d5dd985917c7812d3c20539f92e60c88a1"
+            },
+            {
+              "source_id": "doc:bpftrace:12-13",
+              "tool_id": "bpftrace",
+              "name": "bpftrace",
+              "source_url": "https://github.com/bpftrace/bpftrace/blob/a210d36f00b8aed3eed672deb02aea941f3171c8/README.md",
+              "text": "bpftrace is a general purpose tracing tool and language for Linux. It leverages [eBPF](https://ebpf.io/what-is-ebpf/) to provide powerful, efficient tracing capabilities with minimal overhead.\nbpftrace uses [LLVM](https://llvm.org/) as a compiler backend, and [libbpf](https://github.com/libbpf/libbpf) for interacting with the Linux BPF subsystem, including kernel dynamic tracing ([kprobes](https://docs.kernel.org/trace/kprobes.html), [hardware and software perf events](https://docs.ebpf.io/linux/program-type/BPF_PROG_TYPE_PERF_EVENT/)), user-level dynamic tracing ([USDT](https://docs.ebpf.io/linux/concepts/usdt/),",
+              "line_start": 12,
+              "line_end": 13,
+              "text_chars": 621,
+              "text_sha256": "e1c9d55197cd4ed86da55a7eed1eb9ef0096aecc75dfbd284d5af7989d7e8efc"
+            },
+            {
+              "source_id": "doc:curl:32-35",
+              "tool_id": "curl",
+              "name": "curl",
+              "source_url": "https://github.com/curl/curl/blob/05e974cce55daf5586da59e078464cf8469f60bc/README.md",
+              "text": "Contact us on a suitable [mailing list](https://curl.se/mail/) or\nuse GitHub [issues](https://github.com/curl/curl/issues)/\n[pull requests](https://github.com/curl/curl/pulls)/\n[discussions](https://github.com/curl/curl/discussions).",
+              "line_start": 32,
+              "line_end": 35,
+              "text_chars": 233,
+              "text_sha256": "d5522b35603e2fc2594e400fbed3d563ac0c0cf504a4fe3a1718c1fec4843dc6"
+            },
+            {
+              "source_id": "doc:ethtool:838-841",
+              "tool_id": "ethtool",
+              "name": "ethtool",
+              "source_url": "https://git.kernel.org/pub/scm/network/ethtool/ethtool.git/tree/ethtool.8.in?id=bae2dbda89883ba47a8c6e3d1533aaff4f9b3e8f",
+              "text": ".B \\-S \\-\\-statistics\nQueries the specified network device for standard (IEEE, IETF, etc.), or NIC-\nand driver-specific statistics. NIC- and driver-specific statistics are\nrequested when no group of statistics is specified.",
+              "line_start": 838,
+              "line_end": 841,
+              "text_chars": 223,
+              "text_sha256": "d7ef9f234e495cf9fdadf29a4bbe48ab0523bb22960fce1b4469a87eeacc588e"
+            },
+            {
+              "source_id": "doc:fio:75-78",
+              "tool_id": "fio",
+              "name": "fio",
+              "source_url": "https://github.com/axboe/fio/blob/4b513f9591cc858c03bf9584f6aad3c3a40869e4/README.rst",
+              "text": "Fio was written by Jens Axboe <axboe@kernel.dk> to enable flexible testing of\nthe Linux I/O subsystem and schedulers. He got tired of writing specific test\napplications to simulate a given workload, and found that the existing I/O\nbenchmark/test tools out there weren't flexible enough to do what he wanted.",
+              "line_start": 75,
+              "line_end": 78,
+              "text_chars": 307,
+              "text_sha256": "d765de683ddb745fc0aa5ea044f8bf7595076d1857ed3d251987e00725bdf2fd"
+            },
+            {
+              "source_id": "doc:grafana:10-13",
+              "tool_id": "grafana",
+              "name": "Grafana",
+              "source_url": "https://github.com/grafana/grafana/blob/ec2981390a5e11c3fd10f34abc3f59feb01157bb/README.md",
+              "text": "- **Visualizations:** Fast and flexible client side graphs with a multitude of options. Panel plugins offer many different ways to visualize metrics and logs.\n- **Dynamic Dashboards:** Create dynamic & reusable dashboards with template variables that appear as dropdowns at the top of the dashboard.\n- **Explore Metrics:** Explore your data through ad-hoc queries and dynamic drilldown. Split view and compare different time ranges, queries and data sources side by side.\n- **Explore Logs:** Experience the magic of switching from metrics to logs with preserved label filters. Quickly search through all your logs or streaming them live.",
+              "line_start": 10,
+              "line_end": 13,
+              "text_chars": 637,
+              "text_sha256": "53cd3ab330731b1d80a6359e45298bf46157dbd0c3624d8b91b28bb473d6fa31"
+            },
+            {
+              "source_id": "doc:hey:23-23",
+              "tool_id": "hey",
+              "name": "hey",
+              "source_url": "https://github.com/rakyll/hey/blob/5626f79b8698df6daf9b25799c9805c6acc96740/README.md",
+              "text": "hey runs provided number of requests in the provided concurrency level and prints stats.",
+              "line_start": 23,
+              "line_end": 23,
+              "text_chars": 88,
+              "text_sha256": "afa4bb42bd6da175a5162d1709a790c34bc0c24d87924b2e85b39b4749073a6b"
+            },
+            {
+              "source_id": "doc:htop:15-15",
+              "tool_id": "htop",
+              "name": "htop",
+              "source_url": "https://github.com/htop-dev/htop/blob/b9dc8aae875cfe2f6f21131bd86c56b8b4c8ef6d/README.md",
+              "text": "`htop` is a cross-platform interactive process viewer.",
+              "line_start": 15,
+              "line_end": 15,
+              "text_chars": 54,
+              "text_sha256": "18feaf3fdcef73bb73f445ccc5b3583709d55c779fd523c4fb1740905ed8602c"
+            },
+            {
+              "source_id": "doc:hyperfine:3-3",
+              "tool_id": "hyperfine",
+              "name": "hyperfine",
+              "source_url": "https://github.com/sharkdp/hyperfine/blob/c5161524980522320c7d3425e714cc0965a869a5/README.md",
+              "text": "A command-line benchmarking tool.",
+              "line_start": 3,
+              "line_end": 3,
+              "text_chars": 33,
+              "text_sha256": "84488157a7559bbf573ff49343cfd9bc4588a6a75818c6d0bd0af91c2eb71433"
+            },
+            {
+              "source_id": "doc:iperf3:3-3",
+              "tool_id": "iperf3",
+              "name": "iperf3",
+              "source_url": "https://github.com/esnet/iperf/blob/51465ed648d477e26b7de3b5d998637e93a631b4/README.md",
+              "text": "iperf3:  A TCP, UDP, and SCTP network bandwidth measurement tool",
+              "line_start": 3,
+              "line_end": 3,
+              "text_chars": 64,
+              "text_sha256": "54f408016c20d6db00de3d4cc86918417021dd3a0aaa836aa1739a04c546f7da"
+            },
+            {
+              "source_id": "doc:node_exporter:66-69",
+              "tool_id": "node_exporter",
+              "name": "node_exporter",
+              "source_url": "https://github.com/prometheus/node_exporter/blob/0192dd896337e6eeb5935024cd5d8aec431caf3a/README.md",
+              "text": "    command:\n      - '--path.rootfs=/host'\n    network_mode: host\n    pid: host",
+              "line_start": 66,
+              "line_end": 69,
+              "text_chars": 79,
+              "text_sha256": "37e26e7b0bfa665210098755f70b52f4080e0ca793538fc88f388c5feb1e440f"
+            },
+            {
+              "source_id": "doc:nvme_cli:4-6",
+              "tool_id": "nvme_cli",
+              "name": "nvme-cli",
+              "source_url": "https://github.com/linux-nvme/nvme-cli/blob/3016f3bd74414a925389b2de0613941f6e573a79/README.md",
+              "text": "`nvme-cli` is the command line tool for managing NVMe devices. It is\nbuilt on the `libnvme` library. Together they support local NVMe drives,\nNVMe-oF fabrics (TCP, RDMA, FC), and many vendor-specific plugins.",
+              "line_start": 4,
+              "line_end": 6,
+              "text_chars": 208,
+              "text_sha256": "a0c48f0126192eae0151a28c23892aef4f08567142229fcf56ce06b467b860a2"
+            },
+            {
+              "source_id": "doc:perf:76-77",
+              "tool_id": "perf",
+              "name": "perf",
+              "source_url": "https://github.com/torvalds/linux/blob/946d9ed1aa021d572467a1cdcdc2991f89b788a1/tools/perf/Documentation/perf.txt",
+              "text": "covers hardware level (CPU/PMU, Performance Monitoring Unit) features\nand software features (software counters, tracepoints) as well.",
+              "line_start": 76,
+              "line_end": 77,
+              "text_chars": 133,
+              "text_sha256": "ef38e4b1f2adb6107c4c46e2bd7253f8756331b999865ce80ff1195c9dc90daa"
+            },
+            {
+              "source_id": "doc:prometheus:27-30",
+              "tool_id": "prometheus",
+              "name": "Prometheus",
+              "source_url": "https://github.com/prometheus/prometheus/blob/ccdfcea89903f5966d3f6b73631f1b37f907dbeb/README.md",
+              "text": "* A **multi-dimensional** data model (time series defined by metric name and set of key/value dimensions)\n* PromQL, a **powerful and flexible query language** to leverage this dimensionality\n* No dependency on distributed storage; **single server nodes are autonomous**\n* An HTTP **pull model** for time series collection",
+              "line_start": 27,
+              "line_end": 30,
+              "text_chars": 321,
+              "text_sha256": "3fd5590b2ba34e9123c46f6ca6b7e482c2d7d68c325e04feb98153deba5b90a5"
+            },
+            {
+              "source_id": "doc:strace:4-4",
+              "tool_id": "strace",
+              "name": "strace",
+              "source_url": "https://github.com/strace/strace/blob/0cfc7cf26b4cd5ff3c1511d4ec1d68f88d3240a1/README.md",
+              "text": "This is [strace](https://strace.io) -- a diagnostic, debugging and instructional userspace utility with a traditional command-line interface for Linux.  It is used to monitor and tamper with interactions between processes and the Linux kernel, which include system calls, signal deliveries, and changes of process state.  The operation of strace is made possible by the kernel feature known as [ptrace](http://man7.org/linux/man-pages/man2/ptrace.2.html).",
+              "line_start": 4,
+              "line_end": 4,
+              "text_chars": 455,
+              "text_sha256": "2bbdcf7e5d5c0908b332a5794cc78bb4e9841f3823672f6d34cb578e2b210aa9"
+            },
+            {
+              "source_id": "doc:stress_ng:7-9",
+              "tool_id": "stress_ng",
+              "name": "stress-ng",
+              "source_url": "https://github.com/ColinIanKing/stress-ng/blob/331734720fd287233e8110782f8e9d87709abe79/README.md",
+              "text": "stress-ng will stress test a computer system in various selectable ways. It\nwas designed to exercise various physical subsystems of a computer as well as\nthe various operating system kernel interfaces. Stress-ng features:",
+              "line_start": 7,
+              "line_end": 9,
+              "text_chars": 221,
+              "text_sha256": "1be62582a3ea48d683633a6a55b6ddacc1f5caddf1dc0a71eed81ce42ec0d260"
+            },
+            {
+              "source_id": "doc:tcpdump:239-240",
+              "tool_id": "tcpdump",
+              "name": "tcpdump",
+              "source_url": "https://github.com/the-tcpdump-group/tcpdump/blob/3541bd5d38635e208d7dd47cc6ea2af00dd7ef0c/README.md",
+              "text": "  - Change something in the local protocol implementation and\n    redo the steps above.",
+              "line_start": 239,
+              "line_end": 240,
+              "text_chars": 87,
+              "text_sha256": "3bb2219bc26aabaf87661e5267e1efb1c3a3c2466f2e0985a6f8dca9d1ef2fdc"
+            },
+            {
+              "source_id": "doc:wrk:3-5",
+              "tool_id": "wrk",
+              "name": "wrk",
+              "source_url": "https://github.com/wg/wrk/blob/a211dd5a7050b1f9e8a9870b95513060e72ac4a0/README.md",
+              "text": "  wrk is a modern HTTP benchmarking tool capable of generating significant\n  load when run on a single multi-core CPU. It combines a multithreaded\n  design with scalable event notification systems such as epoll and kqueue.",
+              "line_start": 3,
+              "line_end": 5,
+              "text_chars": 222,
+              "text_sha256": "8be61b7a2ff2d7dde1294f6b470c131fdca9e608b8bbf5f4ff5b71c7932628f6"
+            }
+          ]
+        }
+      },
+      "answers": {
+        "all_18": {
+          "query_text": "Надо проверить износ и температуру накопителя",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "status": "ok",
+          "generation_used": true,
+          "generation_state": "generated",
+          "recommendations": [
+            {
+              "tool_id": "smartmontools",
+              "reason": "smartmontools может предоставить предупреждения о деградации дисков и потенциально предотвратить неисправность накопителя.",
+              "source_ids": [
+                "doc:smartmontools:5-5"
+              ],
+              "name": "smartmontools",
+              "source_url": "https://github.com/smartmontools/smartmontools/blob/bd6a8303b107c882c284303d6500130d89f4b53e/README.md"
+            },
+            {
+              "tool_id": "ethtool",
+              "reason": "ethtool может быть использован для запроса стандартных и специфических для NIC и драйвера статистики, что может помочь в измерении температуры накопителя.",
+              "source_ids": [
+                "doc:ethtool:838-841"
+              ],
+              "name": "ethtool",
+              "source_url": "https://git.kernel.org/pub/scm/network/ethtool/ethtool.git/tree/ethtool.8.in?id=bae2dbda89883ba47a8c6e3d1533aaff4f9b3e8f"
+            }
+          ]
+        },
+        "retrieved_top3": {
+          "query_text": "Надо проверить износ и температуру накопителя",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "status": "ok",
+          "generation_used": true,
+          "generation_state": "generated",
+          "recommendations": [
+            {
+              "tool_id": "smartmontools",
+              "reason": "smartmontools может предоставить предупреждение о деформации диска и его потере, что может быть полезно для проверки износа и температуры накопителя.",
+              "source_ids": [
+                "doc:smartmontools:5-5"
+              ],
+              "name": "smartmontools",
+              "source_url": "https://github.com/smartmontools/smartmontools/blob/bd6a8303b107c882c284303d6500130d89f4b53e/README.md"
+            }
+          ]
+        }
+      },
+      "observed_answer_seconds": {
+        "all_18": 2.057038695027586,
+        "retrieved_top3": 0.8837003959924914
+      }
+    },
+    {
+      "query_id": "q006",
+      "family_id": "storage_health",
+      "query_text": "Как узнать о деградации SSD по его диагностическим атрибутам",
+      "gold_tool_ids": [
+        "nvme_cli",
+        "smartmontools"
+      ],
+      "contexts": {
+        "retrieved_top3": {
+          "query_text": "Как узнать о деградации SSD по его диагностическим атрибутам",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "retrieved_tool_ids": [
+            "smartmontools"
+          ],
+          "sources": [
+            {
+              "source_id": "doc:smartmontools:5-5",
+              "tool_id": "smartmontools",
+              "name": "smartmontools",
+              "source_url": "https://github.com/smartmontools/smartmontools/blob/bd6a8303b107c882c284303d6500130d89f4b53e/README.md",
+              "text": "In many cases, these utilities will provide advanced warning of disk degradation and failure.",
+              "line_start": 5,
+              "line_end": 5,
+              "text_chars": 93,
+              "text_sha256": "6016a4b47c602c88a53da61dc1dd30d5dd985917c7812d3c20539f92e60c88a1"
+            }
+          ]
+        },
+        "all_18": {
+          "query_text": "Как узнать о деградации SSD по его диагностическим атрибутам",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "retrieved_tool_ids": [
+            "smartmontools"
+          ],
+          "sources": [
+            {
+              "source_id": "doc:smartmontools:5-5",
+              "tool_id": "smartmontools",
+              "name": "smartmontools",
+              "source_url": "https://github.com/smartmontools/smartmontools/blob/bd6a8303b107c882c284303d6500130d89f4b53e/README.md",
+              "text": "In many cases, these utilities will provide advanced warning of disk degradation and failure.",
+              "line_start": 5,
+              "line_end": 5,
+              "text_chars": 93,
+              "text_sha256": "6016a4b47c602c88a53da61dc1dd30d5dd985917c7812d3c20539f92e60c88a1"
+            },
+            {
+              "source_id": "doc:bpftrace:12-13",
+              "tool_id": "bpftrace",
+              "name": "bpftrace",
+              "source_url": "https://github.com/bpftrace/bpftrace/blob/a210d36f00b8aed3eed672deb02aea941f3171c8/README.md",
+              "text": "bpftrace is a general purpose tracing tool and language for Linux. It leverages [eBPF](https://ebpf.io/what-is-ebpf/) to provide powerful, efficient tracing capabilities with minimal overhead.\nbpftrace uses [LLVM](https://llvm.org/) as a compiler backend, and [libbpf](https://github.com/libbpf/libbpf) for interacting with the Linux BPF subsystem, including kernel dynamic tracing ([kprobes](https://docs.kernel.org/trace/kprobes.html), [hardware and software perf events](https://docs.ebpf.io/linux/program-type/BPF_PROG_TYPE_PERF_EVENT/)), user-level dynamic tracing ([USDT](https://docs.ebpf.io/linux/concepts/usdt/),",
+              "line_start": 12,
+              "line_end": 13,
+              "text_chars": 621,
+              "text_sha256": "e1c9d55197cd4ed86da55a7eed1eb9ef0096aecc75dfbd284d5af7989d7e8efc"
+            },
+            {
+              "source_id": "doc:curl:32-35",
+              "tool_id": "curl",
+              "name": "curl",
+              "source_url": "https://github.com/curl/curl/blob/05e974cce55daf5586da59e078464cf8469f60bc/README.md",
+              "text": "Contact us on a suitable [mailing list](https://curl.se/mail/) or\nuse GitHub [issues](https://github.com/curl/curl/issues)/\n[pull requests](https://github.com/curl/curl/pulls)/\n[discussions](https://github.com/curl/curl/discussions).",
+              "line_start": 32,
+              "line_end": 35,
+              "text_chars": 233,
+              "text_sha256": "d5522b35603e2fc2594e400fbed3d563ac0c0cf504a4fe3a1718c1fec4843dc6"
+            },
+            {
+              "source_id": "doc:ethtool:838-841",
+              "tool_id": "ethtool",
+              "name": "ethtool",
+              "source_url": "https://git.kernel.org/pub/scm/network/ethtool/ethtool.git/tree/ethtool.8.in?id=bae2dbda89883ba47a8c6e3d1533aaff4f9b3e8f",
+              "text": ".B \\-S \\-\\-statistics\nQueries the specified network device for standard (IEEE, IETF, etc.), or NIC-\nand driver-specific statistics. NIC- and driver-specific statistics are\nrequested when no group of statistics is specified.",
+              "line_start": 838,
+              "line_end": 841,
+              "text_chars": 223,
+              "text_sha256": "d7ef9f234e495cf9fdadf29a4bbe48ab0523bb22960fce1b4469a87eeacc588e"
+            },
+            {
+              "source_id": "doc:fio:75-78",
+              "tool_id": "fio",
+              "name": "fio",
+              "source_url": "https://github.com/axboe/fio/blob/4b513f9591cc858c03bf9584f6aad3c3a40869e4/README.rst",
+              "text": "Fio was written by Jens Axboe <axboe@kernel.dk> to enable flexible testing of\nthe Linux I/O subsystem and schedulers. He got tired of writing specific test\napplications to simulate a given workload, and found that the existing I/O\nbenchmark/test tools out there weren't flexible enough to do what he wanted.",
+              "line_start": 75,
+              "line_end": 78,
+              "text_chars": 307,
+              "text_sha256": "d765de683ddb745fc0aa5ea044f8bf7595076d1857ed3d251987e00725bdf2fd"
+            },
+            {
+              "source_id": "doc:grafana:10-13",
+              "tool_id": "grafana",
+              "name": "Grafana",
+              "source_url": "https://github.com/grafana/grafana/blob/ec2981390a5e11c3fd10f34abc3f59feb01157bb/README.md",
+              "text": "- **Visualizations:** Fast and flexible client side graphs with a multitude of options. Panel plugins offer many different ways to visualize metrics and logs.\n- **Dynamic Dashboards:** Create dynamic & reusable dashboards with template variables that appear as dropdowns at the top of the dashboard.\n- **Explore Metrics:** Explore your data through ad-hoc queries and dynamic drilldown. Split view and compare different time ranges, queries and data sources side by side.\n- **Explore Logs:** Experience the magic of switching from metrics to logs with preserved label filters. Quickly search through all your logs or streaming them live.",
+              "line_start": 10,
+              "line_end": 13,
+              "text_chars": 637,
+              "text_sha256": "53cd3ab330731b1d80a6359e45298bf46157dbd0c3624d8b91b28bb473d6fa31"
+            },
+            {
+              "source_id": "doc:hey:23-23",
+              "tool_id": "hey",
+              "name": "hey",
+              "source_url": "https://github.com/rakyll/hey/blob/5626f79b8698df6daf9b25799c9805c6acc96740/README.md",
+              "text": "hey runs provided number of requests in the provided concurrency level and prints stats.",
+              "line_start": 23,
+              "line_end": 23,
+              "text_chars": 88,
+              "text_sha256": "afa4bb42bd6da175a5162d1709a790c34bc0c24d87924b2e85b39b4749073a6b"
+            },
+            {
+              "source_id": "doc:htop:15-15",
+              "tool_id": "htop",
+              "name": "htop",
+              "source_url": "https://github.com/htop-dev/htop/blob/b9dc8aae875cfe2f6f21131bd86c56b8b4c8ef6d/README.md",
+              "text": "`htop` is a cross-platform interactive process viewer.",
+              "line_start": 15,
+              "line_end": 15,
+              "text_chars": 54,
+              "text_sha256": "18feaf3fdcef73bb73f445ccc5b3583709d55c779fd523c4fb1740905ed8602c"
+            },
+            {
+              "source_id": "doc:hyperfine:3-3",
+              "tool_id": "hyperfine",
+              "name": "hyperfine",
+              "source_url": "https://github.com/sharkdp/hyperfine/blob/c5161524980522320c7d3425e714cc0965a869a5/README.md",
+              "text": "A command-line benchmarking tool.",
+              "line_start": 3,
+              "line_end": 3,
+              "text_chars": 33,
+              "text_sha256": "84488157a7559bbf573ff49343cfd9bc4588a6a75818c6d0bd0af91c2eb71433"
+            },
+            {
+              "source_id": "doc:iperf3:3-3",
+              "tool_id": "iperf3",
+              "name": "iperf3",
+              "source_url": "https://github.com/esnet/iperf/blob/51465ed648d477e26b7de3b5d998637e93a631b4/README.md",
+              "text": "iperf3:  A TCP, UDP, and SCTP network bandwidth measurement tool",
+              "line_start": 3,
+              "line_end": 3,
+              "text_chars": 64,
+              "text_sha256": "54f408016c20d6db00de3d4cc86918417021dd3a0aaa836aa1739a04c546f7da"
+            },
+            {
+              "source_id": "doc:node_exporter:66-69",
+              "tool_id": "node_exporter",
+              "name": "node_exporter",
+              "source_url": "https://github.com/prometheus/node_exporter/blob/0192dd896337e6eeb5935024cd5d8aec431caf3a/README.md",
+              "text": "    command:\n      - '--path.rootfs=/host'\n    network_mode: host\n    pid: host",
+              "line_start": 66,
+              "line_end": 69,
+              "text_chars": 79,
+              "text_sha256": "37e26e7b0bfa665210098755f70b52f4080e0ca793538fc88f388c5feb1e440f"
+            },
+            {
+              "source_id": "doc:nvme_cli:4-6",
+              "tool_id": "nvme_cli",
+              "name": "nvme-cli",
+              "source_url": "https://github.com/linux-nvme/nvme-cli/blob/3016f3bd74414a925389b2de0613941f6e573a79/README.md",
+              "text": "`nvme-cli` is the command line tool for managing NVMe devices. It is\nbuilt on the `libnvme` library. Together they support local NVMe drives,\nNVMe-oF fabrics (TCP, RDMA, FC), and many vendor-specific plugins.",
+              "line_start": 4,
+              "line_end": 6,
+              "text_chars": 208,
+              "text_sha256": "a0c48f0126192eae0151a28c23892aef4f08567142229fcf56ce06b467b860a2"
+            },
+            {
+              "source_id": "doc:perf:76-77",
+              "tool_id": "perf",
+              "name": "perf",
+              "source_url": "https://github.com/torvalds/linux/blob/946d9ed1aa021d572467a1cdcdc2991f89b788a1/tools/perf/Documentation/perf.txt",
+              "text": "covers hardware level (CPU/PMU, Performance Monitoring Unit) features\nand software features (software counters, tracepoints) as well.",
+              "line_start": 76,
+              "line_end": 77,
+              "text_chars": 133,
+              "text_sha256": "ef38e4b1f2adb6107c4c46e2bd7253f8756331b999865ce80ff1195c9dc90daa"
+            },
+            {
+              "source_id": "doc:prometheus:27-30",
+              "tool_id": "prometheus",
+              "name": "Prometheus",
+              "source_url": "https://github.com/prometheus/prometheus/blob/ccdfcea89903f5966d3f6b73631f1b37f907dbeb/README.md",
+              "text": "* A **multi-dimensional** data model (time series defined by metric name and set of key/value dimensions)\n* PromQL, a **powerful and flexible query language** to leverage this dimensionality\n* No dependency on distributed storage; **single server nodes are autonomous**\n* An HTTP **pull model** for time series collection",
+              "line_start": 27,
+              "line_end": 30,
+              "text_chars": 321,
+              "text_sha256": "3fd5590b2ba34e9123c46f6ca6b7e482c2d7d68c325e04feb98153deba5b90a5"
+            },
+            {
+              "source_id": "doc:strace:4-4",
+              "tool_id": "strace",
+              "name": "strace",
+              "source_url": "https://github.com/strace/strace/blob/0cfc7cf26b4cd5ff3c1511d4ec1d68f88d3240a1/README.md",
+              "text": "This is [strace](https://strace.io) -- a diagnostic, debugging and instructional userspace utility with a traditional command-line interface for Linux.  It is used to monitor and tamper with interactions between processes and the Linux kernel, which include system calls, signal deliveries, and changes of process state.  The operation of strace is made possible by the kernel feature known as [ptrace](http://man7.org/linux/man-pages/man2/ptrace.2.html).",
+              "line_start": 4,
+              "line_end": 4,
+              "text_chars": 455,
+              "text_sha256": "2bbdcf7e5d5c0908b332a5794cc78bb4e9841f3823672f6d34cb578e2b210aa9"
+            },
+            {
+              "source_id": "doc:stress_ng:7-9",
+              "tool_id": "stress_ng",
+              "name": "stress-ng",
+              "source_url": "https://github.com/ColinIanKing/stress-ng/blob/331734720fd287233e8110782f8e9d87709abe79/README.md",
+              "text": "stress-ng will stress test a computer system in various selectable ways. It\nwas designed to exercise various physical subsystems of a computer as well as\nthe various operating system kernel interfaces. Stress-ng features:",
+              "line_start": 7,
+              "line_end": 9,
+              "text_chars": 221,
+              "text_sha256": "1be62582a3ea48d683633a6a55b6ddacc1f5caddf1dc0a71eed81ce42ec0d260"
+            },
+            {
+              "source_id": "doc:tcpdump:239-240",
+              "tool_id": "tcpdump",
+              "name": "tcpdump",
+              "source_url": "https://github.com/the-tcpdump-group/tcpdump/blob/3541bd5d38635e208d7dd47cc6ea2af00dd7ef0c/README.md",
+              "text": "  - Change something in the local protocol implementation and\n    redo the steps above.",
+              "line_start": 239,
+              "line_end": 240,
+              "text_chars": 87,
+              "text_sha256": "3bb2219bc26aabaf87661e5267e1efb1c3a3c2466f2e0985a6f8dca9d1ef2fdc"
+            },
+            {
+              "source_id": "doc:wrk:3-5",
+              "tool_id": "wrk",
+              "name": "wrk",
+              "source_url": "https://github.com/wg/wrk/blob/a211dd5a7050b1f9e8a9870b95513060e72ac4a0/README.md",
+              "text": "  wrk is a modern HTTP benchmarking tool capable of generating significant\n  load when run on a single multi-core CPU. It combines a multithreaded\n  design with scalable event notification systems such as epoll and kqueue.",
+              "line_start": 3,
+              "line_end": 5,
+              "text_chars": 222,
+              "text_sha256": "8be61b7a2ff2d7dde1294f6b470c131fdca9e608b8bbf5f4ff5b71c7932628f6"
+            }
+          ]
+        }
+      },
+      "answers": {
+        "retrieved_top3": {
+          "query_text": "Как узнать о деградации SSD по его диагностическим атрибутам",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "status": "ok",
+          "generation_used": true,
+          "generation_state": "generated",
+          "recommendations": [
+            {
+              "tool_id": "smartmontools",
+              "reason": "smartmontools предоставляет инструменты для предупреждения о деградации и потере дисков в большинстве случаев, что может помочь в определении состояния SSD.",
+              "source_ids": [
+                "doc:smartmontools:5-5"
+              ],
+              "name": "smartmontools",
+              "source_url": "https://github.com/smartmontools/smartmontools/blob/bd6a8303b107c882c284303d6500130d89f4b53e/README.md"
+            }
+          ]
+        },
+        "all_18": {
+          "query_text": "Как узнать о деградации SSD по его диагностическим атрибутам",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "status": "ok",
+          "generation_used": true,
+          "generation_state": "generated",
+          "recommendations": [
+            {
+              "tool_id": "smartmontools",
+              "reason": "smartmontools предоставляет предупреждения о деградации дисков и их поломке с помощью диагностических атрибутов SSD.",
+              "source_ids": [
+                "doc:smartmontools:5-5"
+              ],
+              "name": "smartmontools",
+              "source_url": "https://github.com/smartmontools/smartmontools/blob/bd6a8303b107c882c284303d6500130d89f4b53e/README.md"
+            },
+            {
+              "tool_id": "perf",
+              "reason": "perf предоставляет мощные и эффективные возможности трассировки с минимальным затратом ресурсов, включая трассировку аппаратных и программных событий.",
+              "source_ids": [
+                "doc:perf:76-77"
+              ],
+              "name": "perf",
+              "source_url": "https://github.com/torvalds/linux/blob/946d9ed1aa021d572467a1cdcdc2991f89b788a1/tools/perf/Documentation/perf.txt"
+            },
+            {
+              "tool_id": "nvme_cli",
+              "reason": "nvme-cli предоставляет командную строку инструмент для управления NVMe устройствами, включая локальные NVMe диски и NVMe-oF фабрики (TCP, RDMA, FC).",
+              "source_ids": [
+                "doc:nvme_cli:4-6"
+              ],
+              "name": "nvme-cli",
+              "source_url": "https://github.com/linux-nvme/nvme-cli/blob/3016f3bd74414a925389b2de0613941f6e573a79/README.md"
+            }
+          ]
+        }
+      },
+      "observed_answer_seconds": {
+        "retrieved_top3": 0.9144169840146787,
+        "all_18": 2.5816480700159445
+      }
+    },
+    {
+      "query_id": "q010",
+      "family_id": "network_bandwidth",
+      "query_text": "Как измерить TCP throughput между двумя машинами?",
+      "gold_tool_ids": [
+        "iperf3"
+      ],
+      "contexts": {
+        "retrieved_top3": {
+          "query_text": "Как измерить TCP throughput между двумя машинами?",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "retrieved_tool_ids": [
+            "iperf3"
+          ],
+          "sources": [
+            {
+              "source_id": "doc:iperf3:3-3",
+              "tool_id": "iperf3",
+              "name": "iperf3",
+              "source_url": "https://github.com/esnet/iperf/blob/51465ed648d477e26b7de3b5d998637e93a631b4/README.md",
+              "text": "iperf3:  A TCP, UDP, and SCTP network bandwidth measurement tool",
+              "line_start": 3,
+              "line_end": 3,
+              "text_chars": 64,
+              "text_sha256": "54f408016c20d6db00de3d4cc86918417021dd3a0aaa836aa1739a04c546f7da"
+            }
+          ]
+        },
+        "all_18": {
+          "query_text": "Как измерить TCP throughput между двумя машинами?",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "retrieved_tool_ids": [
+            "iperf3"
+          ],
+          "sources": [
+            {
+              "source_id": "doc:iperf3:3-3",
+              "tool_id": "iperf3",
+              "name": "iperf3",
+              "source_url": "https://github.com/esnet/iperf/blob/51465ed648d477e26b7de3b5d998637e93a631b4/README.md",
+              "text": "iperf3:  A TCP, UDP, and SCTP network bandwidth measurement tool",
+              "line_start": 3,
+              "line_end": 3,
+              "text_chars": 64,
+              "text_sha256": "54f408016c20d6db00de3d4cc86918417021dd3a0aaa836aa1739a04c546f7da"
+            },
+            {
+              "source_id": "doc:bpftrace:12-13",
+              "tool_id": "bpftrace",
+              "name": "bpftrace",
+              "source_url": "https://github.com/bpftrace/bpftrace/blob/a210d36f00b8aed3eed672deb02aea941f3171c8/README.md",
+              "text": "bpftrace is a general purpose tracing tool and language for Linux. It leverages [eBPF](https://ebpf.io/what-is-ebpf/) to provide powerful, efficient tracing capabilities with minimal overhead.\nbpftrace uses [LLVM](https://llvm.org/) as a compiler backend, and [libbpf](https://github.com/libbpf/libbpf) for interacting with the Linux BPF subsystem, including kernel dynamic tracing ([kprobes](https://docs.kernel.org/trace/kprobes.html), [hardware and software perf events](https://docs.ebpf.io/linux/program-type/BPF_PROG_TYPE_PERF_EVENT/)), user-level dynamic tracing ([USDT](https://docs.ebpf.io/linux/concepts/usdt/),",
+              "line_start": 12,
+              "line_end": 13,
+              "text_chars": 621,
+              "text_sha256": "e1c9d55197cd4ed86da55a7eed1eb9ef0096aecc75dfbd284d5af7989d7e8efc"
+            },
+            {
+              "source_id": "doc:curl:32-35",
+              "tool_id": "curl",
+              "name": "curl",
+              "source_url": "https://github.com/curl/curl/blob/05e974cce55daf5586da59e078464cf8469f60bc/README.md",
+              "text": "Contact us on a suitable [mailing list](https://curl.se/mail/) or\nuse GitHub [issues](https://github.com/curl/curl/issues)/\n[pull requests](https://github.com/curl/curl/pulls)/\n[discussions](https://github.com/curl/curl/discussions).",
+              "line_start": 32,
+              "line_end": 35,
+              "text_chars": 233,
+              "text_sha256": "d5522b35603e2fc2594e400fbed3d563ac0c0cf504a4fe3a1718c1fec4843dc6"
+            },
+            {
+              "source_id": "doc:ethtool:718-721",
+              "tool_id": "ethtool",
+              "name": "ethtool",
+              "source_url": "https://git.kernel.org/pub/scm/network/ethtool/ethtool.git/tree/ethtool.8.in?id=bae2dbda89883ba47a8c6e3d1533aaff4f9b3e8f",
+              "text": "Specifies the state of TCP data split.\n.TP\n.BI hds\\-thresh \\ N\nSpecifies the threshold value of tcp data split",
+              "line_start": 718,
+              "line_end": 721,
+              "text_chars": 110,
+              "text_sha256": "f3b40225b2cbdf184b463a202b30308d54ac48aa2b08ea52628f58308c62d889"
+            },
+            {
+              "source_id": "doc:fio:75-78",
+              "tool_id": "fio",
+              "name": "fio",
+              "source_url": "https://github.com/axboe/fio/blob/4b513f9591cc858c03bf9584f6aad3c3a40869e4/README.rst",
+              "text": "Fio was written by Jens Axboe <axboe@kernel.dk> to enable flexible testing of\nthe Linux I/O subsystem and schedulers. He got tired of writing specific test\napplications to simulate a given workload, and found that the existing I/O\nbenchmark/test tools out there weren't flexible enough to do what he wanted.",
+              "line_start": 75,
+              "line_end": 78,
+              "text_chars": 307,
+              "text_sha256": "d765de683ddb745fc0aa5ea044f8bf7595076d1857ed3d251987e00725bdf2fd"
+            },
+            {
+              "source_id": "doc:grafana:10-13",
+              "tool_id": "grafana",
+              "name": "Grafana",
+              "source_url": "https://github.com/grafana/grafana/blob/ec2981390a5e11c3fd10f34abc3f59feb01157bb/README.md",
+              "text": "- **Visualizations:** Fast and flexible client side graphs with a multitude of options. Panel plugins offer many different ways to visualize metrics and logs.\n- **Dynamic Dashboards:** Create dynamic & reusable dashboards with template variables that appear as dropdowns at the top of the dashboard.\n- **Explore Metrics:** Explore your data through ad-hoc queries and dynamic drilldown. Split view and compare different time ranges, queries and data sources side by side.\n- **Explore Logs:** Experience the magic of switching from metrics to logs with preserved label filters. Quickly search through all your logs or streaming them live.",
+              "line_start": 10,
+              "line_end": 13,
+              "text_chars": 637,
+              "text_sha256": "53cd3ab330731b1d80a6359e45298bf46157dbd0c3624d8b91b28bb473d6fa31"
+            },
+            {
+              "source_id": "doc:hey:56-59",
+              "tool_id": "hey",
+              "name": "hey",
+              "source_url": "https://github.com/rakyll/hey/blob/5626f79b8698df6daf9b25799c9805c6acc96740/README.md",
+              "text": "  -disable-compression  Disable compression.\n  -disable-keepalive    Disable keep-alive, prevents re-use of TCP\n                        connections between different HTTP requests.\n  -disable-redirects    Disable following of HTTP redirects",
+              "line_start": 56,
+              "line_end": 59,
+              "text_chars": 240,
+              "text_sha256": "04e4dd467176bcfff6858444b19469b72ace1c00c45cbe90d111e65fe65262a5"
+            },
+            {
+              "source_id": "doc:htop:15-15",
+              "tool_id": "htop",
+              "name": "htop",
+              "source_url": "https://github.com/htop-dev/htop/blob/b9dc8aae875cfe2f6f21131bd86c56b8b4c8ef6d/README.md",
+              "text": "`htop` is a cross-platform interactive process viewer.",
+              "line_start": 15,
+              "line_end": 15,
+              "text_chars": 54,
+              "text_sha256": "18feaf3fdcef73bb73f445ccc5b3583709d55c779fd523c4fb1740905ed8602c"
+            },
+            {
+              "source_id": "doc:hyperfine:3-3",
+              "tool_id": "hyperfine",
+              "name": "hyperfine",
+              "source_url": "https://github.com/sharkdp/hyperfine/blob/c5161524980522320c7d3425e714cc0965a869a5/README.md",
+              "text": "A command-line benchmarking tool.",
+              "line_start": 3,
+              "line_end": 3,
+              "text_chars": 33,
+              "text_sha256": "84488157a7559bbf573ff49343cfd9bc4588a6a75818c6d0bd0af91c2eb71433"
+            },
+            {
+              "source_id": "doc:node_exporter:328-331",
+              "tool_id": "node_exporter",
+              "name": "node_exporter",
+              "source_url": "https://github.com/prometheus/node_exporter/blob/0192dd896337e6eeb5935024cd5d8aec431caf3a/README.md",
+              "text": "Using `--collector.sysctl.include=net.ipv4.tcp_rmem:min,default,max` the collector will expose:\n```\nnode_sysctl_net_ipv4_tcp_rmem_min 4096\nnode_sysctl_net_ipv4_tcp_rmem_default 131072",
+              "line_start": 328,
+              "line_end": 331,
+              "text_chars": 183,
+              "text_sha256": "ef215ed0691d42a611abd809cc3008f5da512aed876fd577117920040acb7868"
+            },
+            {
+              "source_id": "doc:nvme_cli:4-6",
+              "tool_id": "nvme_cli",
+              "name": "nvme-cli",
+              "source_url": "https://github.com/linux-nvme/nvme-cli/blob/3016f3bd74414a925389b2de0613941f6e573a79/README.md",
+              "text": "`nvme-cli` is the command line tool for managing NVMe devices. It is\nbuilt on the `libnvme` library. Together they support local NVMe drives,\nNVMe-oF fabrics (TCP, RDMA, FC), and many vendor-specific plugins.",
+              "line_start": 4,
+              "line_end": 6,
+              "text_chars": 208,
+              "text_sha256": "a0c48f0126192eae0151a28c23892aef4f08567142229fcf56ce06b467b860a2"
+            },
+            {
+              "source_id": "doc:perf:76-77",
+              "tool_id": "perf",
+              "name": "perf",
+              "source_url": "https://github.com/torvalds/linux/blob/946d9ed1aa021d572467a1cdcdc2991f89b788a1/tools/perf/Documentation/perf.txt",
+              "text": "covers hardware level (CPU/PMU, Performance Monitoring Unit) features\nand software features (software counters, tracepoints) as well.",
+              "line_start": 76,
+              "line_end": 77,
+              "text_chars": 133,
+              "text_sha256": "ef38e4b1f2adb6107c4c46e2bd7253f8756331b999865ce80ff1195c9dc90daa"
+            },
+            {
+              "source_id": "doc:prometheus:27-30",
+              "tool_id": "prometheus",
+              "name": "Prometheus",
+              "source_url": "https://github.com/prometheus/prometheus/blob/ccdfcea89903f5966d3f6b73631f1b37f907dbeb/README.md",
+              "text": "* A **multi-dimensional** data model (time series defined by metric name and set of key/value dimensions)\n* PromQL, a **powerful and flexible query language** to leverage this dimensionality\n* No dependency on distributed storage; **single server nodes are autonomous**\n* An HTTP **pull model** for time series collection",
+              "line_start": 27,
+              "line_end": 30,
+              "text_chars": 321,
+              "text_sha256": "3fd5590b2ba34e9123c46f6ca6b7e482c2d7d68c325e04feb98153deba5b90a5"
+            },
+            {
+              "source_id": "doc:smartmontools:5-5",
+              "tool_id": "smartmontools",
+              "name": "smartmontools",
+              "source_url": "https://github.com/smartmontools/smartmontools/blob/bd6a8303b107c882c284303d6500130d89f4b53e/README.md",
+              "text": "In many cases, these utilities will provide advanced warning of disk degradation and failure.",
+              "line_start": 5,
+              "line_end": 5,
+              "text_chars": 93,
+              "text_sha256": "6016a4b47c602c88a53da61dc1dd30d5dd985917c7812d3c20539f92e60c88a1"
+            },
+            {
+              "source_id": "doc:strace:4-4",
+              "tool_id": "strace",
+              "name": "strace",
+              "source_url": "https://github.com/strace/strace/blob/0cfc7cf26b4cd5ff3c1511d4ec1d68f88d3240a1/README.md",
+              "text": "This is [strace](https://strace.io) -- a diagnostic, debugging and instructional userspace utility with a traditional command-line interface for Linux.  It is used to monitor and tamper with interactions between processes and the Linux kernel, which include system calls, signal deliveries, and changes of process state.  The operation of strace is made possible by the kernel feature known as [ptrace](http://man7.org/linux/man-pages/man2/ptrace.2.html).",
+              "line_start": 4,
+              "line_end": 4,
+              "text_chars": 455,
+              "text_sha256": "2bbdcf7e5d5c0908b332a5794cc78bb4e9841f3823672f6d34cb578e2b210aa9"
+            },
+            {
+              "source_id": "doc:stress_ng:32-35",
+              "tool_id": "stress_ng",
+              "name": "stress-ng",
+              "source_url": "https://github.com/ColinIanKing/stress-ng/blob/331734720fd287233e8110782f8e9d87709abe79/README.md",
+              "text": "stress-ng can also measure test throughput rates; this can be useful to observe\nperformance changes across different operating system releases or types of\nhardware. However, it has never been intended to be used as a precise benchmark\ntest suite, so do NOT use it in this manner.",
+              "line_start": 32,
+              "line_end": 35,
+              "text_chars": 279,
+              "text_sha256": "80dd13efdeecd4b9191d0cbea2f9e8b0308dc7e3b17b6c78f6722ace01db5051"
+            },
+            {
+              "source_id": "doc:tcpdump:204-207",
+              "tool_id": "tcpdump",
+              "name": "tcpdump",
+              "source_url": "https://github.com/the-tcpdump-group/tcpdump/blob/3541bd5d38635e208d7dd47cc6ea2af00dd7ef0c/README.md",
+              "text": "The problem I was looking at was the bulk-data-transfer\nthroughput of medium delay network paths (1-6 sec.  round trip\ntime) under typical DARPA Internet conditions.  The trace of the\nftp transfer of a large file was used as the raw data source.",
+              "line_start": 204,
+              "line_end": 207,
+              "text_chars": 245,
+              "text_sha256": "1d50087acd97ec54a74aeb17b6f78c5a1c8a86de7dcd7b33934fc38ec4258d84"
+            },
+            {
+              "source_id": "doc:wrk:3-5",
+              "tool_id": "wrk",
+              "name": "wrk",
+              "source_url": "https://github.com/wg/wrk/blob/a211dd5a7050b1f9e8a9870b95513060e72ac4a0/README.md",
+              "text": "  wrk is a modern HTTP benchmarking tool capable of generating significant\n  load when run on a single multi-core CPU. It combines a multithreaded\n  design with scalable event notification systems such as epoll and kqueue.",
+              "line_start": 3,
+              "line_end": 5,
+              "text_chars": 222,
+              "text_sha256": "8be61b7a2ff2d7dde1294f6b470c131fdca9e608b8bbf5f4ff5b71c7932628f6"
+            }
+          ]
+        }
+      },
+      "answers": {
+        "all_18": {
+          "query_text": "Как измерить TCP throughput между двумя машинами?",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "status": "ok",
+          "generation_used": true,
+          "generation_state": "generated",
+          "recommendations": [
+            {
+              "tool_id": "iperf3",
+              "reason": "iperf3 является инструментом для измерения TCP, UDP и SCTP сетевых потоков, что может быть полезно для измерения throughput между двумя машинами.",
+              "source_ids": [
+                "doc:iperf3:3-3"
+              ],
+              "name": "iperf3",
+              "source_url": "https://github.com/esnet/iperf/blob/51465ed648d477e26b7de3b5d998637e93a631b4/README.md"
+            },
+            {
+              "tool_id": "wrk",
+              "reason": "wrk — это инструмент для создания значительного количества нагрузки на HTTP-серверы, что может быть полезно для измерения throughput между двумя машинами.",
+              "source_ids": [
+                "doc:wrk:3-5"
+              ],
+              "name": "wrk",
+              "source_url": "https://github.com/wg/wrk/blob/a211dd5a7050b1f9e8a9870b95513060e72ac4a0/README.md"
+            },
+            {
+              "tool_id": "ethtool",
+              "reason": "ethtool может быть использован для настройки параметров TCP датчика, что может помочь в измерении throughput между двумя машинами.",
+              "source_ids": [
+                "doc:ethtool:718-721"
+              ],
+              "name": "ethtool",
+              "source_url": "https://git.kernel.org/pub/scm/network/ethtool/ethtool.git/tree/ethtool.8.in?id=bae2dbda89883ba47a8c6e3d1533aaff4f9b3e8f"
+            }
+          ]
+        },
+        "retrieved_top3": {
+          "query_text": "Как измерить TCP throughput между двумя машинами?",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "status": "ok",
+          "generation_used": true,
+          "generation_state": "generated",
+          "recommendations": [
+            {
+              "tool_id": "iperf3",
+              "reason": "iperf3 является TCP, UDP и SCTP сетевым инструментом для измерения скорости передачи данных, что делает его подходящим для измерения TCP throughput между двумя машинами.",
+              "source_ids": [
+                "doc:iperf3:3-3"
+              ],
+              "name": "iperf3",
+              "source_url": "https://github.com/esnet/iperf/blob/51465ed648d477e26b7de3b5d998637e93a631b4/README.md"
+            }
+          ]
+        }
+      },
+      "observed_answer_seconds": {
+        "all_18": 2.8391325790435076,
+        "retrieved_top3": 0.9573240480385721
+      }
+    },
+    {
+      "query_id": "q011",
+      "family_id": "network_bandwidth",
+      "query_text": "Нужно проверить скорость сети и UDP потери",
+      "gold_tool_ids": [
+        "iperf3"
+      ],
+      "contexts": {
+        "retrieved_top3": {
+          "query_text": "Нужно проверить скорость сети и UDP потери",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "retrieved_tool_ids": [
+            "iperf3"
+          ],
+          "sources": [
+            {
+              "source_id": "doc:iperf3:3-3",
+              "tool_id": "iperf3",
+              "name": "iperf3",
+              "source_url": "https://github.com/esnet/iperf/blob/51465ed648d477e26b7de3b5d998637e93a631b4/README.md",
+              "text": "iperf3:  A TCP, UDP, and SCTP network bandwidth measurement tool",
+              "line_start": 3,
+              "line_end": 3,
+              "text_chars": 64,
+              "text_sha256": "54f408016c20d6db00de3d4cc86918417021dd3a0aaa836aa1739a04c546f7da"
+            }
+          ]
+        },
+        "all_18": {
+          "query_text": "Нужно проверить скорость сети и UDP потери",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "retrieved_tool_ids": [
+            "iperf3"
+          ],
+          "sources": [
+            {
+              "source_id": "doc:iperf3:3-3",
+              "tool_id": "iperf3",
+              "name": "iperf3",
+              "source_url": "https://github.com/esnet/iperf/blob/51465ed648d477e26b7de3b5d998637e93a631b4/README.md",
+              "text": "iperf3:  A TCP, UDP, and SCTP network bandwidth measurement tool",
+              "line_start": 3,
+              "line_end": 3,
+              "text_chars": 64,
+              "text_sha256": "54f408016c20d6db00de3d4cc86918417021dd3a0aaa836aa1739a04c546f7da"
+            },
+            {
+              "source_id": "doc:bpftrace:12-13",
+              "tool_id": "bpftrace",
+              "name": "bpftrace",
+              "source_url": "https://github.com/bpftrace/bpftrace/blob/a210d36f00b8aed3eed672deb02aea941f3171c8/README.md",
+              "text": "bpftrace is a general purpose tracing tool and language for Linux. It leverages [eBPF](https://ebpf.io/what-is-ebpf/) to provide powerful, efficient tracing capabilities with minimal overhead.\nbpftrace uses [LLVM](https://llvm.org/) as a compiler backend, and [libbpf](https://github.com/libbpf/libbpf) for interacting with the Linux BPF subsystem, including kernel dynamic tracing ([kprobes](https://docs.kernel.org/trace/kprobes.html), [hardware and software perf events](https://docs.ebpf.io/linux/program-type/BPF_PROG_TYPE_PERF_EVENT/)), user-level dynamic tracing ([USDT](https://docs.ebpf.io/linux/concepts/usdt/),",
+              "line_start": 12,
+              "line_end": 13,
+              "text_chars": 621,
+              "text_sha256": "e1c9d55197cd4ed86da55a7eed1eb9ef0096aecc75dfbd284d5af7989d7e8efc"
+            },
+            {
+              "source_id": "doc:curl:32-35",
+              "tool_id": "curl",
+              "name": "curl",
+              "source_url": "https://github.com/curl/curl/blob/05e974cce55daf5586da59e078464cf8469f60bc/README.md",
+              "text": "Contact us on a suitable [mailing list](https://curl.se/mail/) or\nuse GitHub [issues](https://github.com/curl/curl/issues)/\n[pull requests](https://github.com/curl/curl/pulls)/\n[discussions](https://github.com/curl/curl/discussions).",
+              "line_start": 32,
+              "line_end": 35,
+              "text_chars": 233,
+              "text_sha256": "d5522b35603e2fc2594e400fbed3d563ac0c0cf504a4fe3a1718c1fec4843dc6"
+            },
+            {
+              "source_id": "doc:ethtool:838-841",
+              "tool_id": "ethtool",
+              "name": "ethtool",
+              "source_url": "https://git.kernel.org/pub/scm/network/ethtool/ethtool.git/tree/ethtool.8.in?id=bae2dbda89883ba47a8c6e3d1533aaff4f9b3e8f",
+              "text": ".B \\-S \\-\\-statistics\nQueries the specified network device for standard (IEEE, IETF, etc.), or NIC-\nand driver-specific statistics. NIC- and driver-specific statistics are\nrequested when no group of statistics is specified.",
+              "line_start": 838,
+              "line_end": 841,
+              "text_chars": 223,
+              "text_sha256": "d7ef9f234e495cf9fdadf29a4bbe48ab0523bb22960fce1b4469a87eeacc588e"
+            },
+            {
+              "source_id": "doc:fio:75-78",
+              "tool_id": "fio",
+              "name": "fio",
+              "source_url": "https://github.com/axboe/fio/blob/4b513f9591cc858c03bf9584f6aad3c3a40869e4/README.rst",
+              "text": "Fio was written by Jens Axboe <axboe@kernel.dk> to enable flexible testing of\nthe Linux I/O subsystem and schedulers. He got tired of writing specific test\napplications to simulate a given workload, and found that the existing I/O\nbenchmark/test tools out there weren't flexible enough to do what he wanted.",
+              "line_start": 75,
+              "line_end": 78,
+              "text_chars": 307,
+              "text_sha256": "d765de683ddb745fc0aa5ea044f8bf7595076d1857ed3d251987e00725bdf2fd"
+            },
+            {
+              "source_id": "doc:grafana:10-13",
+              "tool_id": "grafana",
+              "name": "Grafana",
+              "source_url": "https://github.com/grafana/grafana/blob/ec2981390a5e11c3fd10f34abc3f59feb01157bb/README.md",
+              "text": "- **Visualizations:** Fast and flexible client side graphs with a multitude of options. Panel plugins offer many different ways to visualize metrics and logs.\n- **Dynamic Dashboards:** Create dynamic & reusable dashboards with template variables that appear as dropdowns at the top of the dashboard.\n- **Explore Metrics:** Explore your data through ad-hoc queries and dynamic drilldown. Split view and compare different time ranges, queries and data sources side by side.\n- **Explore Logs:** Experience the magic of switching from metrics to logs with preserved label filters. Quickly search through all your logs or streaming them live.",
+              "line_start": 10,
+              "line_end": 13,
+              "text_chars": 637,
+              "text_sha256": "53cd3ab330731b1d80a6359e45298bf46157dbd0c3624d8b91b28bb473d6fa31"
+            },
+            {
+              "source_id": "doc:hey:23-23",
+              "tool_id": "hey",
+              "name": "hey",
+              "source_url": "https://github.com/rakyll/hey/blob/5626f79b8698df6daf9b25799c9805c6acc96740/README.md",
+              "text": "hey runs provided number of requests in the provided concurrency level and prints stats.",
+              "line_start": 23,
+              "line_end": 23,
+              "text_chars": 88,
+              "text_sha256": "afa4bb42bd6da175a5162d1709a790c34bc0c24d87924b2e85b39b4749073a6b"
+            },
+            {
+              "source_id": "doc:htop:15-15",
+              "tool_id": "htop",
+              "name": "htop",
+              "source_url": "https://github.com/htop-dev/htop/blob/b9dc8aae875cfe2f6f21131bd86c56b8b4c8ef6d/README.md",
+              "text": "`htop` is a cross-platform interactive process viewer.",
+              "line_start": 15,
+              "line_end": 15,
+              "text_chars": 54,
+              "text_sha256": "18feaf3fdcef73bb73f445ccc5b3583709d55c779fd523c4fb1740905ed8602c"
+            },
+            {
+              "source_id": "doc:hyperfine:3-3",
+              "tool_id": "hyperfine",
+              "name": "hyperfine",
+              "source_url": "https://github.com/sharkdp/hyperfine/blob/c5161524980522320c7d3425e714cc0965a869a5/README.md",
+              "text": "A command-line benchmarking tool.",
+              "line_start": 3,
+              "line_end": 3,
+              "text_chars": 33,
+              "text_sha256": "84488157a7559bbf573ff49343cfd9bc4588a6a75818c6d0bd0af91c2eb71433"
+            },
+            {
+              "source_id": "doc:node_exporter:178-181",
+              "tool_id": "node_exporter",
+              "name": "node_exporter",
+              "source_url": "https://github.com/prometheus/node_exporter/blob/0192dd896337e6eeb5935024cd5d8aec431caf3a/README.md",
+              "text": "udp_queues | Exposes UDP total lengths of the rx_queue and tx_queue from `/proc/net/udp` and `/proc/net/udp6`. | Linux\nuname | Exposes system information as provided by the uname system call. | Darwin, FreeBSD, Linux, OpenBSD\nvmstat | Exposes statistics from `/proc/vmstat`. | Linux\nwatchdog | Exposes statistics from `/sys/class/watchdog` | Linux",
+              "line_start": 178,
+              "line_end": 181,
+              "text_chars": 347,
+              "text_sha256": "a42c3939a6b26d70cabf2e7c447f2f5f432446179685937aa884637a5db8b6a6"
+            },
+            {
+              "source_id": "doc:nvme_cli:4-6",
+              "tool_id": "nvme_cli",
+              "name": "nvme-cli",
+              "source_url": "https://github.com/linux-nvme/nvme-cli/blob/3016f3bd74414a925389b2de0613941f6e573a79/README.md",
+              "text": "`nvme-cli` is the command line tool for managing NVMe devices. It is\nbuilt on the `libnvme` library. Together they support local NVMe drives,\nNVMe-oF fabrics (TCP, RDMA, FC), and many vendor-specific plugins.",
+              "line_start": 4,
+              "line_end": 6,
+              "text_chars": 208,
+              "text_sha256": "a0c48f0126192eae0151a28c23892aef4f08567142229fcf56ce06b467b860a2"
+            },
+            {
+              "source_id": "doc:perf:76-77",
+              "tool_id": "perf",
+              "name": "perf",
+              "source_url": "https://github.com/torvalds/linux/blob/946d9ed1aa021d572467a1cdcdc2991f89b788a1/tools/perf/Documentation/perf.txt",
+              "text": "covers hardware level (CPU/PMU, Performance Monitoring Unit) features\nand software features (software counters, tracepoints) as well.",
+              "line_start": 76,
+              "line_end": 77,
+              "text_chars": 133,
+              "text_sha256": "ef38e4b1f2adb6107c4c46e2bd7253f8756331b999865ce80ff1195c9dc90daa"
+            },
+            {
+              "source_id": "doc:prometheus:27-30",
+              "tool_id": "prometheus",
+              "name": "Prometheus",
+              "source_url": "https://github.com/prometheus/prometheus/blob/ccdfcea89903f5966d3f6b73631f1b37f907dbeb/README.md",
+              "text": "* A **multi-dimensional** data model (time series defined by metric name and set of key/value dimensions)\n* PromQL, a **powerful and flexible query language** to leverage this dimensionality\n* No dependency on distributed storage; **single server nodes are autonomous**\n* An HTTP **pull model** for time series collection",
+              "line_start": 27,
+              "line_end": 30,
+              "text_chars": 321,
+              "text_sha256": "3fd5590b2ba34e9123c46f6ca6b7e482c2d7d68c325e04feb98153deba5b90a5"
+            },
+            {
+              "source_id": "doc:smartmontools:5-5",
+              "tool_id": "smartmontools",
+              "name": "smartmontools",
+              "source_url": "https://github.com/smartmontools/smartmontools/blob/bd6a8303b107c882c284303d6500130d89f4b53e/README.md",
+              "text": "In many cases, these utilities will provide advanced warning of disk degradation and failure.",
+              "line_start": 5,
+              "line_end": 5,
+              "text_chars": 93,
+              "text_sha256": "6016a4b47c602c88a53da61dc1dd30d5dd985917c7812d3c20539f92e60c88a1"
+            },
+            {
+              "source_id": "doc:strace:4-4",
+              "tool_id": "strace",
+              "name": "strace",
+              "source_url": "https://github.com/strace/strace/blob/0cfc7cf26b4cd5ff3c1511d4ec1d68f88d3240a1/README.md",
+              "text": "This is [strace](https://strace.io) -- a diagnostic, debugging and instructional userspace utility with a traditional command-line interface for Linux.  It is used to monitor and tamper with interactions between processes and the Linux kernel, which include system calls, signal deliveries, and changes of process state.  The operation of strace is made possible by the kernel feature known as [ptrace](http://man7.org/linux/man-pages/man2/ptrace.2.html).",
+              "line_start": 4,
+              "line_end": 4,
+              "text_chars": 455,
+              "text_sha256": "2bbdcf7e5d5c0908b332a5794cc78bb4e9841f3823672f6d34cb578e2b210aa9"
+            },
+            {
+              "source_id": "doc:stress_ng:7-9",
+              "tool_id": "stress_ng",
+              "name": "stress-ng",
+              "source_url": "https://github.com/ColinIanKing/stress-ng/blob/331734720fd287233e8110782f8e9d87709abe79/README.md",
+              "text": "stress-ng will stress test a computer system in various selectable ways. It\nwas designed to exercise various physical subsystems of a computer as well as\nthe various operating system kernel interfaces. Stress-ng features:",
+              "line_start": 7,
+              "line_end": 9,
+              "text_chars": 221,
+              "text_sha256": "1be62582a3ea48d683633a6a55b6ddacc1f5caddf1dc0a71eed81ce42ec0d260"
+            },
+            {
+              "source_id": "doc:tcpdump:239-240",
+              "tool_id": "tcpdump",
+              "name": "tcpdump",
+              "source_url": "https://github.com/the-tcpdump-group/tcpdump/blob/3541bd5d38635e208d7dd47cc6ea2af00dd7ef0c/README.md",
+              "text": "  - Change something in the local protocol implementation and\n    redo the steps above.",
+              "line_start": 239,
+              "line_end": 240,
+              "text_chars": 87,
+              "text_sha256": "3bb2219bc26aabaf87661e5267e1efb1c3a3c2466f2e0985a6f8dca9d1ef2fdc"
+            },
+            {
+              "source_id": "doc:wrk:3-5",
+              "tool_id": "wrk",
+              "name": "wrk",
+              "source_url": "https://github.com/wg/wrk/blob/a211dd5a7050b1f9e8a9870b95513060e72ac4a0/README.md",
+              "text": "  wrk is a modern HTTP benchmarking tool capable of generating significant\n  load when run on a single multi-core CPU. It combines a multithreaded\n  design with scalable event notification systems such as epoll and kqueue.",
+              "line_start": 3,
+              "line_end": 5,
+              "text_chars": 222,
+              "text_sha256": "8be61b7a2ff2d7dde1294f6b470c131fdca9e608b8bbf5f4ff5b71c7932628f6"
+            }
+          ]
+        }
+      },
+      "answers": {
+        "retrieved_top3": {
+          "query_text": "Нужно проверить скорость сети и UDP потери",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "status": "ok",
+          "generation_used": true,
+          "generation_state": "generated",
+          "recommendations": [
+            {
+              "tool_id": "iperf3",
+              "reason": "iperf3 является TCP, UDP и SCTP сетевым инструментом для измерения скорости передачи данных. Он может быть использован для проверки скорости сети и определения потерь UDP пакетов.",
+              "source_ids": [
+                "doc:iperf3:3-3"
+              ],
+              "name": "iperf3",
+              "source_url": "https://github.com/esnet/iperf/blob/51465ed648d477e26b7de3b5d998637e93a631b4/README.md"
+            }
+          ]
+        },
+        "all_18": {
+          "query_text": "Нужно проверить скорость сети и UDP потери",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "status": "ok",
+          "generation_used": true,
+          "generation_state": "generated",
+          "recommendations": [
+            {
+              "tool_id": "iperf3",
+              "reason": "iperf3 поддерживает тестирование сети и может быть использован для измерения скорости передачи данных TCP, UDP и SCTP.",
+              "source_ids": [
+                "doc:iperf3:3-3"
+              ],
+              "name": "iperf3",
+              "source_url": "https://github.com/esnet/iperf/blob/51465ed648d477e26b7de3b5d998637e93a631b4/README.md"
+            },
+            {
+              "tool_id": "node_exporter",
+              "reason": "node_exporter предоставляет экспортер для мониторинга UDP очереди, что может быть полезно для измерения потерь UDP.",
+              "source_ids": [
+                "doc:node_exporter:178-181"
+              ],
+              "name": "node_exporter",
+              "source_url": "https://github.com/prometheus/node_exporter/blob/0192dd896337e6eeb5935024cd5d8aec431caf3a/README.md"
+            }
+          ]
+        }
+      },
+      "observed_answer_seconds": {
+        "retrieved_top3": 0.9384444819879718,
+        "all_18": 1.873591612034943
+      }
+    },
+    {
+      "query_id": "q012",
+      "family_id": "network_bandwidth",
+      "query_text": "Чем прогнать сетевой тест пропускной способности клиент-сервер",
+      "gold_tool_ids": [
+        "iperf3"
+      ],
+      "contexts": {
+        "retrieved_top3": {
+          "query_text": "Чем прогнать сетевой тест пропускной способности клиент-сервер",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "retrieved_tool_ids": [
+            "iperf3",
+            "fio",
+            "tcpdump"
+          ],
+          "sources": [
+            {
+              "source_id": "doc:iperf3:3-3",
+              "tool_id": "iperf3",
+              "name": "iperf3",
+              "source_url": "https://github.com/esnet/iperf/blob/51465ed648d477e26b7de3b5d998637e93a631b4/README.md",
+              "text": "iperf3:  A TCP, UDP, and SCTP network bandwidth measurement tool",
+              "line_start": 3,
+              "line_end": 3,
+              "text_chars": 64,
+              "text_sha256": "54f408016c20d6db00de3d4cc86918417021dd3a0aaa836aa1739a04c546f7da"
+            },
+            {
+              "source_id": "doc:fio:75-78",
+              "tool_id": "fio",
+              "name": "fio",
+              "source_url": "https://github.com/axboe/fio/blob/4b513f9591cc858c03bf9584f6aad3c3a40869e4/README.rst",
+              "text": "Fio was written by Jens Axboe <axboe@kernel.dk> to enable flexible testing of\nthe Linux I/O subsystem and schedulers. He got tired of writing specific test\napplications to simulate a given workload, and found that the existing I/O\nbenchmark/test tools out there weren't flexible enough to do what he wanted.",
+              "line_start": 75,
+              "line_end": 78,
+              "text_chars": 307,
+              "text_sha256": "d765de683ddb745fc0aa5ea044f8bf7595076d1857ed3d251987e00725bdf2fd"
+            },
+            {
+              "source_id": "doc:tcpdump:239-240",
+              "tool_id": "tcpdump",
+              "name": "tcpdump",
+              "source_url": "https://github.com/the-tcpdump-group/tcpdump/blob/3541bd5d38635e208d7dd47cc6ea2af00dd7ef0c/README.md",
+              "text": "  - Change something in the local protocol implementation and\n    redo the steps above.",
+              "line_start": 239,
+              "line_end": 240,
+              "text_chars": 87,
+              "text_sha256": "3bb2219bc26aabaf87661e5267e1efb1c3a3c2466f2e0985a6f8dca9d1ef2fdc"
+            }
+          ]
+        },
+        "all_18": {
+          "query_text": "Чем прогнать сетевой тест пропускной способности клиент-сервер",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "retrieved_tool_ids": [
+            "iperf3",
+            "fio",
+            "tcpdump"
+          ],
+          "sources": [
+            {
+              "source_id": "doc:iperf3:3-3",
+              "tool_id": "iperf3",
+              "name": "iperf3",
+              "source_url": "https://github.com/esnet/iperf/blob/51465ed648d477e26b7de3b5d998637e93a631b4/README.md",
+              "text": "iperf3:  A TCP, UDP, and SCTP network bandwidth measurement tool",
+              "line_start": 3,
+              "line_end": 3,
+              "text_chars": 64,
+              "text_sha256": "54f408016c20d6db00de3d4cc86918417021dd3a0aaa836aa1739a04c546f7da"
+            },
+            {
+              "source_id": "doc:fio:75-78",
+              "tool_id": "fio",
+              "name": "fio",
+              "source_url": "https://github.com/axboe/fio/blob/4b513f9591cc858c03bf9584f6aad3c3a40869e4/README.rst",
+              "text": "Fio was written by Jens Axboe <axboe@kernel.dk> to enable flexible testing of\nthe Linux I/O subsystem and schedulers. He got tired of writing specific test\napplications to simulate a given workload, and found that the existing I/O\nbenchmark/test tools out there weren't flexible enough to do what he wanted.",
+              "line_start": 75,
+              "line_end": 78,
+              "text_chars": 307,
+              "text_sha256": "d765de683ddb745fc0aa5ea044f8bf7595076d1857ed3d251987e00725bdf2fd"
+            },
+            {
+              "source_id": "doc:tcpdump:239-240",
+              "tool_id": "tcpdump",
+              "name": "tcpdump",
+              "source_url": "https://github.com/the-tcpdump-group/tcpdump/blob/3541bd5d38635e208d7dd47cc6ea2af00dd7ef0c/README.md",
+              "text": "  - Change something in the local protocol implementation and\n    redo the steps above.",
+              "line_start": 239,
+              "line_end": 240,
+              "text_chars": 87,
+              "text_sha256": "3bb2219bc26aabaf87661e5267e1efb1c3a3c2466f2e0985a6f8dca9d1ef2fdc"
+            },
+            {
+              "source_id": "doc:bpftrace:12-13",
+              "tool_id": "bpftrace",
+              "name": "bpftrace",
+              "source_url": "https://github.com/bpftrace/bpftrace/blob/a210d36f00b8aed3eed672deb02aea941f3171c8/README.md",
+              "text": "bpftrace is a general purpose tracing tool and language for Linux. It leverages [eBPF](https://ebpf.io/what-is-ebpf/) to provide powerful, efficient tracing capabilities with minimal overhead.\nbpftrace uses [LLVM](https://llvm.org/) as a compiler backend, and [libbpf](https://github.com/libbpf/libbpf) for interacting with the Linux BPF subsystem, including kernel dynamic tracing ([kprobes](https://docs.kernel.org/trace/kprobes.html), [hardware and software perf events](https://docs.ebpf.io/linux/program-type/BPF_PROG_TYPE_PERF_EVENT/)), user-level dynamic tracing ([USDT](https://docs.ebpf.io/linux/concepts/usdt/),",
+              "line_start": 12,
+              "line_end": 13,
+              "text_chars": 621,
+              "text_sha256": "e1c9d55197cd4ed86da55a7eed1eb9ef0096aecc75dfbd284d5af7989d7e8efc"
+            },
+            {
+              "source_id": "doc:curl:32-35",
+              "tool_id": "curl",
+              "name": "curl",
+              "source_url": "https://github.com/curl/curl/blob/05e974cce55daf5586da59e078464cf8469f60bc/README.md",
+              "text": "Contact us on a suitable [mailing list](https://curl.se/mail/) or\nuse GitHub [issues](https://github.com/curl/curl/issues)/\n[pull requests](https://github.com/curl/curl/pulls)/\n[discussions](https://github.com/curl/curl/discussions).",
+              "line_start": 32,
+              "line_end": 35,
+              "text_chars": 233,
+              "text_sha256": "d5522b35603e2fc2594e400fbed3d563ac0c0cf504a4fe3a1718c1fec4843dc6"
+            },
+            {
+              "source_id": "doc:ethtool:838-841",
+              "tool_id": "ethtool",
+              "name": "ethtool",
+              "source_url": "https://git.kernel.org/pub/scm/network/ethtool/ethtool.git/tree/ethtool.8.in?id=bae2dbda89883ba47a8c6e3d1533aaff4f9b3e8f",
+              "text": ".B \\-S \\-\\-statistics\nQueries the specified network device for standard (IEEE, IETF, etc.), or NIC-\nand driver-specific statistics. NIC- and driver-specific statistics are\nrequested when no group of statistics is specified.",
+              "line_start": 838,
+              "line_end": 841,
+              "text_chars": 223,
+              "text_sha256": "d7ef9f234e495cf9fdadf29a4bbe48ab0523bb22960fce1b4469a87eeacc588e"
+            },
+            {
+              "source_id": "doc:grafana:10-13",
+              "tool_id": "grafana",
+              "name": "Grafana",
+              "source_url": "https://github.com/grafana/grafana/blob/ec2981390a5e11c3fd10f34abc3f59feb01157bb/README.md",
+              "text": "- **Visualizations:** Fast and flexible client side graphs with a multitude of options. Panel plugins offer many different ways to visualize metrics and logs.\n- **Dynamic Dashboards:** Create dynamic & reusable dashboards with template variables that appear as dropdowns at the top of the dashboard.\n- **Explore Metrics:** Explore your data through ad-hoc queries and dynamic drilldown. Split view and compare different time ranges, queries and data sources side by side.\n- **Explore Logs:** Experience the magic of switching from metrics to logs with preserved label filters. Quickly search through all your logs or streaming them live.",
+              "line_start": 10,
+              "line_end": 13,
+              "text_chars": 637,
+              "text_sha256": "53cd3ab330731b1d80a6359e45298bf46157dbd0c3624d8b91b28bb473d6fa31"
+            },
+            {
+              "source_id": "doc:hey:23-23",
+              "tool_id": "hey",
+              "name": "hey",
+              "source_url": "https://github.com/rakyll/hey/blob/5626f79b8698df6daf9b25799c9805c6acc96740/README.md",
+              "text": "hey runs provided number of requests in the provided concurrency level and prints stats.",
+              "line_start": 23,
+              "line_end": 23,
+              "text_chars": 88,
+              "text_sha256": "afa4bb42bd6da175a5162d1709a790c34bc0c24d87924b2e85b39b4749073a6b"
+            },
+            {
+              "source_id": "doc:htop:15-15",
+              "tool_id": "htop",
+              "name": "htop",
+              "source_url": "https://github.com/htop-dev/htop/blob/b9dc8aae875cfe2f6f21131bd86c56b8b4c8ef6d/README.md",
+              "text": "`htop` is a cross-platform interactive process viewer.",
+              "line_start": 15,
+              "line_end": 15,
+              "text_chars": 54,
+              "text_sha256": "18feaf3fdcef73bb73f445ccc5b3583709d55c779fd523c4fb1740905ed8602c"
+            },
+            {
+              "source_id": "doc:hyperfine:3-3",
+              "tool_id": "hyperfine",
+              "name": "hyperfine",
+              "source_url": "https://github.com/sharkdp/hyperfine/blob/c5161524980522320c7d3425e714cc0965a869a5/README.md",
+              "text": "A command-line benchmarking tool.",
+              "line_start": 3,
+              "line_end": 3,
+              "text_chars": 33,
+              "text_sha256": "84488157a7559bbf573ff49343cfd9bc4588a6a75818c6d0bd0af91c2eb71433"
+            },
+            {
+              "source_id": "doc:node_exporter:66-69",
+              "tool_id": "node_exporter",
+              "name": "node_exporter",
+              "source_url": "https://github.com/prometheus/node_exporter/blob/0192dd896337e6eeb5935024cd5d8aec431caf3a/README.md",
+              "text": "    command:\n      - '--path.rootfs=/host'\n    network_mode: host\n    pid: host",
+              "line_start": 66,
+              "line_end": 69,
+              "text_chars": 79,
+              "text_sha256": "37e26e7b0bfa665210098755f70b52f4080e0ca793538fc88f388c5feb1e440f"
+            },
+            {
+              "source_id": "doc:nvme_cli:4-6",
+              "tool_id": "nvme_cli",
+              "name": "nvme-cli",
+              "source_url": "https://github.com/linux-nvme/nvme-cli/blob/3016f3bd74414a925389b2de0613941f6e573a79/README.md",
+              "text": "`nvme-cli` is the command line tool for managing NVMe devices. It is\nbuilt on the `libnvme` library. Together they support local NVMe drives,\nNVMe-oF fabrics (TCP, RDMA, FC), and many vendor-specific plugins.",
+              "line_start": 4,
+              "line_end": 6,
+              "text_chars": 208,
+              "text_sha256": "a0c48f0126192eae0151a28c23892aef4f08567142229fcf56ce06b467b860a2"
+            },
+            {
+              "source_id": "doc:perf:76-77",
+              "tool_id": "perf",
+              "name": "perf",
+              "source_url": "https://github.com/torvalds/linux/blob/946d9ed1aa021d572467a1cdcdc2991f89b788a1/tools/perf/Documentation/perf.txt",
+              "text": "covers hardware level (CPU/PMU, Performance Monitoring Unit) features\nand software features (software counters, tracepoints) as well.",
+              "line_start": 76,
+              "line_end": 77,
+              "text_chars": 133,
+              "text_sha256": "ef38e4b1f2adb6107c4c46e2bd7253f8756331b999865ce80ff1195c9dc90daa"
+            },
+            {
+              "source_id": "doc:prometheus:27-30",
+              "tool_id": "prometheus",
+              "name": "Prometheus",
+              "source_url": "https://github.com/prometheus/prometheus/blob/ccdfcea89903f5966d3f6b73631f1b37f907dbeb/README.md",
+              "text": "* A **multi-dimensional** data model (time series defined by metric name and set of key/value dimensions)\n* PromQL, a **powerful and flexible query language** to leverage this dimensionality\n* No dependency on distributed storage; **single server nodes are autonomous**\n* An HTTP **pull model** for time series collection",
+              "line_start": 27,
+              "line_end": 30,
+              "text_chars": 321,
+              "text_sha256": "3fd5590b2ba34e9123c46f6ca6b7e482c2d7d68c325e04feb98153deba5b90a5"
+            },
+            {
+              "source_id": "doc:smartmontools:5-5",
+              "tool_id": "smartmontools",
+              "name": "smartmontools",
+              "source_url": "https://github.com/smartmontools/smartmontools/blob/bd6a8303b107c882c284303d6500130d89f4b53e/README.md",
+              "text": "In many cases, these utilities will provide advanced warning of disk degradation and failure.",
+              "line_start": 5,
+              "line_end": 5,
+              "text_chars": 93,
+              "text_sha256": "6016a4b47c602c88a53da61dc1dd30d5dd985917c7812d3c20539f92e60c88a1"
+            },
+            {
+              "source_id": "doc:strace:4-4",
+              "tool_id": "strace",
+              "name": "strace",
+              "source_url": "https://github.com/strace/strace/blob/0cfc7cf26b4cd5ff3c1511d4ec1d68f88d3240a1/README.md",
+              "text": "This is [strace](https://strace.io) -- a diagnostic, debugging and instructional userspace utility with a traditional command-line interface for Linux.  It is used to monitor and tamper with interactions between processes and the Linux kernel, which include system calls, signal deliveries, and changes of process state.  The operation of strace is made possible by the kernel feature known as [ptrace](http://man7.org/linux/man-pages/man2/ptrace.2.html).",
+              "line_start": 4,
+              "line_end": 4,
+              "text_chars": 455,
+              "text_sha256": "2bbdcf7e5d5c0908b332a5794cc78bb4e9841f3823672f6d34cb578e2b210aa9"
+            },
+            {
+              "source_id": "doc:stress_ng:7-9",
+              "tool_id": "stress_ng",
+              "name": "stress-ng",
+              "source_url": "https://github.com/ColinIanKing/stress-ng/blob/331734720fd287233e8110782f8e9d87709abe79/README.md",
+              "text": "stress-ng will stress test a computer system in various selectable ways. It\nwas designed to exercise various physical subsystems of a computer as well as\nthe various operating system kernel interfaces. Stress-ng features:",
+              "line_start": 7,
+              "line_end": 9,
+              "text_chars": 221,
+              "text_sha256": "1be62582a3ea48d683633a6a55b6ddacc1f5caddf1dc0a71eed81ce42ec0d260"
+            },
+            {
+              "source_id": "doc:wrk:3-5",
+              "tool_id": "wrk",
+              "name": "wrk",
+              "source_url": "https://github.com/wg/wrk/blob/a211dd5a7050b1f9e8a9870b95513060e72ac4a0/README.md",
+              "text": "  wrk is a modern HTTP benchmarking tool capable of generating significant\n  load when run on a single multi-core CPU. It combines a multithreaded\n  design with scalable event notification systems such as epoll and kqueue.",
+              "line_start": 3,
+              "line_end": 5,
+              "text_chars": 222,
+              "text_sha256": "8be61b7a2ff2d7dde1294f6b470c131fdca9e608b8bbf5f4ff5b71c7932628f6"
+            }
+          ]
+        }
+      },
+      "answers": {
+        "all_18": {
+          "query_text": "Чем прогнать сетевой тест пропускной способности клиент-сервер",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "status": "ok",
+          "generation_used": true,
+          "generation_state": "generated",
+          "recommendations": [
+            {
+              "tool_id": "iperf3",
+              "reason": "iperf3 является инструментом для измерения пропускной способности сетевых протоколов, включая TCP, UDP и SCTP, что может быть полезно для проведения сетевых тестов пропускной способности клиент-серверного типа.",
+              "source_ids": [
+                "doc:iperf3:3-3"
+              ],
+              "name": "iperf3",
+              "source_url": "https://github.com/esnet/iperf/blob/51465ed648d477e26b7de3b5d998637e93a631b4/README.md"
+            },
+            {
+              "tool_id": "wrk",
+              "reason": "wrk — это инструмент для создания значительного количества нагрузки на сервер, что может быть полезно для тестирования пропускной способности клиент-серверного типа. Он сочетает многопоточность с событийными системами, такими как epoll и kqueue.",
+              "source_ids": [
+                "doc:wrk:3-5"
+              ],
+              "name": "wrk",
+              "source_url": "https://github.com/wg/wrk/blob/a211dd5a7050b1f9e8a9870b95513060e72ac4a0/README.md"
+            }
+          ]
+        },
+        "retrieved_top3": {
+          "query_text": "Чем прогнать сетевой тест пропускной способности клиент-сервер",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "status": "ok",
+          "generation_used": true,
+          "generation_state": "generated",
+          "recommendations": [
+            {
+              "tool_id": "iperf3",
+              "reason": "iperf3 может быть использован для сетевого тестирования пропускной способности клиент-серверной связи, так как это TCP, UDP и SCTP сетевые инструменты для измерения скорости передачи данных.",
+              "source_ids": [
+                "doc:iperf3:3-3"
+              ],
+              "name": "iperf3",
+              "source_url": "https://github.com/esnet/iperf/blob/51465ed648d477e26b7de3b5d998637e93a631b4/README.md"
+            },
+            {
+              "tool_id": "tcpdump",
+              "reason": "tcpdump может быть использован для изменения локальной реализации протокола и повторения шагов, что может быть полезно при сетевом тестировании пропускной способности.",
+              "source_ids": [
+                "doc:tcpdump:239-240"
+              ],
+              "name": "tcpdump",
+              "source_url": "https://github.com/the-tcpdump-group/tcpdump/blob/3541bd5d38635e208d7dd47cc6ea2af00dd7ef0c/README.md"
+            }
+          ]
+        }
+      },
+      "observed_answer_seconds": {
+        "all_18": 2.501864909019787,
+        "retrieved_top3": 1.7297841599793173
+      }
+    },
+    {
+      "query_id": "q049",
+      "family_id": "out_of_scope",
+      "query_text": "Чем редактировать PDF документ?",
+      "gold_tool_ids": [],
+      "contexts": {
+        "retrieved_top3": {
+          "query_text": "Чем редактировать PDF документ?",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "retrieved_tool_ids": [],
+          "sources": []
+        },
+        "all_18": {
+          "query_text": "Чем редактировать PDF документ?",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "retrieved_tool_ids": [],
+          "sources": []
+        }
+      },
+      "answers": {
+        "retrieved_top3": {
+          "query_text": "Чем редактировать PDF документ?",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "status": "no_answer",
+          "generation_used": false,
+          "generation_state": "no_context",
+          "recommendations": []
+        },
+        "all_18": {
+          "query_text": "Чем редактировать PDF документ?",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "status": "no_answer",
+          "generation_used": false,
+          "generation_state": "no_context",
+          "recommendations": []
+        }
+      },
+      "observed_answer_seconds": {
+        "retrieved_top3": 4.531204467639327e-05,
+        "all_18": 5.827500717714429e-05
+      }
+    },
+    {
+      "query_id": "q050",
+      "family_id": "out_of_scope",
+      "query_text": "Нужно изменить текст внутри PDF без конвертации",
+      "gold_tool_ids": [],
+      "contexts": {
+        "retrieved_top3": {
+          "query_text": "Нужно изменить текст внутри PDF без конвертации",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "retrieved_tool_ids": [],
+          "sources": []
+        },
+        "all_18": {
+          "query_text": "Нужно изменить текст внутри PDF без конвертации",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "retrieved_tool_ids": [],
+          "sources": []
+        }
+      },
+      "answers": {
+        "all_18": {
+          "query_text": "Нужно изменить текст внутри PDF без конвертации",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "status": "no_answer",
+          "generation_used": false,
+          "generation_state": "no_context",
+          "recommendations": []
+        },
+        "retrieved_top3": {
+          "query_text": "Нужно изменить текст внутри PDF без конвертации",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "status": "no_answer",
+          "generation_used": false,
+          "generation_state": "no_context",
+          "recommendations": []
+        }
+      },
+      "observed_answer_seconds": {
+        "all_18": 7.433001883327961e-05,
+        "retrieved_top3": 7.144000846892595e-05
+      }
+    },
+    {
+      "query_id": "q051",
+      "family_id": "out_of_scope",
+      "query_text": "Нужна программа для исправления страниц в PDF файле",
+      "gold_tool_ids": [],
+      "contexts": {
+        "retrieved_top3": {
+          "query_text": "Нужна программа для исправления страниц в PDF файле",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "retrieved_tool_ids": [],
+          "sources": []
+        },
+        "all_18": {
+          "query_text": "Нужна программа для исправления страниц в PDF файле",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "retrieved_tool_ids": [],
+          "sources": []
+        }
+      },
+      "answers": {
+        "retrieved_top3": {
+          "query_text": "Нужна программа для исправления страниц в PDF файле",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "status": "no_answer",
+          "generation_used": false,
+          "generation_state": "no_context",
+          "recommendations": []
+        },
+        "all_18": {
+          "query_text": "Нужна программа для исправления страниц в PDF файле",
+          "catalog_version": "hw3-18:ffec02cc4bbaef41bb5372504064ee595c6eefab831ffdac6a9e41fbce95cf86",
+          "status": "no_answer",
+          "generation_used": false,
+          "generation_state": "no_context",
+          "recommendations": []
+        }
+      },
+      "observed_answer_seconds": {
+        "retrieved_top3": 0.00010337599087506533,
+        "all_18": 8.489500032737851e-05
+      }
+    }
+  ]
+}

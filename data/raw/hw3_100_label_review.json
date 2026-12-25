@@ -1,0 +1,2921 @@
+[
+  {
+    "family_id": "storage_iops",
+    "checked_tools": [
+      "fio",
+      "stress_ng",
+      "f3",
+      "bcc",
+      "sysbench",
+      "unixbench",
+      "phoronix_test_suite",
+      "lmbench",
+      "sysstat"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "fio": "data/raw/documents/fio/README.rst:18",
+      "sysbench": "data/raw/hw3_documents/sysbench/README.md:43",
+      "phoronix_test_suite": "data/raw/hw3_documents/phoronix_test_suite/README.md:15",
+      "unixbench": "data/raw/hw3_documents/unixbench/README.md:59",
+      "lmbench": "data/raw/hw3_documents/lmbench/README:3",
+      "stress_ng": "data/raw/documents/stress_ng/README.md:352",
+      "bcc": "data/raw/hw3_documents/bcc/README.md",
+      "sysstat": "data/raw/hw3_documents/sysstat/README.md",
+      "f3": "data/raw/hw3_documents/f3/README.rst"
+    },
+    "rationale": "fio и sysbench fileio задают шаблон ввода-вывода и меряют скорость и задержку. Phoronix запускает отдельные профили, UnixBench и lmbench содержат более узкие файловые тесты. BCC и sysstat только наблюдают уже создаваемую нагрузку. stress-ng создаёт нагрузку, но его bogo ops не служат измерением заданных IOPS и латентности. Старый 0 для stress-ng сохранён. F3 проверяет ёмкость носителя."
+  },
+  {
+    "family_id": "storage_health",
+    "checked_tools": [
+      "smartmontools",
+      "nvme_cli",
+      "stress_ng",
+      "node_exporter",
+      "collectd",
+      "netdata",
+      "telegraf",
+      "zabbix",
+      "glances"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "smartmontools": "data/raw/documents/smartmontools/README.md:2",
+      "nvme_cli": "data/raw/documents/nvme_cli/README.md:4",
+      "collectd": "data/raw/hw3_documents/collectd/README.md:8",
+      "netdata": "data/raw/hw3_documents/netdata/README.md:164",
+      "telegraf": "data/raw/hw3_documents/telegraf/README.md:31",
+      "zabbix": "data/raw/hw3_documents/zabbix/README.md:6",
+      "glances": "data/raw/hw3_documents/glances/README.rst:684",
+      "node_exporter": "data/raw/documents/node_exporter/README.md:162",
+      "stress_ng": "data/raw/documents/stress_ng/README.md:366-372"
+    },
+    "rationale": "smartmontools читает SMART непосредственно на поддерживаемых устройствах ATA, SCSI и NVMe. nvme-cli ограничен NVMe. SMART-плагины collectd, Netdata, Telegraf, Zabbix и Glances собирают атрибуты при наличии зависимостей, прав и подходящего устройства. Сборщики hwmon и nvme в node_exporter дают сенсоры и сведения об устройствах без общего SMART health log. Старые оценки сохранены. stress-ng сравнивает SMART-атрибуты при собственной I/O-нагрузке. Для этой семьи нужен просмотр текущего износа, температуры или ошибок."
+  },
+  {
+    "family_id": "storage_nvme",
+    "checked_tools": [
+      "smartmontools",
+      "nvme_cli",
+      "node_exporter",
+      "collectd",
+      "netdata",
+      "telegraf",
+      "zabbix",
+      "glances"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "nvme_cli": "data/raw/documents/nvme_cli/README.md:4",
+      "smartmontools": "data/raw/documents/smartmontools/README.md:2",
+      "collectd": "data/raw/hw3_documents/collectd/README.md:8",
+      "netdata": "data/raw/hw3_documents/netdata/README.md:164",
+      "telegraf": "data/raw/hw3_documents/telegraf/README.md:31",
+      "zabbix": "data/raw/hw3_documents/zabbix/README.md:6",
+      "glances": "data/raw/hw3_documents/glances/README.rst:684",
+      "node_exporter": "data/raw/documents/node_exporter/README.md:162"
+    },
+    "rationale": "Для всех трёх формулировок вместе нужен доступ к Identify Controller, пространствам имён и журналу здоровья. nvme-cli покрывает все операции. SMART-утилиты дают часть диагностики здоровья. Руководство collectd.conf(5) прямо включает NVMe 1.4 в SMART-плагин. Telegraf может вызвать дополнительную NVMe-утилиту для сбора метрик. Glances документирует общий SMART-плагин без подтверждённых полей для этой задачи. node_exporter даёт наблюдение за контроллером, но не чтение SMART health log вместе с Identify и списком пространств имён. Старый 0 для node_exporter сохранён."
+  },
+  {
+    "family_id": "network_bandwidth",
+    "checked_tools": [
+      "iperf3",
+      "tcpdump",
+      "iproute2",
+      "mtr",
+      "wireshark",
+      "nethogs",
+      "iftop",
+      "bmon",
+      "vnstat",
+      "iputils",
+      "phoronix_test_suite",
+      "lmbench",
+      "stressapptest",
+      "fortio"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "iperf3": "data/raw/documents/iperf3/README.md:3",
+      "mtr": "data/raw/hw3_documents/mtr/README.md:14",
+      "fortio": "data/raw/hw3_documents/fortio/README.md:156",
+      "stressapptest": "data/raw/hw3_documents/stressapptest/README.md:22",
+      "phoronix_test_suite": "data/raw/hw3_documents/phoronix_test_suite/README.md",
+      "lmbench": "data/raw/hw3_documents/lmbench/README",
+      "iftop": "data/raw/hw3_documents/iftop/iftop.8",
+      "bmon": "data/raw/hw3_documents/bmon/README.md",
+      "vnstat": "data/raw/hw3_documents/vnstat/README.md",
+      "nethogs": "data/raw/hw3_documents/nethogs/README.md",
+      "iputils": "data/raw/hw3_documents/iputils/README.md",
+      "iproute2": "data/raw/hw3_documents/iproute2/man/man8/ip.8",
+      "tcpdump": "data/raw/documents/tcpdump/README.md",
+      "wireshark": "data/raw/hw3_documents/wireshark/README.md:4"
+    },
+    "rationale": "iperf3 напрямую измеряет активную пропускную способность TCP и потери UDP. MTR показывает потери проб, Fortio TCP/UDP echo-load даёт нагрузку и статистику отклика. Stressapptest имеет сетевые worker/listen для стресс-нагрузки. lmbench покрывает TCP bandwidth микроизмерением, Phoronix требует отдельный профиль. Эти пять вариантов частичны. iftop, bmon, vnStat и NetHogs измеряют наблюдаемый трафик. Это не активная проверка доступной пропускной способности."
+  },
+  {
+    "family_id": "network_packets",
+    "checked_tools": [
+      "tcpdump",
+      "strace",
+      "bpftrace",
+      "iproute2",
+      "wireshark",
+      "iftop",
+      "nftables",
+      "bcc",
+      "sysdig"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "tcpdump": "data/raw/documents/tcpdump/README.md:62",
+      "wireshark": "data/raw/hw3_documents/wireshark/README.md:4",
+      "sysdig": "data/raw/hw3_documents/sysdig/README.md:46",
+      "bpftrace": "data/raw/documents/bpftrace/README.md",
+      "bcc": "data/raw/hw3_documents/bcc/README.md",
+      "iftop": "data/raw/hw3_documents/iftop/iftop.8",
+      "nftables": "data/raw/hw3_documents/nftables/doc/nft.txt",
+      "iproute2": "data/raw/hw3_documents/iproute2/man/man8/ip.8",
+      "strace": "data/raw/documents/strace/README.md"
+    },
+    "rationale": "tcpdump и Wireshark совместимы с захватом интерфейса, фильтрацией и записью packet capture. Sysdig пишет трассу системных вызовов, bpftrace/BCC наблюдают выбранные события ядра, а iftop измеряет объём трафика. nftables может логировать события правил, но не заявлен как самостоятельный анализатор пакетных дампов."
+  },
+  {
+    "family_id": "network_nic",
+    "checked_tools": [
+      "ethtool",
+      "node_exporter",
+      "iproute2",
+      "mtr",
+      "iftop",
+      "bmon",
+      "vnstat",
+      "iputils",
+      "collectd",
+      "netdata",
+      "telegraf",
+      "zabbix",
+      "blackbox_exporter",
+      "sysstat",
+      "monit"
+    ],
+    "grade_changes": {
+      "monit": [
+        0,
+        1
+      ],
+      "node_exporter": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "ethtool": "data/raw/documents/ethtool/ethtool.8.in:737",
+      "monit": "data/raw/hw3_documents/monit/doc/monit.pod:1293",
+      "iproute2": "data/raw/hw3_documents/iproute2/man/man8/ip.8",
+      "bmon": "data/raw/hw3_documents/bmon/README.md",
+      "sysstat": "data/raw/hw3_documents/sysstat/README.md",
+      "collectd": "data/raw/hw3_documents/collectd/README.md",
+      "netdata": "data/raw/hw3_documents/netdata/README.md",
+      "telegraf": "data/raw/hw3_documents/telegraf/README.md",
+      "zabbix": "data/raw/hw3_documents/zabbix/README.md",
+      "node_exporter": "data/raw/documents/node_exporter/README.md:212",
+      "vnstat": "data/raw/hw3_documents/vnstat/README.md",
+      "iftop": "data/raw/hw3_documents/iftop/iftop.8",
+      "iputils": "data/raw/hw3_documents/iputils/README.md",
+      "mtr": "data/raw/hw3_documents/mtr/README.md:14",
+      "blackbox_exporter": "data/raw/hw3_documents/blackbox_exporter/README.md:8"
+    },
+    "rationale": "ethtool показывает режим Ethernet, драйвер и аппаратные счётчики. Monit показывает состояние, скорость и duplex. Node Exporter экспортирует часть сведений и счётчиков драйвера через включаемый коллектор ethtool, поэтому подходит частично. iproute2, bmon, sysstat и агенты статистики покрывают отдельные показатели."
+  },
+  {
+    "family_id": "debug_syscalls",
+    "checked_tools": [
+      "tcpdump",
+      "strace",
+      "bpftrace",
+      "perf",
+      "gdb",
+      "ltrace",
+      "bcc",
+      "sysdig",
+      "systemtap"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "bcc": "data/raw/hw3_documents/bcc/README.md",
+      "bpftrace": "data/raw/documents/bpftrace/README.md",
+      "gdb": "data/raw/hw3_documents/gdb/gdb/README",
+      "ltrace": "data/raw/hw3_documents/ltrace/README",
+      "perf": "data/raw/documents/perf/tools/perf/Documentation/perf.txt",
+      "strace": "data/raw/documents/strace/README.md",
+      "sysdig": "data/raw/hw3_documents/sysdig/README.md",
+      "systemtap": "data/raw/hw3_documents/systemtap/README",
+      "tcpdump": "data/raw/documents/tcpdump/README.md"
+    },
+    "rationale": "strace и Sysdig отслеживают обращения к ядру и файлам. ltrace поддерживает отдельный режим системных вызовов. bpftrace, BCC и SystemTap требуют выбора событий или проб. GDB ловит отдельные вызовы через точки перехвата. Сетевой дамп и профилирование CPU не дают полной трассы обращений."
+  },
+  {
+    "family_id": "debug_kernel",
+    "checked_tools": [
+      "strace",
+      "bpftrace",
+      "perf",
+      "bcc",
+      "sysdig",
+      "systemtap"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "bcc": "data/raw/hw3_documents/bcc/README.md",
+      "bpftrace": "data/raw/documents/bpftrace/README.md",
+      "perf": "data/raw/documents/perf/tools/perf/Documentation/perf.txt",
+      "strace": "data/raw/documents/strace/README.md",
+      "sysdig": "data/raw/hw3_documents/sysdig/README.md",
+      "systemtap": "data/raw/hw3_documents/systemtap/README"
+    },
+    "rationale": "bpftrace и BCC работают с eBPF-пробами событий ядра. perf и SystemTap покрывают динамические пробы и подсчёт событий с другой моделью настройки. Sysdig ориентирован на захват системных событий, а strace наблюдает границу процесса, что уже требуемой трассировки функции ядра."
+  },
+  {
+    "family_id": "debug_cpu",
+    "checked_tools": [
+      "perf",
+      "htop",
+      "gdb",
+      "py_spy",
+      "valgrind",
+      "bcc",
+      "rr",
+      "pprof",
+      "systemtap",
+      "netdata",
+      "glances",
+      "sysstat",
+      "atop"
+    ],
+    "grade_changes": {
+      "htop": [
+        1,
+        0
+      ],
+      "glances": [
+        1,
+        0
+      ],
+      "sysstat": [
+        1,
+        0
+      ],
+      "atop": [
+        1,
+        0
+      ],
+      "netdata": [
+        1,
+        0
+      ]
+    },
+    "evidence": {
+      "atop": "data/raw/hw3_documents/atop/README.md",
+      "bcc": "data/raw/hw3_documents/bcc/README.md",
+      "gdb": "data/raw/hw3_documents/gdb/gdb/README",
+      "glances": "data/raw/hw3_documents/glances/README.rst",
+      "htop": "data/raw/documents/htop/README.md",
+      "netdata": "data/raw/hw3_documents/netdata/README.md",
+      "perf": "data/raw/documents/perf/tools/perf/Documentation/perf.txt",
+      "pprof": "data/raw/hw3_documents/pprof/README.md",
+      "py_spy": "data/raw/hw3_documents/py_spy/README.md",
+      "rr": "data/raw/hw3_documents/rr/README.md",
+      "sysstat": "data/raw/hw3_documents/sysstat/README.md",
+      "systemtap": "data/raw/hw3_documents/systemtap/README",
+      "valgrind": "data/raw/hw3_documents/valgrind/README"
+    },
+    "rationale": "perf и инструменты профилирования BCC помогают найти горячие функции. py-spy работает с Python. pprof анализирует профили. Valgrind и SystemTap покрывают частные варианты инструментирования. htop, Glances, Sysstat, Atop и Netdata измеряют нагрузку процессов. Эти счётчики не указывают, какие функции внутри процесса потребляют CPU."
+  },
+  {
+    "family_id": "perf_stress",
+    "checked_tools": [
+      "fio",
+      "perf",
+      "htop",
+      "stress_ng",
+      "sysbench",
+      "unixbench",
+      "phoronix_test_suite",
+      "lmbench",
+      "likwid",
+      "stressapptest",
+      "netdata",
+      "jmeter",
+      "k6"
+    ],
+    "grade_changes": {
+      "sysbench": [
+        2,
+        1
+      ],
+      "phoronix_test_suite": [
+        2,
+        1
+      ],
+      "lmbench": [
+        1,
+        0
+      ]
+    },
+    "evidence": {
+      "stress_ng": "data/raw/documents/stress_ng/README.md:7",
+      "sysbench": "data/raw/hw3_documents/sysbench/README.md:42",
+      "stressapptest": "data/raw/hw3_documents/stressapptest/README.md:59",
+      "phoronix_test_suite": "data/raw/hw3_documents/phoronix_test_suite/README.md:73",
+      "unixbench": "data/raw/hw3_documents/unixbench/README.md:8",
+      "lmbench": "data/raw/hw3_documents/lmbench/README:13",
+      "likwid": "data/raw/hw3_documents/likwid/README.md:233"
+    },
+    "rationale": "stress-ng и stressapptest прямо создают давление CPU и RAM с целью стресс-теста. sysbench проверяет CPU и RAM разными режимами. Phoronix управляет профилями с выбранной нагрузкой. UnixBench и likwid-bench покрывают часть нагрузочного сценария. lmbench измеряет латентность коротких операций и скорость памяти, чего недостаточно для проверки стабильности. Наблюдение нагрузки и генерация HTTP-трафика не заменяют стресс CPU и RAM."
+  },
+  {
+    "family_id": "perf_command",
+    "checked_tools": [
+      "perf",
+      "hyperfine",
+      "sysbench",
+      "unixbench",
+      "phoronix_test_suite",
+      "google_benchmark",
+      "criterion_rs",
+      "nanobench",
+      "just"
+    ],
+    "grade_changes": {
+      "perf": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "hyperfine": "data/raw/documents/hyperfine/README.md:13",
+      "phoronix_test_suite": "data/raw/hw3_documents/phoronix_test_suite/README.md:27",
+      "perf": "https://man7.org/linux/man-pages/man1/perf-stat.1.html",
+      "google_benchmark": "data/raw/hw3_documents/google_benchmark/docs/user_guide.md:541",
+      "criterion_rs": "data/raw/hw3_documents/criterion_rs/README.md:21",
+      "nanobench": "data/raw/hw3_documents/nanobench/README.md:19",
+      "just": "data/raw/hw3_documents/just/README.md:34"
+    },
+    "rationale": "Hyperfine повторяет shell-команды, включает прогрев и статистику. perf stat повторяет команду и считает среднее и стандартное отклонение, поэтому подходит частично: сравнение вариантов и прогрев требуют отдельной организации. Phoronix требует оформления команды как профиль. Нативные микробенчмарки требуют встроить тест в код."
+  },
+  {
+    "family_id": "mon_host",
+    "checked_tools": [
+      "prometheus",
+      "node_exporter",
+      "grafana",
+      "collectd",
+      "netdata",
+      "telegraf",
+      "zabbix",
+      "victoriametrics",
+      "otel_collector",
+      "cadvisor",
+      "glances",
+      "sysstat"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "cadvisor": "data/raw/hw3_documents/cadvisor/README.md",
+      "collectd": "data/raw/hw3_documents/collectd/README.md",
+      "glances": "data/raw/hw3_documents/glances/README.rst",
+      "grafana": "data/raw/documents/grafana/README.md",
+      "netdata": "data/raw/hw3_documents/netdata/README.md",
+      "node_exporter": "data/raw/documents/node_exporter/README.md",
+      "otel_collector": "data/raw/hw3_documents/otel_collector/README.md",
+      "prometheus": "data/raw/documents/prometheus/README.md",
+      "sysstat": "data/raw/hw3_documents/sysstat/README.md",
+      "telegraf": "data/raw/hw3_documents/telegraf/README.md",
+      "victoriametrics": "data/raw/hw3_documents/victoriametrics/README.md",
+      "zabbix": "data/raw/hw3_documents/zabbix/README.md"
+    },
+    "rationale": "Node Exporter отдаёт метрики ОС в формате Prometheus. Collectd, Netdata, Telegraf и Glances собирают показатели хоста и поддерживают экспорт. Prometheus собирает сведения с агентов. Zabbix, cAdvisor, Sysstat и OTel покрывают часть задачи или используют другой протокол. Интерфейс Grafana служит для просмотра уже собранного."
+  },
+  {
+    "family_id": "mon_alert",
+    "checked_tools": [
+      "prometheus",
+      "grafana",
+      "collectd",
+      "netdata",
+      "telegraf",
+      "zabbix",
+      "nagios_core",
+      "victoriametrics",
+      "otel_collector",
+      "alertmanager",
+      "monit"
+    ],
+    "grade_changes": {
+      "grafana": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "alertmanager": "data/raw/hw3_documents/alertmanager/README.md",
+      "collectd": "data/raw/hw3_documents/collectd/README.md",
+      "grafana": "data/raw/documents/grafana/README.md",
+      "monit": "data/raw/hw3_documents/monit/doc/monit.pod",
+      "nagios_core": "data/raw/hw3_documents/nagios_core/README.md",
+      "netdata": "data/raw/hw3_documents/netdata/README.md",
+      "otel_collector": "data/raw/hw3_documents/otel_collector/README.md",
+      "prometheus": "data/raw/documents/prometheus/README.md",
+      "telegraf": "data/raw/hw3_documents/telegraf/README.md",
+      "victoriametrics": "data/raw/hw3_documents/victoriametrics/README.md",
+      "zabbix": "data/raw/hw3_documents/zabbix/README.md"
+    },
+    "rationale": "Prometheus, Netdata, Zabbix и VictoriaMetrics покрывают сбор и правила с подходящими компонентами поставки. Grafana может вычислять правила и отправлять уведомления по данным внешнего источника. Alertmanager обрабатывает готовые события, а Nagios, Collectd и Monit закрывают отдельные требования к порогам и мониторингу."
+  },
+  {
+    "family_id": "mon_dashboard",
+    "checked_tools": [
+      "prometheus",
+      "node_exporter",
+      "grafana",
+      "collectd",
+      "netdata",
+      "telegraf",
+      "zabbix",
+      "nagios_core",
+      "victoriametrics",
+      "cadvisor",
+      "glances",
+      "k9s"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "cadvisor": "data/raw/hw3_documents/cadvisor/README.md",
+      "collectd": "data/raw/hw3_documents/collectd/README.md",
+      "glances": "data/raw/hw3_documents/glances/README.rst",
+      "grafana": "data/raw/documents/grafana/README.md",
+      "k9s": "data/raw/hw3_documents/k9s/README.md",
+      "nagios_core": "data/raw/hw3_documents/nagios_core/README.md",
+      "netdata": "data/raw/hw3_documents/netdata/README.md",
+      "node_exporter": "data/raw/documents/node_exporter/README.md",
+      "prometheus": "data/raw/documents/prometheus/README.md",
+      "telegraf": "data/raw/hw3_documents/telegraf/README.md",
+      "victoriametrics": "data/raw/hw3_documents/victoriametrics/README.md",
+      "zabbix": "data/raw/hw3_documents/zabbix/README.md"
+    },
+    "rationale": "Grafana строит панели по данным Prometheus. Netdata и Zabbix предоставляют готовые графики мониторинга. Prometheus, Glances, VictoriaMetrics, cAdvisor, Nagios и K9s визуализируют часть данных или используют свои представления. Экспортёры сами по себе панели не показывают."
+  },
+  {
+    "family_id": "http_debug",
+    "checked_tools": [
+      "tcpdump",
+      "curl",
+      "wireshark",
+      "socat",
+      "blackbox_exporter",
+      "httpie",
+      "wget",
+      "xh",
+      "hurl",
+      "jmeter",
+      "k6",
+      "fortio",
+      "ansible"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "curl": "data/raw/documents/curl/README.md",
+      "httpie": "data/raw/hw3_documents/httpie/README.md:33",
+      "wget": "data/raw/hw3_documents/wget/README:6",
+      "xh": "data/raw/hw3_documents/xh/README.md:80",
+      "hurl": "data/raw/hw3_documents/hurl/README.md:1534",
+      "fortio": "data/raw/hw3_documents/fortio/README.md:152",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13",
+      "blackbox_exporter": "data/raw/hw3_documents/blackbox_exporter/README.md:69",
+      "tcpdump": "data/raw/documents/tcpdump/README.md",
+      "wireshark": "data/raw/hw3_documents/wireshark/README.md",
+      "socat": "data/raw/hw3_documents/socat/README",
+      "jmeter": "data/raw/hw3_documents/jmeter/README.md:48",
+      "k6": "data/raw/hw3_documents/k6/README.md:42"
+    },
+    "rationale": "Ручной GET, осмотр заголовков и повтор API-запроса покрывают curl, HTTPie, Wget, xh, Hurl и режим одиночной проверки Fortio. Ansible uri и Blackbox Exporter дают запрос или пробу, но их формат настройки и ответа лишь частично подходит ручной диагностике. tcpdump, Wireshark и socat работают ниже уровня готового HTTP-клиента. JMeter и k6 требуют сценарного теста."
+  },
+  {
+    "family_id": "http_load",
+    "checked_tools": [
+      "iperf3",
+      "curl",
+      "wrk",
+      "hey",
+      "netdata",
+      "httpie",
+      "wget",
+      "xh",
+      "hurl",
+      "jmeter",
+      "k6",
+      "vegeta",
+      "autocannon",
+      "apachebench",
+      "gatling",
+      "locust",
+      "fortio",
+      "k9s"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "wrk": "data/raw/documents/wrk/README.md:31",
+      "hey": "data/raw/documents/hey/README.md",
+      "jmeter": "data/raw/hw3_documents/jmeter/README.md:28",
+      "k6": "data/raw/hw3_documents/k6/README.md:65",
+      "vegeta": "data/raw/hw3_documents/vegeta/README.md:228",
+      "autocannon": "data/raw/hw3_documents/autocannon/README.md:44",
+      "apachebench": "data/raw/hw3_documents/apachebench/docs/manual/programs/ab.xml",
+      "gatling": "data/raw/hw3_documents/gatling/README.md:44",
+      "locust": "data/raw/hw3_documents/locust/README.md:47",
+      "fortio": "data/raw/hw3_documents/fortio/README.md:122",
+      "hurl": "data/raw/hw3_documents/hurl/README.md:1545",
+      "k9s": "data/raw/hw3_documents/k9s/README.md:1140",
+      "curl": "data/raw/documents/curl/README.md",
+      "httpie": "data/raw/hw3_documents/httpie/README.md:33",
+      "wget": "data/raw/hw3_documents/wget/README:6",
+      "xh": "data/raw/hw3_documents/xh/README.md:80",
+      "iperf3": "data/raw/documents/iperf3/README.md",
+      "netdata": "data/raw/hw3_documents/netdata/README.md"
+    },
+    "rationale": "Специализированные нагрузочные инструменты задают параллельность соединений, потоков, работников или виртуальных клиентов и измеряют HTTP throughput и задержку. У Vegeta rate и предел соединений, у k6/Gatling/Locust число виртуальных пользователей, поэтому параметры зафиксированного эксперимента следует интерпретировать в терминах инструмента. hey=1 сохранён из исходной разметки. Hurl параллелит проверочные файлы, K9s ограничивает нагрузку сервисами Kubernetes и port-forward, поэтому оба частичны."
+  },
+  {
+    "family_id": "out_of_scope",
+    "checked_tools": [
+      "curl",
+      "rsync",
+      "rclone",
+      "httpie",
+      "wget",
+      "xh",
+      "ansible",
+      "just"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "curl": "data/raw/documents/curl/README.md:9",
+      "wget": "data/raw/hw3_documents/wget/README:6",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13",
+      "just": "data/raw/hw3_documents/just/README.md:34"
+    },
+    "rationale": "Все формулировки требуют редактирования содержимого PDF. curl, wget и синхронизаторы перемещают байты, исполнители сценариев запускают внешнее редактирование только при наличии отдельного редактора. Средств изменения текста или страниц PDF в каталоге нет."
+  },
+  {
+    "family_id": "network_offload_config",
+    "checked_tools": [
+      "tcpdump",
+      "ethtool",
+      "node_exporter",
+      "iproute2",
+      "nftables",
+      "wireguard_tools",
+      "sysdig",
+      "monit",
+      "ansible"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "ethtool": "data/raw/documents/ethtool/ethtool.8.in:247",
+      "iproute2": "data/raw/hw3_documents/iproute2/man/man8/ip.8",
+      "nftables": "data/raw/hw3_documents/nftables/doc/nft.txt",
+      "node_exporter": "data/raw/documents/node_exporter/README.md:212",
+      "sysdig": "data/raw/hw3_documents/sysdig/README.md:46",
+      "monit": "data/raw/hw3_documents/monit/doc/monit.pod:3468",
+      "tcpdump": "data/raw/documents/tcpdump/README.md:62",
+      "wireguard_tools": "data/raw/hw3_documents/wireguard_tools/src/man/wg.8:39",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13"
+    },
+    "rationale": "ethtool документирует переключение функций сетевой карты. Настройка адресов, маршрутов или предельных размеров GSO/GRO через iproute2 не заменяет переключение TSO/GRO. Offload flowtable у nftables относится к прохождению пакетов, а сетевые агенты только наблюдают состояние. Дополнительного штатного средства переключения в каталоге не найдено."
+  },
+  {
+    "family_id": "http_resume_download",
+    "checked_tools": [
+      "curl",
+      "rsync",
+      "rclone",
+      "httpie",
+      "wget",
+      "xh",
+      "hurl",
+      "fortio"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "curl": "data/raw/documents/curl/README.md",
+      "wget": "data/raw/hw3_documents/wget/README:27",
+      "httpie": "data/raw/hw3_documents/httpie/README.md:62",
+      "xh": "data/raw/hw3_documents/xh/README.md:102",
+      "hurl": "data/raw/hw3_documents/hurl/README.md:1554",
+      "rsync": "data/raw/hw3_documents/rsync/README.md",
+      "rclone": "data/raw/hw3_documents/rclone/README.md",
+      "fortio": "data/raw/hw3_documents/fortio/README.md:152"
+    },
+    "rationale": "Ключевой признак - продолжение частично записанной загрузки с HTTP Range. Wget документирует regetting, xh resume, HTTPie и curl подтверждают продолжение в CLI-справках. Повтор запроса Hurl, передача одной части вручную и синхронизация по rsync не возобновляют локальный HTTP-файл штатно. Для rclone не найден доказанный режим resume частичного HTTP GET этого сценария."
+  },
+  {
+    "family_id": "performance_counter_report",
+    "checked_tools": [
+      "bpftrace",
+      "perf",
+      "hyperfine",
+      "valgrind",
+      "bcc",
+      "pprof",
+      "intel_pcm",
+      "likwid",
+      "nanobench",
+      "sysstat"
+    ],
+    "grade_changes": {
+      "hyperfine": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "perf": "data/raw/documents/perf/tools/perf/Documentation/perf.txt:74",
+      "likwid": "data/raw/hw3_documents/likwid/README.md:180",
+      "intel_pcm": "data/raw/hw3_documents/intel_pcm/README.md:32",
+      "hyperfine": "data/raw/documents/hyperfine/README.md:226",
+      "nanobench": "data/raw/hw3_documents/nanobench/README.md:32"
+    },
+    "rationale": "perf stat и likwid-perfctr дают счётчики запуска. Часть событий зависит от CPU и прав. PCM собирает показатели по ядрам и сокетам. Hyperfine на Linux измеряет cycles, instructions и cache misses для команды без shell; IPC нужно вычислить из двух счётчиков. Nanobench требует встраивания в код C++."
+  },
+  {
+    "family_id": "network_firewall_rules",
+    "checked_tools": [
+      "tcpdump",
+      "ethtool",
+      "iproute2",
+      "wireshark",
+      "socat",
+      "nftables",
+      "wireguard_tools",
+      "docker_cli",
+      "podman",
+      "ansible"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "nftables": "data/raw/hw3_documents/nftables/doc/nft.txt",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13",
+      "iproute2": "data/raw/hw3_documents/iproute2/man/man8/ip.8",
+      "ethtool": "data/raw/documents/ethtool/ethtool.8.in:737",
+      "tcpdump": "data/raw/documents/tcpdump/README.md:62",
+      "wireshark": "data/raw/hw3_documents/wireshark/README.md:4",
+      "wireguard_tools": "data/raw/hw3_documents/wireguard_tools/src/man/wg.8:39",
+      "socat": "data/raw/hw3_documents/socat/README:5",
+      "docker_cli": "data/raw/hw3_documents/docker_cli/README.md",
+      "podman": "data/raw/hw3_documents/podman/README.md:34"
+    },
+    "rationale": "Для входящих правил с условиями IP и портом подходят nftables и штатный ansible.builtin.iptables из ansible-core на хосте с iptables. Настройка маршрутов и интерфейсов, захват пакетов, пользовательский relay и VPN сами не ведут правила firewall Linux. Для Ansible учтён встроенный специализированный модуль, а не произвольное выполнение команды."
+  },
+  {
+    "family_id": "storage_ext4_repair",
+    "checked_tools": [
+      "smartmontools",
+      "rdiff_backup",
+      "e2fsprogs",
+      "xfsprogs",
+      "btrfs_progs",
+      "openzfs",
+      "parted"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "e2fsprogs": "data/raw/hw3_documents/e2fsprogs/e2fsck/e2fsck.8.in:43",
+      "xfsprogs": "data/raw/hw3_documents/xfsprogs/man/man8/xfs_repair.8:35",
+      "btrfs_progs": "data/raw/hw3_documents/btrfs_progs/README.md:10",
+      "openzfs": "data/raw/hw3_documents/openzfs/README.md:3",
+      "parted": "data/raw/hw3_documents/parted/doc/parted.texi",
+      "smartmontools": "data/raw/documents/smartmontools/README.md:2",
+      "rdiff_backup": "data/raw/hw3_documents/rdiff_backup/README.adoc:25"
+    },
+    "rationale": "Две явные формулировки фиксируют ext4, третья уточняет сбой работы. e2fsck проверяет и чинит структуры ext4 на безопасно отключённом томе. XFS, Btrfs и ZFS имеют свои форматы. parted меняет таблицу разделов, smartmontools читает здоровье устройства, восстановление из копии не исправляет метаданные ext4."
+  },
+  {
+    "family_id": "container_rollout",
+    "checked_tools": [
+      "kubectl",
+      "helm",
+      "docker_cli",
+      "podman",
+      "ansible",
+      "terraform",
+      "packer",
+      "k9s",
+      "just"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "kubectl": "data/raw/hw3_documents/kubectl/content/en/docs/reference/kubectl/quick-reference.md:276",
+      "helm": "data/raw/hw3_documents/helm/README.md:22",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13",
+      "terraform": "data/raw/hw3_documents/terraform/website/docs/cli/commands/plan.mdx:10",
+      "k9s": "data/raw/hw3_documents/k9s/README.md:272",
+      "docker_cli": "data/raw/hw3_documents/docker_cli/README.md:11",
+      "podman": "data/raw/hw3_documents/podman/README.md:14",
+      "packer": "data/raw/hw3_documents/packer/website/content/docs/commands/build.mdx:10",
+      "just": "data/raw/hw3_documents/just/README.md:34"
+    },
+    "rationale": "kubectl выполняет обновление Deployment, следит за статусом и откатывает ревизию. Helm обновляет ресурсы из chart и хранит ревизии релиза. Доступность зависит от конфигурации Deployment. Ansible и Terraform требуют отдельные Kubernetes-интеграции, K9s даёт наблюдение и действия над ресурсами. Docker и Podman работают с контейнерами, без эквивалента workflow Kubernetes Deployment."
+  },
+  {
+    "family_id": "ocr_scanned_images",
+    "checked_tools": [
+      "curl",
+      "rsync",
+      "rclone",
+      "httpie",
+      "wget",
+      "xh",
+      "docker_cli",
+      "podman",
+      "ansible",
+      "packer",
+      "just"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "curl": "data/raw/documents/curl/README.md:9",
+      "wget": "data/raw/hw3_documents/wget/README:6",
+      "docker_cli": "data/raw/hw3_documents/docker_cli/README.md:11",
+      "podman": "data/raw/hw3_documents/podman/README.md:14",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13",
+      "just": "data/raw/hw3_documents/just/README.md:34",
+      "packer": "data/raw/hw3_documents/packer/website/content/docs/commands/build.mdx:10"
+    },
+    "rationale": "В трёх формулировках нужно извлечь печатный текст из пикселей JPG или PNG. Скачать, скопировать или собрать контейнерный образ недостаточно. Общая автоматизация потребует внешний OCR-движок, которого нет в списке."
+  },
+  {
+    "family_id": "catalog_rsync",
+    "checked_tools": [
+      "rsync",
+      "rclone",
+      "borg",
+      "restic",
+      "rdiff_backup",
+      "duplicity"
+    ],
+    "grade_changes": {
+      "rdiff_backup": [
+        0,
+        2
+      ],
+      "rclone": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "rsync": "data/raw/hw3_documents/rsync/README.md:7",
+      "rdiff_backup": "https://rdiff-backup.net/rdiff-backup.1.html",
+      "rclone": "data/raw/hw3_documents/rclone/README.md:132",
+      "duplicity": "data/raw/hw3_documents/duplicity/README.md:3",
+      "restic": "data/raw/hw3_documents/restic/README.md:35",
+      "borg": "data/raw/hw3_documents/borg/README.rst:21"
+    },
+    "rationale": "rsync даёт SSH, дельта-передачу и сохранение свойств. Руководство rdiff-backup.1 подтверждает обычное зеркало, передачу только различий по SSH, сохранение ссылок и прав. Каталог дополнительной истории не мешает заданному обновлению зеркала. rclone sync по SFTP обновляет дерево, но пропускает неизменённые файлы целиком, не передаёт дельту изменённых блоков. Duplicity передаёт изменённые блоки, но создаёт зашифрованные архивы вместо читаемого зеркала."
+  },
+  {
+    "family_id": "catalog_rclone",
+    "checked_tools": [
+      "rsync",
+      "rclone",
+      "borg",
+      "restic",
+      "rdiff_backup",
+      "duplicity"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "rclone": "data/raw/hw3_documents/rclone/README.md:179",
+      "rsync": "data/raw/hw3_documents/rsync/README.md:7",
+      "rdiff_backup": "data/raw/hw3_documents/rdiff_backup/README.adoc:25",
+      "restic": "data/raw/hw3_documents/restic/README.md:49",
+      "duplicity": "data/raw/hw3_documents/duplicity/README.md:10",
+      "borg": "data/raw/hw3_documents/borg/README.rst:100"
+    },
+    "rationale": "rclone подключается к облачным бакетам обоих провайдеров, копирует объекты и сверяет их хешами либо полным чтением через check --download. rsync и rdiff-backup работают с файловыми путями и не подключают два object storage напрямую. Restic и Duplicity пишут форматы бэкапа, а не идентичные исходным объекты. Borg 2 в разработке допускает S3 как бэкенд для репозитория, но не копирует исходные объекты открытым деревом между бакетами."
+  },
+  {
+    "family_id": "catalog_borg",
+    "checked_tools": [
+      "rsync",
+      "borg",
+      "restic",
+      "rdiff_backup",
+      "duplicity"
+    ],
+    "grade_changes": {
+      "restic": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "borg": "data/raw/hw3_documents/borg/README.rst:39",
+      "restic": "https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html",
+      "rdiff_backup": "data/raw/hw3_documents/rdiff_backup/README.adoc:25",
+      "rsync": "data/raw/hw3_documents/rsync/README.md:51",
+      "duplicity": "data/raw/hw3_documents/duplicity/README.md:10"
+    },
+    "rationale": "Borg сочетает дедупликацию с append-only для SSH-ключа через borg serve. В стабильной ветке это защищает физические сегменты от очистки при обычном доступе, при этом логическое удаление может оставаться доступным. Restic даёт дедуплицируемый репозиторий по SFTP через SSH. Его штатный append-only требует отдельного rest-server и REST-транспорта, поэтому снимает только часть задачи с заданным SSH-ключом. rdiff-backup, rsync и Duplicity не предоставляют аналогичный контроль сегментов по SSH-ключу."
+  },
+  {
+    "family_id": "catalog_restic",
+    "checked_tools": [
+      "rclone",
+      "borg",
+      "restic",
+      "duplicity"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "restic": "data/raw/hw3_documents/restic/README.md:49",
+      "duplicity": "data/raw/hw3_documents/duplicity/README.md:10",
+      "borg": "data/raw/hw3_documents/borg/README.rst:100",
+      "rclone": "data/raw/hw3_documents/rclone/README.md:30"
+    },
+    "rationale": "Restic даёт зашифрованные дедуплицируемые снимки на нативном S3 и дневную политику хранения. Duplicity пишет зашифрованные инкременты в S3, но хранит цепочки архивов. Версия Borg 1.4 stable не имеет нативного S3. Хранилище S3 в разрабатываемой ветке Borg 2 не соблюдает требование стабильного релиза. rclone умеет S3 и шифрующий бэкенд, но не дедуплицируемые снимки с дневным хранением."
+  },
+  {
+    "family_id": "catalog_rdiff_backup",
+    "checked_tools": [
+      "rsync",
+      "borg",
+      "restic",
+      "rdiff_backup",
+      "duplicity",
+      "btrfs_progs",
+      "openzfs"
+    ],
+    "grade_changes": {
+      "borg": [
+        0,
+        1
+      ],
+      "restic": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "rdiff_backup": "data/raw/hw3_documents/rdiff_backup/README.adoc:25",
+      "rsync": "data/raw/hw3_documents/rsync/README.md:7",
+      "borg": "https://borgbackup.readthedocs.io/en/stable/usage/mount.html",
+      "restic": "https://restic.readthedocs.io/en/stable/050_restore.html",
+      "duplicity": "data/raw/hw3_documents/duplicity/README.md:3",
+      "btrfs_progs": "data/raw/hw3_documents/btrfs_progs/README.md:10",
+      "openzfs": "data/raw/hw3_documents/openzfs/README.md:3"
+    },
+    "rationale": "rdiff-backup держит обычное зеркало последней копии и обратные дельты. rsync оставляет обычное дерево без встроенной истории. Borg и Restic могут монтировать снимки через FUSE и читать или восстанавливать отдельные файлы по версиям без распаковки архива. До монтирования читаемого дерева на диске нет. Duplicity хранит архивы и восстанавливает выбранные пути, а не держит доступное зеркало. Снимки Btrfs и ZFS зависят от формата файловой системы и не дают такого же переносимого дерева с обратными файловыми дельтами."
+  },
+  {
+    "family_id": "catalog_duplicity",
+    "checked_tools": [
+      "rsync",
+      "rclone",
+      "borg",
+      "restic",
+      "rdiff_backup",
+      "duplicity"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "duplicity": "data/raw/hw3_documents/duplicity/README.md:3",
+      "restic": "data/raw/hw3_documents/restic/README.md:35",
+      "borg": "data/raw/hw3_documents/borg/README.rst:65",
+      "rclone": "data/raw/hw3_documents/rclone/README.md",
+      "rsync": "data/raw/hw3_documents/rsync/README.md:51",
+      "rdiff_backup": "data/raw/hw3_documents/rdiff_backup/README.adoc:98"
+    },
+    "rationale": "Duplicity поддерживает полную и инкрементальную копии с асимметричным шифрованием GnuPG. Для записи с параметром encrypt-key нужен только открытый ключ. Restic и Borg требуют секрет репозитория для создания штатных копий. rclone crypt использует симметричный пароль. rsync и rdiff-backup шифруют канал SSH, а не содержимое копии открытым ключом получателя."
+  },
+  {
+    "family_id": "catalog_e2fsprogs",
+    "checked_tools": [
+      "e2fsprogs",
+      "xfsprogs",
+      "btrfs_progs",
+      "openzfs",
+      "parted"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "e2fsprogs": "data/raw/hw3_documents/e2fsprogs/e2fsck/e2fsck.8.in:113",
+      "parted": "data/raw/hw3_documents/parted/doc/parted.texi:627",
+      "xfsprogs": "data/raw/hw3_documents/xfsprogs/man/man8/xfs_repair.8:35",
+      "btrfs_progs": "data/raw/hw3_documents/btrfs_progs/README.md:10",
+      "openzfs": "data/raw/hw3_documents/openzfs/README.md:3"
+    },
+    "rationale": "mke2fs из e2fsprogs создаёт ext4 и задаёт метку тома через -L. Parted меняет таблицу разделов и тип раздела, но по руководству mkpart не создаёт файловую систему. xfsprogs, Btrfs и ZFS создают свои форматы. Требование уже выделенного раздела во всех формулировках сохраняет границу задачи."
+  },
+  {
+    "family_id": "catalog_xfsprogs",
+    "checked_tools": [
+      "smartmontools",
+      "e2fsprogs",
+      "xfsprogs",
+      "btrfs_progs",
+      "openzfs"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "xfsprogs": "data/raw/hw3_documents/xfsprogs/man/man8/xfs_repair.8:35",
+      "e2fsprogs": "data/raw/hw3_documents/e2fsprogs/e2fsck/e2fsck.8.in:43",
+      "btrfs_progs": "data/raw/hw3_documents/btrfs_progs/README.md:10",
+      "openzfs": "data/raw/hw3_documents/openzfs/README.md:3",
+      "smartmontools": "data/raw/documents/smartmontools/README.md:2"
+    },
+    "rationale": "xfs_repair указан в закреплённой man-странице как средство ремонта XFS. Диагностика без записи доступна отдельно от исправления. Том должен быть отключён. e2fsck работает с ext, Btrfs и ZFS имеют собственные структуры, SMART сообщает признаки аппаратного сбоя без ремонта файловой системы."
+  },
+  {
+    "family_id": "catalog_btrfs_progs",
+    "checked_tools": [
+      "rsync",
+      "borg",
+      "rdiff_backup",
+      "btrfs_progs",
+      "openzfs"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "btrfs_progs": "data/raw/hw3_documents/btrfs_progs/README.md:19",
+      "openzfs": "data/raw/hw3_documents/openzfs/README.md:3",
+      "rsync": "data/raw/hw3_documents/rsync/README.md:7",
+      "rdiff_backup": "data/raw/hw3_documents/rdiff_backup/README.adoc:25",
+      "borg": "data/raw/hw3_documents/borg/README.rst:21"
+    },
+    "rationale": "btrfs-progs создаёт read-only снимки и посылает поток в btrfs receive. Инкремент опирается на общий предыдущий снимок. OpenZFS имеет другой формат пула и потока, rsync и rdiff-backup копируют файлы, не передавая нативное состояние подтома. Borg хранит архивы в собственном репозитории."
+  },
+  {
+    "family_id": "catalog_openzfs",
+    "checked_tools": [
+      "fio",
+      "smartmontools",
+      "xfsprogs",
+      "btrfs_progs",
+      "openzfs",
+      "f3"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "openzfs": "data/raw/hw3_documents/openzfs/README.md:12",
+      "btrfs_progs": "data/raw/hw3_documents/btrfs_progs/README.md:10",
+      "xfsprogs": "data/raw/hw3_documents/xfsprogs/man/man8/xfs_repair.8:35",
+      "smartmontools": "data/raw/documents/smartmontools/README.md:2",
+      "fio": "data/raw/documents/fio/README.rst:18",
+      "f3": "data/raw/hw3_documents/f3/README.rst:29"
+    },
+    "rationale": "zpool scrub проверяет контрольные суммы и чинит данные из зеркальной копии, zpool status выводит прогресс и итог, включая объём исправлений и ошибки. Btrfs scrub охватывает другой формат, а fio, F3 и SMART не могут прочитать и восстановить блоки с использованием данных пула ZFS."
+  },
+  {
+    "family_id": "catalog_parted",
+    "checked_tools": [
+      "nvme_cli",
+      "e2fsprogs",
+      "btrfs_progs",
+      "openzfs",
+      "parted",
+      "f3"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "parted": "data/raw/hw3_documents/parted/doc/parted.texi:339",
+      "e2fsprogs": "data/raw/hw3_documents/e2fsprogs/e2fsck/e2fsck.8.in:113",
+      "nvme_cli": "data/raw/documents/nvme_cli/README.md:4",
+      "btrfs_progs": "data/raw/hw3_documents/btrfs_progs/README.md:10",
+      "openzfs": "data/raw/hw3_documents/openzfs/README.md:3",
+      "f3": "data/raw/hw3_documents/f3/README.rst:58"
+    },
+    "rationale": "Документация Parted подтверждает скриптовый режим, mklabel gpt, точные границы MiB и print free. e2fsprogs создаёт или чинит ФС в разделе. Пространства имён nvme-cli и создание файловой системы или пула Btrfs и ZFS не дают управляемой разметки GPT с выгрузкой свободных участков. F3fix специализируется на обрезке до реальной ёмкости поддельной флешки."
+  },
+  {
+    "family_id": "catalog_ncdu",
+    "checked_tools": [
+      "ncdu",
+      "netdata",
+      "glances",
+      "sysstat",
+      "atop"
+    ],
+    "grade_changes": {
+      "glances": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "ncdu": "data/raw/hw3_documents/ncdu/README.md:10",
+      "glances": "https://glances.readthedocs.io/en/latest/aoa/folders.html",
+      "atop": "data/raw/hw3_documents/atop/README.md:10",
+      "sysstat": "data/raw/hw3_documents/sysstat/README.md:11",
+      "netdata": "data/raw/hw3_documents/netdata/README.md:164"
+    },
+    "rationale": "ncdu сортирует всё дерево по использованию диска и позволяет переходить по каталогам. Плагин Glances folders считает размеры до десяти настроенных директорий и помогает сравнить уже известные кандидаты. Для поиска неизвестных вложенных папок дерево надо обходить другим способом. atop, sysstat и Netdata в своих метриках диска не дают интерактивного обхода дерева."
+  },
+  {
+    "family_id": "catalog_f3",
+    "checked_tools": [
+      "fio",
+      "smartmontools",
+      "stress_ng",
+      "parted",
+      "f3",
+      "sysbench"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "f3": "data/raw/hw3_documents/f3/README.rst:29",
+      "fio": "data/raw/documents/fio/README.rst:18",
+      "parted": "data/raw/hw3_documents/parted/doc/parted.texi:627",
+      "smartmontools": "data/raw/documents/smartmontools/README.md:2",
+      "stress_ng": "data/raw/documents/stress_ng/README.md:352",
+      "sysbench": "data/raw/hw3_documents/sysbench/README.md:43"
+    },
+    "rationale": "F3 пишет тестовые файлы и сверяет данные по доступной ёмкости. fio проверяет записанные тестовые шаблоны, но диапазоны и оценку реальной ёмкости приходится задавать и интерпретировать вручную. Parted и SMART не подтверждают запись и чтение по полному заявленному объёму. Дисковые стрессоры не проверяют характерное для поддельного USB-накопителя перезаписывание адресов."
+  },
+  {
+    "family_id": "catalog_iproute2",
+    "checked_tools": [
+      "ethtool",
+      "iproute2",
+      "mtr",
+      "iputils",
+      "nftables"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "iproute2": "data/raw/hw3_documents/iproute2/man/man8/ip.8:324",
+      "mtr": "data/raw/hw3_documents/mtr/README.md:4",
+      "iputils": "data/raw/hw3_documents/iputils/README.md:52",
+      "ethtool": "data/raw/documents/ethtool/ethtool.8.in",
+      "nftables": "data/raw/hw3_documents/nftables/doc/nft.txt"
+    },
+    "rationale": "ip route get с исходным и целевым адресами показывает фактический выбор ядра без отправки пакета. mtr, tracepath и ping посылают пробы и не возвращают результат локального policy routing lookup. ethtool читает параметры интерфейса, nftables управляет фильтрацией и может влиять на маркировку, но не делает такой запрос к таблице маршрутов."
+  },
+  {
+    "family_id": "catalog_mtr",
+    "checked_tools": [
+      "iperf3",
+      "iproute2",
+      "mtr",
+      "iputils",
+      "blackbox_exporter"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "mtr": "data/raw/hw3_documents/mtr/README.md:4",
+      "iputils": "data/raw/hw3_documents/iputils/README.md:52",
+      "blackbox_exporter": "data/raw/hw3_documents/blackbox_exporter/README.md",
+      "iperf3": "data/raw/documents/iperf3/README.md",
+      "iproute2": "data/raw/hw3_documents/iproute2/man/man8/ip.8:324"
+    },
+    "rationale": "mtr повторяет пробы, показывает RTT и потери для каждого перехода. tracepath даёт маршрут и сведения по отдельным пробам, но не агрегированную статистику потерь по переходам. ping, Blackbox Exporter и iperf3 измеряют конечный узел. iproute2 показывает решение о локальном следующем переходе, не весь путь. Видимая потеря ответа от промежуточного узла может быть следствием ограничения ICMP на самом устройстве."
+  },
+  {
+    "family_id": "catalog_wireshark",
+    "checked_tools": [
+      "tcpdump",
+      "wireshark",
+      "sysdig"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "wireshark": "data/raw/hw3_documents/wireshark/README.md:6",
+      "tcpdump": "data/raw/documents/tcpdump/README.md",
+      "sysdig": "data/raw/hw3_documents/sysdig/README.md:5"
+    },
+    "rationale": "Wireshark открывает pcap, показывает дерево полей TLS, фильтры ClientHello и Follow TCP Stream в GUI. tcpdump читает pcap, фильтрует пакеты и даёт сырой вывод, поэтому уже полезен при предварительном отборе. Он не предоставляет GUI и дерево декодированных полей TLS. Sysdig и tcpdump работают с разным исходным представлением событий; Sysdig не открывает данный захват как протокольный анализатор."
+  },
+  {
+    "family_id": "catalog_nethogs",
+    "checked_tools": [
+      "iproute2",
+      "nethogs",
+      "iftop",
+      "bmon",
+      "vnstat",
+      "bcc",
+      "sysdig",
+      "atop"
+    ],
+    "grade_changes": {
+      "bcc": [
+        0,
+        1
+      ],
+      "sysdig": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "nethogs": "data/raw/hw3_documents/nethogs/README.md:9",
+      "atop": "data/raw/hw3_documents/atop/README.md:72",
+      "bcc": "data/raw/hw3_documents/bcc/README.md:174",
+      "sysdig": "data/raw/hw3_documents/sysdig/README.md:42",
+      "iftop": "data/raw/hw3_documents/iftop/iftop.8:17",
+      "bmon": "data/raw/hw3_documents/bmon/README.md:7",
+      "vnstat": "data/raw/hw3_documents/vnstat/README.md:5",
+      "iproute2": "data/raw/hw3_documents/iproute2/man/man8/ip.8"
+    },
+    "rationale": "NetHogs сразу агрегирует текущий RX/TX по процессам. atop умеет процессные сетевые счётчики при подключении netatop или netatop-bpf. Готовый BCC tcptop показывает PID и RX/TX за интервал, но по TCP-соединениям. Chisel Sysdig topprocs_net сортирует PID по суммарному сетевому I/O за обновление, не выводя независимые RX и TX в этом представлении. iftop агрегирует пары адресов, bmon и vnStat - интерфейсы, iproute2 ss - сокеты."
+  },
+  {
+    "family_id": "catalog_iftop",
+    "checked_tools": [
+      "tcpdump",
+      "wireshark",
+      "nethogs",
+      "iftop",
+      "bmon",
+      "bcc",
+      "sysdig"
+    ],
+    "grade_changes": {
+      "bcc": [
+        0,
+        1
+      ],
+      "sysdig": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "iftop": "data/raw/hw3_documents/iftop/iftop.8:17",
+      "wireshark": "data/raw/hw3_documents/wireshark/README.md:6",
+      "bcc": "data/raw/hw3_documents/bcc/README.md:174",
+      "sysdig": "data/raw/hw3_documents/sysdig/README.md:42",
+      "tcpdump": "data/raw/documents/tcpdump/README.md",
+      "nethogs": "data/raw/hw3_documents/nethogs/README.md:9",
+      "bmon": "data/raw/hw3_documents/bmon/README.md:7"
+    },
+    "rationale": "iftop привязывается к выбранному интерфейсу и обновляет таблицу скоростей по парам хостов. Wireshark и TShark считают разговоры по захвату, но не дают тот же терминальный монитор скользящих скоростей. BCC tcptop даёт текущие RX/TX по TCP-соединениям, без группировки всего трафика по интерфейсу. Sysdig topconns ранжирует наблюдаемые приложениями соединения по байтам, без привязки к полному трафику выбранного интерфейса. tcpdump выводит отдельные пакеты, NetHogs группирует процессы, bmon - интерфейсы."
+  },
+  {
+    "family_id": "catalog_bmon",
+    "checked_tools": [
+      "ethtool",
+      "iproute2",
+      "iftop",
+      "bmon",
+      "vnstat",
+      "glances",
+      "sysstat",
+      "atop"
+    ],
+    "grade_changes": {
+      "vnstat": [
+        0,
+        1
+      ],
+      "sysstat": [
+        0,
+        1
+      ],
+      "atop": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "bmon": "data/raw/hw3_documents/bmon/README.md:7",
+      "glances": "data/raw/hw3_documents/glances/README.rst:430",
+      "vnstat": "data/raw/hw3_documents/vnstat/README.md:5",
+      "sysstat": "data/raw/hw3_documents/sysstat/README.md:34",
+      "atop": "data/raw/hw3_documents/atop/README.md:42",
+      "iproute2": "data/raw/hw3_documents/iproute2/man/man8/ip.8:276",
+      "ethtool": "data/raw/documents/ethtool/ethtool.8.in",
+      "iftop": "data/raw/hw3_documents/iftop/iftop.8:17"
+    },
+    "rationale": "bmon совмещает TUI, переключение интерфейсов, графики скоростей RX/TX и подробные счётчики. Glances оставлен как общий обзор по интерфейсам. vnStat --live измеряет выбранные интерфейсы и показывает вход/выход, но не объединяет переключение, живые графики и подробные счётчики. sar -n DEV из sysstat даёт интервальные скорости и счётчики в текстовых строках. atop тоже выводит текущие сетевые счётчики и скорости в консоли без требуемой отдельной панели с графиком. iproute2 и ethtool показывают снимки счётчиков, iftop распределяет нагрузку по парам хостов."
+  },
+  {
+    "family_id": "catalog_vnstat",
+    "checked_tools": [
+      "prometheus",
+      "node_exporter",
+      "iftop",
+      "bmon",
+      "vnstat",
+      "collectd",
+      "netdata",
+      "sysstat"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "vnstat": "data/raw/hw3_documents/vnstat/README.md:7",
+      "sysstat": "data/raw/hw3_documents/sysstat/README.md:34",
+      "netdata": "data/raw/hw3_documents/netdata/README.md:164",
+      "collectd": "data/raw/hw3_documents/collectd/README.md:8",
+      "node_exporter": "data/raw/documents/node_exporter/README.md",
+      "prometheus": "data/raw/documents/prometheus/README.md",
+      "bmon": "data/raw/hw3_documents/bmon/README.md:7",
+      "iftop": "data/raw/hw3_documents/iftop/iftop.8:17"
+    },
+    "rationale": "vnStat хранит полученные и переданные байты по интерфейсам между запусками и показывает календарные итоги. sysstat сохраняет интервальную сетевую статистику, календарные объёмы рассчитываются отдельно. Netdata и collectd могут хранить сетевые ряды для расчёта объёмов с выбранным бэкендом и агрегацией. node_exporter экспортирует счётчики, а Prometheus может хранить их и вычислять прирост. Готовых локальных отчётов за час, день и месяц у этих систем нет. bmon и iftop ориентированы на текущий поток."
+  },
+  {
+    "family_id": "catalog_iputils",
+    "checked_tools": [
+      "iperf3",
+      "mtr",
+      "iputils",
+      "collectd",
+      "netdata",
+      "blackbox_exporter"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "iputils": "data/raw/hw3_documents/iputils/README.md:51",
+      "mtr": "data/raw/hw3_documents/mtr/README.md:4",
+      "blackbox_exporter": "data/raw/hw3_documents/blackbox_exporter/README.md",
+      "collectd": "data/raw/hw3_documents/collectd/README.md:8",
+      "netdata": "data/raw/hw3_documents/netdata/README.md:164",
+      "iperf3": "data/raw/documents/iperf3/README.md"
+    },
+    "rationale": "ping из iputils отправляет ICMP Echo к одному адресу и выводит RTT и процент потерь. mtr показывает цель в отчёте по переходам. Blackbox Exporter выполняет ICMP-проверку через HTTP endpoint и отдаёт её результаты для мониторинга. collectd и Netdata имеют ping-плагины периодических измерений, но требуют сервисной конфигурации и не дают заданного короткого локального запуска. iperf3 проверяет TCP или UDP между двумя запущенными сторонами."
+  },
+  {
+    "family_id": "catalog_kdig",
+    "checked_tools": [
+      "tcpdump",
+      "curl",
+      "mtr",
+      "wireshark",
+      "iputils",
+      "kdig",
+      "socat",
+      "blackbox_exporter",
+      "wget",
+      "xh",
+      "hurl"
+    ],
+    "grade_changes": {
+      "blackbox_exporter": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "kdig": "data/raw/hw3_documents/kdig/doc/man_kdig.rst:251",
+      "blackbox_exporter": "data/raw/hw3_documents/blackbox_exporter/README.md:35",
+      "curl": "data/raw/documents/curl/README.md",
+      "wget": "data/raw/hw3_documents/wget/README:6",
+      "xh": "data/raw/hw3_documents/xh/README.md:117",
+      "hurl": "data/raw/hw3_documents/hurl/README.md:14",
+      "wireshark": "data/raw/hw3_documents/wireshark/README.md:4",
+      "tcpdump": "data/raw/documents/tcpdump/README.md:62",
+      "socat": "data/raw/hw3_documents/socat/README:5",
+      "iputils": "data/raw/hw3_documents/iputils/README.md",
+      "mtr": "data/raw/hw3_documents/mtr/README.md:14"
+    },
+    "rationale": "kdig отправляет DoT-запрос выбранному DNS-серверу и печатает секции ответа. Документация Blackbox Exporter на том же закреплённом SHA содержит dns_over_tls, поэтому проба DoT и проверка ответа действительно доступны. Однако нужна настройка модуля мониторинга, а вывод метрик и отладочной информации не заменяет штатный формат DNS-разбора в CLI. HTTPS-клиенты и анализаторы дампов не являются DoT-клиентами."
+  },
+  {
+    "family_id": "catalog_socat",
+    "checked_tools": [
+      "strace",
+      "curl",
+      "iproute2",
+      "socat",
+      "ltrace",
+      "sysdig",
+      "monit",
+      "fortio"
+    ],
+    "grade_changes": {
+      "fortio": [
+        0,
+        2
+      ]
+    },
+    "evidence": {
+      "socat": "data/raw/hw3_documents/socat/README:5",
+      "fortio": "data/raw/hw3_documents/fortio/README.md:97",
+      "curl": "data/raw/documents/curl/README.md",
+      "iproute2": "data/raw/hw3_documents/iproute2/man/man8/ip.8",
+      "strace": "data/raw/documents/strace/README.md",
+      "ltrace": "data/raw/hw3_documents/ltrace/README",
+      "sysdig": "data/raw/hw3_documents/sysdig/README.md:46",
+      "monit": "data/raw/hw3_documents/monit/doc/monit.pod"
+    },
+    "rationale": "socat напрямую соединяет stdin/stdout с UNIX-сокетом. В Fortio README для встроенного nc явно указан Unix domain socket, поэтому он тоже выполняет одиночный двусторонний обмен. HTTP over Unix socket у curl сохраняет HTTP-протокол и не решает сырой обмен со своим протоколом. Трассировка, метрики и просмотр состояния сокета не заменяют ввод и ответ."
+  },
+  {
+    "family_id": "catalog_nftables",
+    "checked_tools": [
+      "ethtool",
+      "iproute2",
+      "socat",
+      "nftables",
+      "wireguard_tools",
+      "docker_cli",
+      "podman",
+      "ansible"
+    ],
+    "grade_changes": {
+      "ansible": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "nftables": "data/raw/hw3_documents/nftables/doc/nft.txt:1042",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13",
+      "iproute2": "data/raw/hw3_documents/iproute2/man/man8/ip.8",
+      "docker_cli": "data/raw/hw3_documents/docker_cli/README.md",
+      "podman": "data/raw/hw3_documents/podman/README.md:34",
+      "wireguard_tools": "data/raw/hw3_documents/wireguard_tools/src/man/wg.8:39",
+      "socat": "data/raw/hw3_documents/socat/README:5",
+      "ethtool": "data/raw/documents/ethtool/ethtool.8.in:737"
+    },
+    "rationale": "nftables поддерживает source NAT и маскарадинг, а отдельный раздел мануала подтверждает транзакционную загрузку и откат при ошибке. Ansible iptables может добавить целевое правило NAT штатным модулем, но выполнение последовательности его задач не даёт обещанной атомарности всего ruleset. Параметры контейнерной сети и IP-маршрутизация не являются управлением указанной транзакцией."
+  },
+  {
+    "family_id": "catalog_wireguard_tools",
+    "checked_tools": [
+      "tcpdump",
+      "node_exporter",
+      "iproute2",
+      "wireshark",
+      "nethogs",
+      "iftop",
+      "bmon",
+      "vnstat",
+      "wireguard_tools",
+      "netdata",
+      "telegraf",
+      "monit"
+    ],
+    "grade_changes": {
+      "telegraf": [
+        0,
+        1
+      ],
+      "iproute2": [
+        1,
+        0
+      ]
+    },
+    "evidence": {
+      "wireguard_tools": "data/raw/hw3_documents/wireguard_tools/src/man/wg.8:39",
+      "iproute2": "data/raw/hw3_documents/iproute2/man/man8/ip.8",
+      "bmon": "data/raw/hw3_documents/bmon/README.md",
+      "vnstat": "data/raw/hw3_documents/vnstat/README.md",
+      "iftop": "data/raw/hw3_documents/iftop/iftop.8",
+      "nethogs": "data/raw/hw3_documents/nethogs/README.md",
+      "node_exporter": "data/raw/documents/node_exporter/README.md:156",
+      "netdata": "data/raw/hw3_documents/netdata/README.md",
+      "tcpdump": "data/raw/documents/tcpdump/README.md:62",
+      "wireshark": "data/raw/hw3_documents/wireshark/README.md:4",
+      "monit": "data/raw/hw3_documents/monit/doc/monit.pod:3468",
+      "telegraf": "https://github.com/influxdata/telegraf/blob/17ae018ecfc56d4af37c208feeddbd447735b79c/plugins/inputs/wireguard/README.md#L78-L83"
+    },
+    "rationale": "wg показывает состояние по каждому пиру. Telegraf собирает endpoint, время handshake и счётчики передачи через плагин WireGuard. Это частичный вариант с выдачей метрик. iproute2 показывает сведения о сетевых интерфейсах и маршрутах. Состояние и счётчики отдельного WireGuard-пира через него не получаем."
+  },
+  {
+    "family_id": "catalog_gdb",
+    "checked_tools": [
+      "gdb",
+      "lldb",
+      "delve",
+      "valgrind",
+      "rr"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "gdb": "data/raw/hw3_documents/gdb/gdb/README:3",
+      "lldb": "data/raw/hw3_documents/lldb/lldb/docs/use/tutorial.md:665-680",
+      "delve": "data/raw/hw3_documents/delve/README.md:25",
+      "rr": "data/raw/hw3_documents/rr/README.md:5-6",
+      "valgrind": "data/raw/hw3_documents/valgrind/README:16-24"
+    },
+    "rationale": "Оставить GDB=2 и LLDB=2: загрузка нативного core, выбор потока/кадра и чтение переменных при наличии бинарника и debug symbols. LLDB tutorial описывает thread/frame variables, официальный command map - target create --core. Delve специализируется на Go, rr воспроизводит собственную запись, Valgrind собирает новый динамический отчёт и не заменяет просмотр существующего ELF core. Допроверено: https://lldb.llvm.org/use/map.html и https://sourceware.org/gdb/current/onlinedocs/gdb.html/Core-File-Generation.html ."
+  },
+  {
+    "family_id": "catalog_lldb",
+    "checked_tools": [
+      "strace",
+      "gdb",
+      "lldb",
+      "delve",
+      "ltrace"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "lldb": "data/raw/hw3_documents/lldb/lldb/docs/use/tutorial.md:454-461",
+      "gdb": "data/raw/hw3_documents/gdb/gdb/README:3",
+      "delve": "data/raw/hw3_documents/delve/README.md:25",
+      "ltrace": "data/raw/hw3_documents/ltrace/README:4-8",
+      "strace": "data/raw/documents/strace/README.md:4"
+    },
+    "rationale": "Оставить LLDB=2 и GDB=2: attach по PID, точки останова и выражения в выбранном кадре являются штатной отладкой C/C++. Права ptrace и debug symbols - условия запуска, а не отсутствующая функция. Delve ориентирован на Go. Ltrace/strace показывают события, но не дают выражения с локальными C++ переменными. Допроверено: https://lldb.llvm.org/use/map.html ."
+  },
+  {
+    "family_id": "catalog_delve",
+    "checked_tools": [
+      "gdb",
+      "lldb",
+      "delve",
+      "py_spy"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "delve": "data/raw/hw3_documents/delve/README.md:25",
+      "gdb": "data/raw/hw3_documents/gdb/gdb/README:3",
+      "lldb": "data/raw/hw3_documents/lldb/lldb/docs/use/tutorial.md:665-680",
+      "py_spy": "data/raw/hw3_documents/py_spy/README.md:5-10"
+    },
+    "rationale": "Оставить Delve=2, GDB=1. Go runtime-gdb.py предоставляет info goroutines/goroutine и просмотр кадров, но официальный Go manual предупреждает о ненадёжности GDB для стандартного Go runtime и конкурентного кода. Это реальная частичная помощь центральной операции с явным ограничением. py-spy предназначен для CPython, LLDB не получает goroutine-команды лишь за счёт нативного DWARF. Допроверено: https://go.dev/doc/gdb ."
+  },
+  {
+    "family_id": "catalog_py_spy",
+    "checked_tools": [
+      "perf",
+      "gdb",
+      "py_spy",
+      "bcc",
+      "pprof"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "bcc": "data/raw/hw3_documents/bcc/README.md",
+      "gdb": "data/raw/hw3_documents/gdb/gdb/README",
+      "perf": "data/raw/documents/perf/tools/perf/Documentation/perf.txt",
+      "pprof": "data/raw/hw3_documents/pprof/README.md",
+      "py_spy": "data/raw/hw3_documents/py_spy/README.md"
+    },
+    "rationale": "py-spy собирает Python-кадры по PID без изменения самого процесса. perf может снять выборку CPU, но распознавание Python-кадров зависит от среды исполнения. GDB даёт снимок стека при остановке. pprof разбирает уже полученные данные профиля."
+  },
+  {
+    "family_id": "catalog_valgrind",
+    "checked_tools": [
+      "perf",
+      "gdb",
+      "lldb",
+      "valgrind",
+      "heaptrack",
+      "bcc"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "valgrind": "data/raw/hw3_documents/valgrind/README:16-24",
+      "heaptrack": "data/raw/hw3_documents/heaptrack/README.md:5-11",
+      "gdb": "data/raw/hw3_documents/gdb/gdb/README:3",
+      "lldb": "data/raw/hw3_documents/lldb/lldb/docs/use/tutorial.md:665-680",
+      "perf": "data/raw/documents/perf/tools/perf/Documentation/perf.txt:76-82",
+      "bcc": "data/raw/hw3_documents/bcc/README.md:123"
+    },
+    "rationale": "Оставить Valgrind Memcheck=2: единый динамический запуск обнаруживает invalid read/free и leaks. Heaptrack=1 действительно находит утечки и стеки аллокаций, но не контролирует все чтения и освобождения как Memcheck. GDB/LLDB и профилировщики CPU не являются автоматическим отчётом по всем трём классам ошибок. Допроверено: https://valgrind.org/docs/manual/mc-manual.html ."
+  },
+  {
+    "family_id": "catalog_heaptrack",
+    "checked_tools": [
+      "bpftrace",
+      "perf",
+      "valgrind",
+      "heaptrack",
+      "bcc"
+    ],
+    "grade_changes": {
+      "valgrind": [
+        1,
+        2
+      ]
+    },
+    "evidence": {
+      "heaptrack": "data/raw/hw3_documents/heaptrack/README.md:227-234",
+      "valgrind": "https://valgrind.org/docs/manual/dh-manual.html",
+      "bcc": "data/raw/hw3_documents/bcc/README.md:123",
+      "bpftrace": "data/raw/documents/bpftrace/README.md:12-14",
+      "perf": "data/raw/documents/perf/tools/perf/Documentation/perf.txt:76-82"
+    },
+    "rationale": "Heaptrack=2 подтверждён: allocation stacks, PEAK MEMORY CONSUMERS и MOST TEMPORARY ALLOCATIONS. Поднять Valgrind 1->2: в одном запуске DHAT сохраняет стеки точек аллокации, At t-gmax и сортировку Total (blocks), short-lived. Отдельный запуск Massif не нужен. Сравнение Heaptrack только с Massif нельзя переносить на весь Valgrind. Проверено: https://valgrind.org/docs/manual/dh-manual.html , sections 10.2.1/10.3.2/10.3.4. BCC memleak помогает искать неосвобождённые allocations, но не даёт требуемого готового полного lifetime/peak профиля."
+  },
+  {
+    "family_id": "catalog_ltrace",
+    "checked_tools": [
+      "strace",
+      "bpftrace",
+      "perf",
+      "ltrace",
+      "bcc",
+      "sysdig",
+      "systemtap"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "bcc": "data/raw/hw3_documents/bcc/README.md",
+      "bpftrace": "data/raw/documents/bpftrace/README.md",
+      "ltrace": "data/raw/hw3_documents/ltrace/README",
+      "perf": "data/raw/documents/perf/tools/perf/Documentation/perf.txt",
+      "strace": "data/raw/documents/strace/README.md",
+      "sysdig": "data/raw/hw3_documents/sysdig/README.md",
+      "systemtap": "data/raw/hw3_documents/systemtap/README"
+    },
+    "rationale": "ltrace трассирует вызовы динамических библиотек и их аргументы. bpftrace и SystemTap позволяют собирать похожие события через пользовательские пробы и собственные правила. strace и Sysdig работают преимущественно с системными событиями и пропускают библиотечные вызовы без обращения к ядру."
+  },
+  {
+    "family_id": "catalog_bcc",
+    "checked_tools": [
+      "fio",
+      "bpftrace",
+      "perf",
+      "bcc",
+      "sysstat"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "bcc": "data/raw/hw3_documents/bcc/README.md",
+      "bpftrace": "data/raw/documents/bpftrace/README.md",
+      "fio": "data/raw/documents/fio/README.rst",
+      "perf": "data/raw/documents/perf/tools/perf/Documentation/perf.txt",
+      "sysstat": "data/raw/hw3_documents/sysstat/README.md"
+    },
+    "rationale": "BCC предоставляет готовую утилиту biolatency для распределения задержек реального дискового I/O. bpftrace даёт нужные пробы и гистограммы, но обычно требует подобрать сценарий и группировку по дискам. fio измеряет заданную синтетическую нагрузку, а Sysstat сообщает агрегаты."
+  },
+  {
+    "family_id": "catalog_rr",
+    "checked_tools": [
+      "perf",
+      "gdb",
+      "lldb",
+      "valgrind",
+      "rr"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "gdb": "data/raw/hw3_documents/gdb/gdb/README",
+      "lldb": "data/raw/hw3_documents/lldb/lldb/docs/use/tutorial.md",
+      "perf": "data/raw/documents/perf/tools/perf/Documentation/perf.txt",
+      "rr": "data/raw/hw3_documents/rr/README.md",
+      "valgrind": "data/raw/hw3_documents/valgrind/README"
+    },
+    "rationale": "rr сочетает режим Chaos при записи и детерминированное обратное воспроизведение. GDB поддерживает историю исполнения и обратные шаги в поддерживаемых режимах. Управляемое изменение расписания между запусками требует отдельного механизма."
+  },
+  {
+    "family_id": "catalog_pprof",
+    "checked_tools": [
+      "perf",
+      "grafana",
+      "gdb",
+      "py_spy",
+      "pprof"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "pprof": "data/raw/hw3_documents/pprof/README.md:12-25",
+      "perf": "data/raw/documents/perf/tools/perf/Documentation/perf.txt:82",
+      "py_spy": "data/raw/hw3_documents/py_spy/README.md:39-52",
+      "gdb": "data/raw/hw3_documents/gdb/gdb/README:3",
+      "grafana": "data/raw/documents/grafana/README.md:10-13"
+    },
+    "rationale": "Оставить только pprof=2: он непосредственно читает profile.proto/protobuf сэмплы и строит top и граф из уже сохранённого файла. perf использует perf.data, py-spy собирает новый Python профиль, GDB читает состояние/core, а не данный Go CPU protobuf. Grafana нуждается в отдельном profiling backend/datasource и не является самостоятельным импортёром файла pprof из формулировок."
+  },
+  {
+    "family_id": "catalog_sysdig",
+    "checked_tools": [
+      "tcpdump",
+      "strace",
+      "bcc",
+      "sysdig",
+      "docker_cli"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "bcc": "data/raw/hw3_documents/bcc/README.md",
+      "docker_cli": "data/raw/hw3_documents/docker_cli/README.md",
+      "strace": "data/raw/documents/strace/README.md",
+      "sysdig": "data/raw/hw3_documents/sysdig/README.md",
+      "tcpdump": "data/raw/documents/tcpdump/README.md"
+    },
+    "rationale": "Sysdig сохраняет события в файл с контекстом контейнера и позволяет читать запись с фильтрами. strace пишет текст вызовов отдельных процессов, поэтому частично помогает проверить файлы и сокеты. Docker CLI сообщает события жизненного цикла. tcpdump записывает пакеты без файловых операций процесса."
+  },
+  {
+    "family_id": "catalog_systemtap",
+    "checked_tools": [
+      "bpftrace",
+      "perf",
+      "gdb",
+      "bcc",
+      "systemtap"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "bcc": "data/raw/hw3_documents/bcc/README.md",
+      "bpftrace": "data/raw/documents/bpftrace/README.md",
+      "gdb": "data/raw/hw3_documents/gdb/gdb/README",
+      "perf": "data/raw/documents/perf/tools/perf/Documentation/perf.txt",
+      "systemtap": "data/raw/hw3_documents/systemtap/README"
+    },
+    "rationale": "SystemTap позволяет привязать пробу к строке и агрегировать значения локальной переменной. perf probe частично покрывает постановку пробы и запись выбранных переменных. bpftrace и BCC предоставляют пользовательские пробы, но полного сценария по имени локальной переменной в строке снимки не подтверждают."
+  },
+  {
+    "family_id": "catalog_sysbench",
+    "checked_tools": [
+      "sysbench",
+      "phoronix_test_suite",
+      "jmeter",
+      "k6",
+      "gatling",
+      "locust"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "sysbench": "data/raw/hw3_documents/sysbench/README.md:42",
+      "jmeter": "data/raw/hw3_documents/jmeter/README.md:38",
+      "phoronix_test_suite": "data/raw/hw3_documents/phoronix_test_suite/README.md:27"
+    },
+    "rationale": "Готовые OLTP-сценарии sysbench работают с MySQL, меняют число потоков и выводят статистику скорости и задержек. JMeter поддерживает JDBC, но требует собственного тест-плана. HTTP-нагрузчики и произвольная автоматизация не дают готовой базы и транзакционного сценария."
+  },
+  {
+    "family_id": "catalog_unixbench",
+    "checked_tools": [
+      "perf",
+      "hyperfine",
+      "sysbench",
+      "unixbench",
+      "phoronix_test_suite",
+      "lmbench"
+    ],
+    "grade_changes": {
+      "lmbench": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "unixbench": "data/raw/hw3_documents/unixbench/README.md:7",
+      "phoronix_test_suite": "data/raw/hw3_documents/phoronix_test_suite/README.md:73",
+      "lmbench": "data/raw/hw3_documents/lmbench/README:17",
+      "sysbench": "data/raw/hw3_documents/sysbench/README.md:42",
+      "perf": "data/raw/documents/perf/tools/perf/Documentation/perf.txt:74",
+      "hyperfine": "data/raw/documents/hyperfine/README.md:13"
+    },
+    "rationale": "UnixBench рассчитывает индекс каждой проверки и сводный индекс. Phoronix может запускать набор, индекс задаёт профиль. lmbench покрывает системные вызовы, передачу по каналам и смену контекста, помогает сравнить операции, но выдаёт отдельные результаты без требуемого сводного индекса."
+  },
+  {
+    "family_id": "catalog_phoronix_test_suite",
+    "checked_tools": [
+      "sysbench",
+      "unixbench",
+      "phoronix_test_suite",
+      "lmbench",
+      "ansible",
+      "just"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "phoronix_test_suite": "data/raw/hw3_documents/phoronix_test_suite/README.md:69",
+      "unixbench": "data/raw/hw3_documents/unixbench/README.md:3",
+      "lmbench": "data/raw/hw3_documents/lmbench/README:3",
+      "sysbench": "data/raw/hw3_documents/sysbench/README.md:42",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13",
+      "just": "data/raw/hw3_documents/just/README.md:34"
+    },
+    "rationale": "Phoronix Test Suite устанавливает профили, выполняет наборы и повторяет прогоны для сравнения результатов. UnixBench, lmbench и sysbench имеют собственные фиксированные тесты. just и Ansible могут повторять заданные команды, но не предоставляют профиль, зависимости и сопоставимый отчёт бенчмарков."
+  },
+  {
+    "family_id": "catalog_lmbench",
+    "checked_tools": [
+      "perf",
+      "sysbench",
+      "unixbench",
+      "phoronix_test_suite",
+      "lmbench",
+      "likwid"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "lmbench": "data/raw/hw3_documents/lmbench/README:3",
+      "unixbench": "data/raw/hw3_documents/unixbench/README.md:63",
+      "sysbench": "data/raw/hw3_documents/sysbench/README.md:42",
+      "likwid": "data/raw/hw3_documents/likwid/README.md:231",
+      "perf": "data/raw/documents/perf/tools/perf/Documentation/perf.txt:74",
+      "phoronix_test_suite": "data/raw/hw3_documents/phoronix_test_suite/README.md:27"
+    },
+    "rationale": "lmbench содержит измерения lat_syscall, lat_ctx и пропускной способности памяти. UnixBench даёт часть системных операций через System Call Overhead и Pipe-based Context Switching, без того же комплекта измерений памяти. sysbench и likwid-bench покрывают память, но не измеряют требуемые короткие операции ОС как комплект."
+  },
+  {
+    "family_id": "catalog_intel_pcm",
+    "checked_tools": [
+      "perf",
+      "htop",
+      "intel_pcm",
+      "likwid",
+      "netdata",
+      "glances",
+      "sysstat"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "intel_pcm": "data/raw/hw3_documents/intel_pcm/README.md:37",
+      "likwid": "data/raw/hw3_documents/likwid/README.md:17",
+      "perf": "data/raw/documents/perf/tools/perf/Documentation/perf.txt:74"
+    },
+    "rationale": "PCM предоставляет мониторинг пропускной способности памяти по каналам и энергетических состояний CPU. LIKWID и perf работают с аппаратными событиями. Требуемые события зависят от CPU и настроек, полная готовая сводка каналов и энергии не обеспечена. Общий мониторинг загрузки не измеряет эти каналы."
+  },
+  {
+    "family_id": "catalog_likwid",
+    "checked_tools": [
+      "perf",
+      "htop",
+      "phoronix_test_suite",
+      "intel_pcm",
+      "likwid",
+      "glances",
+      "sysstat"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "likwid": "data/raw/hw3_documents/likwid/README.md:125",
+      "intel_pcm": "data/raw/hw3_documents/intel_pcm/README.md:32",
+      "perf": "data/raw/documents/perf/tools/perf/Documentation/perf.txt:74",
+      "phoronix_test_suite": "data/raw/hw3_documents/phoronix_test_suite/README.md:85"
+    },
+    "rationale": "likwid-topology совмещает потоки, сокеты, уровни кэшей и NUMA в одном отчёте. PCM и perf собирают счётчики, htop и системный мониторинг отображают загрузку, а не требуемое соответствие аппаратной топологии."
+  },
+  {
+    "family_id": "catalog_stressapptest",
+    "checked_tools": [
+      "fio",
+      "stress_ng",
+      "f3",
+      "sysbench",
+      "phoronix_test_suite",
+      "likwid",
+      "stressapptest"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "stressapptest": "data/raw/hw3_documents/stressapptest/README.md:75",
+      "stress_ng": "data/raw/documents/stress_ng/README.md:7",
+      "fio": "data/raw/documents/fio/README.rst:1",
+      "sysbench": "data/raw/hw3_documents/sysbench/README.md:42",
+      "phoronix_test_suite": "data/raw/hw3_documents/phoronix_test_suite/README.md:73",
+      "likwid": "data/raw/hw3_documents/likwid/README.md:231"
+    },
+    "rationale": "stressapptest совмещает случайные копирования памяти, прямой дисковый I/O и контроль CRC во время теста. stress-ng покрывает нагрузку CPU, памяти и I/O несколькими стрессорами, а fio создаёт дисковую нагрузку с проверкой записи. У этих двух вариантов нет указанного единого режима случайного копирования RAM и диска с проверкой содержимого."
+  },
+  {
+    "family_id": "catalog_google_benchmark",
+    "checked_tools": [
+      "perf",
+      "hyperfine",
+      "phoronix_test_suite",
+      "google_benchmark",
+      "criterion_rs",
+      "nanobench"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "google_benchmark": "data/raw/hw3_documents/google_benchmark/docs/user_guide.md:541",
+      "nanobench": "data/raw/hw3_documents/nanobench/README.md:19",
+      "hyperfine": "data/raw/documents/hyperfine/README.md:13",
+      "criterion_rs": "data/raw/hw3_documents/criterion_rs/README.md:21",
+      "perf": "data/raw/documents/perf/tools/perf/Documentation/perf.txt:74",
+      "phoronix_test_suite": "data/raw/hw3_documents/phoronix_test_suite/README.md:27"
+    },
+    "rationale": "Google Benchmark умеет повторы и диапазоны аргументов. nanobench встраивается в C++ через Bench.run, наборы размеров можно перебрать в коде. Hyperfine измеряет внешнюю команду и требует обёртку. Criterion.rs рассчитан на Rust."
+  },
+  {
+    "family_id": "catalog_criterion_rs",
+    "checked_tools": [
+      "perf",
+      "hyperfine",
+      "phoronix_test_suite",
+      "google_benchmark",
+      "criterion_rs",
+      "nanobench"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "criterion_rs": "data/raw/hw3_documents/criterion_rs/README.md:38",
+      "hyperfine": "data/raw/documents/hyperfine/README.md:13",
+      "google_benchmark": "data/raw/hw3_documents/google_benchmark/docs/user_guide.md:541",
+      "nanobench": "data/raw/hw3_documents/nanobench/README.md:19",
+      "perf": "data/raw/documents/perf/tools/perf/Documentation/perf.txt:74",
+      "phoronix_test_suite": "data/raw/hw3_documents/phoronix_test_suite/README.md:27"
+    },
+    "rationale": "Criterion.rs сравнивает прогоны Rust-функций и статистически обнаруживает изменение производительности относительно предыдущего запуска. Hyperfine сравнивает только отдельные внешние команды и требует внешний тестовый бинарник. Библиотеки C++ не заменяют библиотеку Rust."
+  },
+  {
+    "family_id": "catalog_nanobench",
+    "checked_tools": [
+      "perf",
+      "hyperfine",
+      "google_benchmark",
+      "criterion_rs",
+      "nanobench"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "nanobench": "data/raw/hw3_documents/nanobench/README.md:13",
+      "google_benchmark": "data/raw/hw3_documents/google_benchmark/docs/user_guide.md:541",
+      "hyperfine": "data/raw/documents/hyperfine/README.md:13",
+      "criterion_rs": "data/raw/hw3_documents/criterion_rs/README.md:21",
+      "perf": "data/raw/documents/perf/tools/perf/Documentation/perf.txt:74"
+    },
+    "rationale": "nanobench встраивается через nanobench.h и многократно измеряет операцию C++ в коде. Google Benchmark измеряет операции C++ с повторами, но требует библиотеку; Hyperfine измеряет только внешний процесс. Criterion.rs предназначен для Rust."
+  },
+  {
+    "family_id": "catalog_collectd",
+    "checked_tools": [
+      "prometheus",
+      "collectd",
+      "netdata",
+      "telegraf",
+      "victoriametrics",
+      "sysstat"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "collectd": "data/raw/hw3_documents/collectd/README.md",
+      "netdata": "data/raw/hw3_documents/netdata/README.md",
+      "prometheus": "data/raw/documents/prometheus/README.md",
+      "sysstat": "data/raw/hw3_documents/sysstat/README.md",
+      "telegraf": "data/raw/hw3_documents/telegraf/README.md",
+      "victoriametrics": "data/raw/hw3_documents/victoriametrics/README.md"
+    },
+    "rationale": "Collectd собирает системные метрики плагинами и пишет RRD через rrdtool. Telegraf и Netdata собирают похожие метрики. Их обычные форматы хранения отличаются. Prometheus и VictoriaMetrics хранят временные ряды в собственных хранилищах."
+  },
+  {
+    "family_id": "catalog_netdata",
+    "checked_tools": [
+      "prometheus",
+      "node_exporter",
+      "grafana",
+      "netdata",
+      "cadvisor",
+      "glances",
+      "docker_cli"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "cadvisor": "data/raw/hw3_documents/cadvisor/README.md",
+      "docker_cli": "data/raw/hw3_documents/docker_cli/README.md",
+      "glances": "data/raw/hw3_documents/glances/README.rst",
+      "grafana": "data/raw/documents/grafana/README.md",
+      "netdata": "data/raw/hw3_documents/netdata/README.md",
+      "node_exporter": "data/raw/documents/node_exporter/README.md",
+      "prometheus": "data/raw/documents/prometheus/README.md"
+    },
+    "rationale": "Netdata и Glances дают готовый обзор хоста и контейнеров в браузере. cAdvisor показывает ресурсы машины и запущенных контейнеров через свой интерфейс. Grafana строит обзор после настройки источников и панелей. Docker CLI выдаёт таблицу отдельных контейнеров."
+  },
+  {
+    "family_id": "catalog_telegraf",
+    "checked_tools": [
+      "prometheus",
+      "collectd",
+      "netdata",
+      "telegraf",
+      "otel_collector"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "collectd": "data/raw/hw3_documents/collectd/README.md",
+      "netdata": "data/raw/hw3_documents/netdata/README.md",
+      "otel_collector": "data/raw/hw3_documents/otel_collector/README.md",
+      "prometheus": "data/raw/documents/prometheus/README.md",
+      "telegraf": "data/raw/hw3_documents/telegraf/README.md"
+    },
+    "rationale": "Telegraf настраивается в TOML и имеет плагины входа, обработки и вывода. Collectd и OTel Collector закрывают конвейер метрик с собственными форматами конфигурации. Prometheus главным образом опрашивает цели и хранит показатели."
+  },
+  {
+    "family_id": "catalog_zabbix",
+    "checked_tools": [
+      "prometheus",
+      "grafana",
+      "netdata",
+      "zabbix",
+      "nagios_core",
+      "monit"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "grafana": "data/raw/documents/grafana/README.md",
+      "monit": "data/raw/hw3_documents/monit/doc/monit.pod",
+      "nagios_core": "data/raw/hw3_documents/nagios_core/README.md",
+      "netdata": "data/raw/hw3_documents/netdata/README.md",
+      "prometheus": "data/raw/documents/prometheus/README.md",
+      "zabbix": "data/raw/hw3_documents/zabbix/README.md"
+    },
+    "rationale": "Zabbix имеет шаблоны, триггеры и историю проблем в веб-интерфейсе. Nagios Core задаёт шаблоны объектов, состояния и уведомления. Prometheus выполняет правила оповещений, но использует компонент уведомлений и другой интерфейс. Monit ориентирован на локальный watchdog."
+  },
+  {
+    "family_id": "catalog_nagios_core",
+    "checked_tools": [
+      "prometheus",
+      "zabbix",
+      "nagios_core",
+      "alertmanager",
+      "blackbox_exporter",
+      "monit"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "alertmanager": "data/raw/hw3_documents/alertmanager/README.md",
+      "blackbox_exporter": "data/raw/hw3_documents/blackbox_exporter/README.md",
+      "monit": "data/raw/hw3_documents/monit/doc/monit.pod",
+      "nagios_core": "data/raw/hw3_documents/nagios_core/README.md",
+      "prometheus": "data/raw/documents/prometheus/README.md",
+      "zabbix": "data/raw/hw3_documents/zabbix/README.md"
+    },
+    "rationale": "Nagios Core запускает внешние плагины и интерпретирует их статусы. Zabbix поддерживает внешние проверки и правила. Monit может проверять код возврата программы и выполнять действия. Эти варианты используют собственные модели статусов и уведомлений."
+  },
+  {
+    "family_id": "catalog_victoriametrics",
+    "checked_tools": [
+      "prometheus",
+      "collectd",
+      "netdata",
+      "telegraf",
+      "victoriametrics",
+      "otel_collector"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "collectd": "data/raw/hw3_documents/collectd/README.md",
+      "netdata": "data/raw/hw3_documents/netdata/README.md",
+      "otel_collector": "data/raw/hw3_documents/otel_collector/README.md",
+      "prometheus": "data/raw/documents/prometheus/README.md",
+      "telegraf": "data/raw/hw3_documents/telegraf/README.md",
+      "victoriametrics": "data/raw/hw3_documents/victoriametrics/README.md"
+    },
+    "rationale": "VictoriaMetrics принимает remote_write и поддерживает PromQL-совместимые запросы. Prometheus реализует приём remote_write при соответствующей конфигурации. Агенты Telegraf, Collectd и OTel Collector собирают или пересылают метрики, но самостоятельным хранилищем PromQL не служат."
+  },
+  {
+    "family_id": "catalog_otel_collector",
+    "checked_tools": [
+      "prometheus",
+      "netdata",
+      "telegraf",
+      "victoriametrics",
+      "otel_collector"
+    ],
+    "grade_changes": {
+      "netdata": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "netdata": "data/raw/hw3_documents/netdata/README.md",
+      "otel_collector": "data/raw/hw3_documents/otel_collector/README.md",
+      "prometheus": "data/raw/documents/prometheus/README.md",
+      "telegraf": "data/raw/hw3_documents/telegraf/README.md",
+      "victoriametrics": "data/raw/hw3_documents/victoriametrics/README.md"
+    },
+    "rationale": "OTel Collector принимает три сигнала OTLP, обрабатывает их и маршрутизирует в разные системы. Telegraf имеет OTLP input и свой конвейер. Netdata принимает OTLP traces, metrics и logs и ориентирован на экосистему мониторинга Netdata. Приём трёх сигналов подтверждает часть задачи. Универсальная пересылка исходных типов в разные backend-системы требует отдельного подтверждения."
+  },
+  {
+    "family_id": "catalog_alertmanager",
+    "checked_tools": [
+      "prometheus",
+      "grafana",
+      "zabbix",
+      "nagios_core",
+      "alertmanager",
+      "monit"
+    ],
+    "grade_changes": {
+      "prometheus": [
+        1,
+        0
+      ]
+    },
+    "evidence": {
+      "alertmanager": "data/raw/hw3_documents/alertmanager/README.md:6",
+      "prometheus": "data/raw/documents/prometheus/README.md:21-23",
+      "grafana": "data/raw/documents/grafana/README.md:14",
+      "zabbix": "data/raw/hw3_documents/zabbix/README.md:8-12",
+      "nagios_core": "data/raw/hw3_documents/nagios_core/README.md:19-31",
+      "monit": "data/raw/hw3_documents/monit/doc/monit.pod:19-28"
+    },
+    "rationale": "Все три формулировки требуют обработки уже сформированного потока alerts: группировки, подавления повторов и маршрутизации. Alertmanager2 сохраняется: это прямо описано в README. Prometheus вычисляет правила по метрикам, но не выполняет центральное действие маршрутизатора готовых alerts, поэтому 1 -> 0. Grafana/Zabbix подтверждают свои уведомления, но pinned README не подтверждает весь контракт обработки входящего потока. Их прежние 0 не повышаются только из-за общего слова alerting."
+  },
+  {
+    "family_id": "catalog_blackbox_exporter",
+    "checked_tools": [
+      "prometheus",
+      "curl",
+      "iputils",
+      "kdig",
+      "telegraf",
+      "zabbix",
+      "blackbox_exporter"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "blackbox_exporter": "data/raw/hw3_documents/blackbox_exporter/README.md",
+      "curl": "data/raw/documents/curl/README.md",
+      "iputils": "data/raw/hw3_documents/iputils/README.md",
+      "kdig": "data/raw/hw3_documents/kdig/doc/man_kdig.rst",
+      "prometheus": "data/raw/documents/prometheus/README.md",
+      "telegraf": "data/raw/hw3_documents/telegraf/README.md",
+      "zabbix": "data/raw/hw3_documents/zabbix/README.md"
+    },
+    "rationale": "Blackbox Exporter выполняет HTTP, TCP и DNS-пробы и отдаёт результаты для scrape. Telegraf собирает их через плагины и может экспонировать метрики. Zabbix выполняет проверки с собственным механизмом сбора. Prometheus опрашивает экспортёры. curl и kdig выполняют отдельные активные запросы."
+  },
+  {
+    "family_id": "catalog_cadvisor",
+    "checked_tools": [
+      "prometheus",
+      "node_exporter",
+      "netdata",
+      "telegraf",
+      "cadvisor",
+      "glances",
+      "docker_cli",
+      "podman"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "cadvisor": "data/raw/hw3_documents/cadvisor/README.md",
+      "docker_cli": "data/raw/hw3_documents/docker_cli/README.md",
+      "glances": "data/raw/hw3_documents/glances/README.rst",
+      "netdata": "data/raw/hw3_documents/netdata/README.md",
+      "node_exporter": "data/raw/documents/node_exporter/README.md",
+      "podman": "data/raw/hw3_documents/podman/README.md",
+      "prometheus": "data/raw/documents/prometheus/README.md",
+      "telegraf": "data/raw/hw3_documents/telegraf/README.md"
+    },
+    "rationale": "cAdvisor, Netdata и Telegraf собирают ресурсные метрики отдельно по контейнерам с учётом настроек среды. Docker CLI показывает текущие показатели, Glances помогает просмотреть доступные контейнерные метрики. Node Exporter ориентирован на показатели ОС хоста."
+  },
+  {
+    "family_id": "catalog_glances",
+    "checked_tools": [
+      "htop",
+      "bmon",
+      "netdata",
+      "glances",
+      "sysstat",
+      "atop",
+      "docker_cli"
+    ],
+    "grade_changes": {
+      "netdata": [
+        1,
+        0
+      ],
+      "sysstat": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "glances": "data/raw/hw3_documents/glances/README.rst:104-111",
+      "atop": "data/raw/hw3_documents/atop/README.md:15-32",
+      "htop": "data/raw/documents/htop/README.md",
+      "sysstat": "data/raw/hw3_documents/sysstat/README.md:9-23,27-39",
+      "netdata": "data/raw/hw3_documents/netdata/README.md:56,91-101",
+      "bmon": "data/raw/hw3_documents/bmon/README.md",
+      "docker_cli": "data/raw/hw3_documents/docker_cli/README.md"
+    },
+    "rationale": "Во всех вариантах обязателен терминальный обзор ресурсов хоста. Glances2/atop2 и htop1 сохраняются: первые дают CPU/RAM/disks/network/processes, htop ограничен главным образом CPU/RAM/processes. Netdata с веб-графиками не выполняет требование терминального экрана: 1 -> 0. Sysstat0 -> 1: консольные отчёты CPU/IO/network и pidstat помогают центральной диагностике, но не дают единого интерактивного экрана. Узкий интерфейс bmon и container-only stats не заменяют обзор хоста."
+  },
+  {
+    "family_id": "catalog_sysstat",
+    "checked_tools": [
+      "prometheus",
+      "collectd",
+      "netdata",
+      "telegraf",
+      "glances",
+      "sysstat",
+      "atop"
+    ],
+    "grade_changes": {
+      "telegraf": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "atop": "data/raw/hw3_documents/atop/README.md",
+      "collectd": "data/raw/hw3_documents/collectd/README.md",
+      "glances": "data/raw/hw3_documents/glances/README.rst",
+      "netdata": "data/raw/hw3_documents/netdata/README.md",
+      "prometheus": "data/raw/documents/prometheus/README.md",
+      "sysstat": "data/raw/hw3_documents/sysstat/README.md",
+      "telegraf": "data/raw/hw3_documents/telegraf/README.md"
+    },
+    "rationale": "Sysstat сохраняет архивы активности и экспортирует записи через sadf. Collectd сохраняет исторические метрики с файловым выводом. Atop читает архивы мониторинга. Telegraf может регулярно записывать показатели в CSV с ротацией. Отдельный разбор накопленного нативного архива активности его CSV-вывод не обеспечивает."
+  },
+  {
+    "family_id": "catalog_atop",
+    "checked_tools": [
+      "htop",
+      "prometheus",
+      "netdata",
+      "glances",
+      "sysstat",
+      "atop"
+    ],
+    "grade_changes": {
+      "htop": [
+        1,
+        0
+      ],
+      "glances": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "atop": "data/raw/hw3_documents/atop/README.md:11-17,38-46",
+      "sysstat": "data/raw/hw3_documents/sysstat/README.md:13,19-23",
+      "htop": "data/raw/documents/htop/README.md",
+      "glances": "data/raw/hw3_documents/glances/README.rst:104-112",
+      "netdata": "data/raw/hw3_documents/netdata/README.md:56,128",
+      "prometheus": "data/raw/documents/prometheus/README.md:21-33"
+    },
+    "rationale": "Общий смысл трёх формулировок - локальная история ресурсов по процессам, включая уже завершившиеся. Atop2 сохраняется: учёт завершённых процессов и ежедневные raw-архивы документированы явно. Sysstat1 сохраняется: pidstat даёт процессные CPU/RAM/IO, но стандартный sar-архив не содержит полный учёт завершённых процессов. Htop не сохраняет требуемую историю: 1 -> 0. Glances0 -> 1: процессные показатели можно заранее записывать в CSV, но учёт завершившихся между выборками не заявлен."
+  },
+  {
+    "family_id": "catalog_monit",
+    "checked_tools": [
+      "prometheus",
+      "netdata",
+      "zabbix",
+      "nagios_core",
+      "alertmanager",
+      "glances",
+      "monit"
+    ],
+    "grade_changes": {
+      "prometheus": [
+        1,
+        0
+      ]
+    },
+    "evidence": {
+      "monit": "data/raw/hw3_documents/monit/doc/monit.pod:19-43",
+      "nagios_core": "data/raw/hw3_documents/nagios_core/README.md:26-31",
+      "zabbix": "data/raw/hw3_documents/zabbix/README.md:8-12",
+      "prometheus": "data/raw/documents/prometheus/README.md:21-23",
+      "alertmanager": "data/raw/hw3_documents/alertmanager/README.md:6",
+      "glances": "data/raw/hw3_documents/glances/README.rst:104-120",
+      "netdata": "data/raw/hw3_documents/netdata/README.md:100,171-178"
+    },
+    "rationale": "Ключевое действие всех трёх формулировок - автоматическое восстановление процесса после проверки сбоя. Monit2 подтверждён start/restart/stop; Nagios Core2 event handlers и Zabbix2 remote commands сохраняются при настроенных правах и действиях. Prometheus формирует alerts, но сам не выполняет восстановление процесса: 1 -> 0. Alertmanager только доставляет alerts. Общее наличие dashboards/metric alerts у Glances/Netdata без подтверждённого watchdog-контракта не повышает прежние 0."
+  },
+  {
+    "family_id": "catalog_httpie",
+    "checked_tools": [
+      "curl",
+      "httpie",
+      "wget",
+      "xh",
+      "hurl",
+      "fortio"
+    ],
+    "grade_changes": {
+      "hurl": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "httpie": "data/raw/hw3_documents/httpie/README.md:62",
+      "xh": "data/raw/hw3_documents/xh/README.md:103",
+      "curl": "data/raw/documents/curl/README.md",
+      "hurl": "data/raw/hw3_documents/hurl/README.md:1572",
+      "wget": "data/raw/hw3_documents/wget/README:6",
+      "fortio": "data/raw/hw3_documents/fortio/README.md:152"
+    },
+    "rationale": "HTTPie и xh документируют JSON и сохраняемую сессию. Hurl умеет читать и сохранять cookies между отдельными запусками и работать с JSON, но хранит запросы в сценарном файле и не даёт готовой сессии из авторизации и настроек клиента. Curl также частичный по cookie jar и авторизации, без встроенного форматирования JSON."
+  },
+  {
+    "family_id": "catalog_wget",
+    "checked_tools": [
+      "curl",
+      "rsync",
+      "rclone",
+      "httpie",
+      "wget",
+      "xh",
+      "hurl"
+    ],
+    "grade_changes": {
+      "curl": [
+        1,
+        0
+      ]
+    },
+    "evidence": {
+      "wget": "data/raw/hw3_documents/wget/README:12",
+      "curl": "data/raw/documents/curl/README.md",
+      "httpie": "data/raw/hw3_documents/httpie/README.md:33",
+      "xh": "data/raw/hw3_documents/xh/README.md:80",
+      "hurl": "data/raw/hw3_documents/hurl/README.md:14",
+      "rclone": "data/raw/hw3_documents/rclone/README.md",
+      "rsync": "data/raw/hw3_documents/rsync/README.md"
+    },
+    "rationale": "Офлайн-зеркало требует обхода ссылок, загрузки ресурсов и переписывания ссылок. Wget выполняет это штатно. Curl, HTTPie, xh и Hurl могут скачать известный URL, но не предоставляют обхода дерева и конвертации ссылок. rclone и rsync переносят файлы и каталоги хранилищ, а не воспроизводят структуру сайта по HTML."
+  },
+  {
+    "family_id": "catalog_xh",
+    "checked_tools": [
+      "curl",
+      "httpie",
+      "wget",
+      "xh",
+      "hurl",
+      "fortio",
+      "ansible"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "xh": "data/raw/hw3_documents/xh/README.md:141",
+      "httpie": "data/raw/hw3_documents/httpie/README.md:80",
+      "curl": "data/raw/documents/curl/README.md",
+      "hurl": "data/raw/hw3_documents/hurl/README.md:19",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13",
+      "wget": "data/raw/hw3_documents/wget/README:6",
+      "fortio": "data/raw/hw3_documents/fortio/README.md:152"
+    },
+    "rationale": "xh и HTTPie формируют типизированные JSON-поля из аргументов и дают читаемый вывод. Curl передаёт готовое JSON-тело, поэтому не покрывает сборку полей и форматирование. Hurl читает сценарий и JSON-тело из текстового формата, Ansible uri - из параметров модуля. Ни у одного не подтверждён целевой интерактивный синтаксис аргументов и формат ответа."
+  },
+  {
+    "family_id": "catalog_hurl",
+    "checked_tools": [
+      "curl",
+      "httpie",
+      "xh",
+      "hurl",
+      "jmeter",
+      "k6",
+      "gatling",
+      "locust",
+      "fortio",
+      "ansible"
+    ],
+    "grade_changes": {
+      "locust": [
+        0,
+        1
+      ],
+      "ansible": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "hurl": "data/raw/hw3_documents/hurl/README.md:16",
+      "jmeter": "data/raw/hw3_documents/jmeter/README.md:71",
+      "k6": "data/raw/hw3_documents/k6/README.md:42",
+      "gatling": "data/raw/hw3_documents/gatling/README.md:104",
+      "locust": "data/raw/hw3_documents/locust/README.md:10",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13",
+      "httpie": "data/raw/hw3_documents/httpie/README.md:67",
+      "xh": "data/raw/hw3_documents/xh/README.md:103",
+      "curl": "data/raw/documents/curl/README.md",
+      "fortio": "data/raw/hw3_documents/fortio/README.md:152"
+    },
+    "rationale": "Hurl покрывает простой текстовый формат с captures и assertions. JMeter, k6, Gatling и Locust выполняют цепочки и проверки через план или программный сценарий. Ansible builtin uri с register и assert может повторно использовать ответ в следующей задаче, но требует YAML playbook. Наличие HTTP-ответа и сессии в curl/HTTPie/xh само по себе не даёт цепочки с утверждениями."
+  },
+  {
+    "family_id": "catalog_jmeter",
+    "checked_tools": [
+      "hurl",
+      "jmeter",
+      "k6",
+      "autocannon",
+      "gatling",
+      "locust",
+      "fortio",
+      "k9s"
+    ],
+    "grade_changes": {
+      "locust": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "jmeter": "data/raw/hw3_documents/jmeter/README.md:48",
+      "k6": "data/raw/hw3_documents/k6/README.md:87",
+      "gatling": "data/raw/hw3_documents/gatling/README.md:104",
+      "locust": "data/raw/hw3_documents/locust/README.md:12",
+      "fortio": "data/raw/hw3_documents/fortio/README.md:22",
+      "hurl": "data/raw/hw3_documents/hurl/README.md:14",
+      "autocannon": "data/raw/hw3_documents/autocannon/README.md:43",
+      "k9s": "data/raw/hw3_documents/k9s/README.md:1140"
+    },
+    "rationale": "JMeter имеет редактор плана, thread groups и запись. Gatling Recorder записывает сценарий, но завершённый план остаётся кодом. k6 Studio отдельно генерирует скрипт, а UI Locust управляет запуском Python-сценария. k6, Gatling и Locust покрывают сценарную нагрузку частично. UI Fortio запускает тест готового URL, а не записывает пользовательский сценарий."
+  },
+  {
+    "family_id": "catalog_k6",
+    "checked_tools": [
+      "wrk",
+      "hurl",
+      "jmeter",
+      "k6",
+      "autocannon",
+      "gatling",
+      "locust",
+      "fortio"
+    ],
+    "grade_changes": {
+      "locust": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "k6": "data/raw/hw3_documents/k6/README.md:62",
+      "gatling": "data/raw/hw3_documents/gatling/README.md:56",
+      "autocannon": "data/raw/hw3_documents/autocannon/README.md:9",
+      "locust": "data/raw/hw3_documents/locust/README.md:10",
+      "jmeter": "data/raw/hw3_documents/jmeter/README.md:48",
+      "hurl": "data/raw/hw3_documents/hurl/README.md:14",
+      "fortio": "data/raw/hw3_documents/fortio/README.md:15",
+      "wrk": "data/raw/documents/wrk/README.md:9"
+    },
+    "rationale": "k6 и Gatling JavaScript задают рост виртуальных пользователей и проверку перцентилей или assertions в CI. Autocannon покрывает JavaScript и задержки, но управляет соединениями, а не сценарием пользователей. Locust предоставляет сценарии и рост нагрузки на Python. Несовпадение языка и встроенного SLO-контракта оставляет 1. JMeter использует отдельный визуальный план."
+  },
+  {
+    "family_id": "catalog_vegeta",
+    "checked_tools": [
+      "wrk",
+      "hey",
+      "hurl",
+      "jmeter",
+      "k6",
+      "vegeta",
+      "autocannon",
+      "apachebench",
+      "gatling",
+      "locust",
+      "fortio"
+    ],
+    "grade_changes": {
+      "autocannon": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "vegeta": "data/raw/hw3_documents/vegeta/README.md:148",
+      "fortio": "data/raw/hw3_documents/fortio/README.md:120",
+      "k6": "data/raw/hw3_documents/k6/README.md:42",
+      "hey": "data/raw/documents/hey/README.md",
+      "autocannon": "data/raw/hw3_documents/autocannon/README.md:88",
+      "jmeter": "data/raw/hw3_documents/jmeter/README.md:48",
+      "gatling": "data/raw/hw3_documents/gatling/README.md:104",
+      "locust": "data/raw/hw3_documents/locust/README.md:10",
+      "apachebench": "data/raw/hw3_documents/apachebench/docs/manual/programs/ab.xml",
+      "hurl": "data/raw/hw3_documents/hurl/README.md:1548",
+      "wrk": "data/raw/documents/wrk/README.md:31"
+    },
+    "rationale": "Vegeta читает targets-файл, имеет частоту и отчёт перцентилей. Fortio, hey и autocannon ограничивают скорость и измеряют задержки, но не читают эквивалентный текстовый список разных целей в том же режиме. Autocannon умеет HAR, который не соответствует формату запроса. k6 поддерживает много целей в программном сценарии; JMeter требует общий файл тест-плана."
+  },
+  {
+    "family_id": "catalog_autocannon",
+    "checked_tools": [
+      "wrk",
+      "hey",
+      "k6",
+      "vegeta",
+      "autocannon",
+      "gatling",
+      "locust",
+      "fortio"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "autocannon": "data/raw/hw3_documents/autocannon/README.md:46",
+      "k6": "data/raw/hw3_documents/k6/README.md:42",
+      "wrk": "data/raw/documents/wrk/README.md:9",
+      "gatling": "data/raw/hw3_documents/gatling/README.md:56",
+      "fortio": "data/raw/hw3_documents/fortio/README.md:29",
+      "vegeta": "data/raw/hw3_documents/vegeta/README.md:65",
+      "locust": "data/raw/hw3_documents/locust/README.md:10",
+      "hey": "data/raw/documents/hey/README.md"
+    },
+    "rationale": "Autocannon обладает Node.js API, явными соединениями и глубиной pipeline. k6 предоставляет JavaScript сценарии вне Node.js. У wrk есть пример HTTP pipelining в закреплённом scripts/pipeline.lua, но он требует отдельного CLI и Lua, поэтому остаётся частичным. Gatling JavaScript SDK похож по языку, но npm-плагин запускает симуляцию на JVM, а управление pipelining не подтверждено."
+  },
+  {
+    "family_id": "catalog_apachebench",
+    "checked_tools": [
+      "wrk",
+      "hey",
+      "hurl",
+      "jmeter",
+      "k6",
+      "vegeta",
+      "autocannon",
+      "apachebench",
+      "locust",
+      "fortio"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "apachebench": "data/raw/hw3_documents/apachebench/docs/manual/programs/ab.xml",
+      "hey": "data/raw/documents/hey/README.md",
+      "autocannon": "data/raw/hw3_documents/autocannon/README.md:49",
+      "fortio": "data/raw/hw3_documents/fortio/README.md:17",
+      "wrk": "data/raw/documents/wrk/README.md:31",
+      "vegeta": "data/raw/hw3_documents/vegeta/README.md:137",
+      "hurl": "data/raw/hw3_documents/hurl/README.md:1549",
+      "k6": "data/raw/hw3_documents/k6/README.md:42",
+      "jmeter": "data/raw/hw3_documents/jmeter/README.md:48",
+      "locust": "data/raw/hw3_documents/locust/README.md:10"
+    },
+    "rationale": "ApacheBench, hey, autocannon и Fortio задают количество запросов и конкурентность готовыми CLI параметрами. Wrk удобен для ограничения по времени, Vegeta использует rate и duration, поэтому удерживают 1. Hurl повторяет входные файлы и ограничивает рабочие потоки, но это требует тестового файла и не соответствует встроенному ограничению общего HTTP числа без сценария."
+  },
+  {
+    "family_id": "catalog_gatling",
+    "checked_tools": [
+      "hurl",
+      "jmeter",
+      "k6",
+      "autocannon",
+      "gatling",
+      "locust",
+      "fortio"
+    ],
+    "grade_changes": {
+      "locust": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "gatling": "data/raw/hw3_documents/gatling/README.md:86",
+      "jmeter": "data/raw/hw3_documents/jmeter/README.md:48",
+      "k6": "data/raw/hw3_documents/k6/README.md:65",
+      "locust": "data/raw/hw3_documents/locust/README.md:10",
+      "autocannon": "data/raw/hw3_documents/autocannon/README.md:9",
+      "hurl": "data/raw/hw3_documents/hurl/README.md:16",
+      "fortio": "data/raw/hw3_documents/fortio/README.md:93"
+    },
+    "rationale": "Gatling предоставляет Java DSL сценариев, состояния, checks и injection. JMeter покрывает JVM и функциональность планов через редактор, k6 и Locust описывают цепочки и рост нагрузки кодом на JavaScript и Python. Все три последних не удовлетворяют требованию Java DSL, но частично выполняют сценарий с состоянием."
+  },
+  {
+    "family_id": "catalog_locust",
+    "checked_tools": [
+      "hyperfine",
+      "wrk",
+      "hurl",
+      "jmeter",
+      "k6",
+      "autocannon",
+      "gatling",
+      "locust"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "locust": "data/raw/hw3_documents/locust/README.md:10",
+      "k6": "data/raw/hw3_documents/k6/README.md:42",
+      "gatling": "data/raw/hw3_documents/gatling/README.md:44",
+      "jmeter": "data/raw/hw3_documents/jmeter/README.md:48",
+      "autocannon": "data/raw/hw3_documents/autocannon/README.md:9",
+      "wrk": "data/raw/documents/wrk/README.md:9",
+      "hurl": "data/raw/hw3_documents/hurl/README.md:14",
+      "hyperfine": "data/raw/documents/hyperfine/README.md"
+    },
+    "rationale": "Locust моделирует пользователя обычными Python-функциями и показывает throughput, ошибки и задержки. k6 и Gatling предоставляют аналогичный сценарный механизм на других языках. У JMeter сценарий из GUI и отдельных обработчиков не заменяет Python-программу пользователя с обычными библиотеками. Бенчмарки команд и однократные HTTP-клиенты не моделируют поведение пользователей."
+  },
+  {
+    "family_id": "catalog_fortio",
+    "checked_tools": [
+      "blackbox_exporter",
+      "hurl",
+      "jmeter",
+      "k6",
+      "vegeta",
+      "gatling",
+      "locust",
+      "fortio"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "fortio": "data/raw/hw3_documents/fortio/README.md:225",
+      "k6": "data/raw/hw3_documents/k6/README.md:45",
+      "blackbox_exporter": "data/raw/hw3_documents/blackbox_exporter/README.md:8",
+      "gatling": "data/raw/hw3_documents/gatling/README.md:122",
+      "hurl": "data/raw/hw3_documents/hurl/README.md:14",
+      "vegeta": "data/raw/hw3_documents/vegeta/README.md:112",
+      "jmeter": "data/raw/hw3_documents/jmeter/README.md:28",
+      "locust": "data/raw/hw3_documents/locust/README.md:10"
+    },
+    "rationale": "Fortio задаёт QPS и гистограмму для встроенного gRPC health теста. k6 использует gRPC в сценарии, Blackbox Exporter выполняет пробу доступности и измеряет её, поэтому оба частичны. Поддержка gRPC у Gatling вынесена в отдельную зависимость с отдельной лицензией, не входит в текущий открытый HTTP SDK. HTTP/2 поддержка hurl или Vegeta сама по себе не является gRPC health клиентом."
+  },
+  {
+    "family_id": "catalog_kubectl",
+    "checked_tools": [
+      "cadvisor",
+      "kubectl",
+      "helm",
+      "docker_cli",
+      "podman",
+      "ansible",
+      "terraform",
+      "k9s"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "kubectl": "data/raw/hw3_documents/kubectl/content/en/docs/reference/kubectl/quick-reference.md:337",
+      "k9s": "data/raw/hw3_documents/k9s/README.md:860",
+      "helm": "data/raw/hw3_documents/helm/README.md:10",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13",
+      "terraform": "data/raw/hw3_documents/terraform/website/docs/cli/commands/plan.mdx:10",
+      "docker_cli": "data/raw/hw3_documents/docker_cli/README.md",
+      "podman": "data/raw/hw3_documents/podman/README.md:3",
+      "cadvisor": "data/raw/hw3_documents/cadvisor/README.md"
+    },
+    "rationale": "Kubectl документирует чтение pod/deployment и scale существующего Deployment. K9s добавляет интерактивное управление этими объектами. Helm может задавать replica values только для chart-релиза. Возможности Ansible через отдельно устанавливаемую коллекцию или Terraform через провайдер не равнозначны готовому управлению существующим Deployment в CLI."
+  },
+  {
+    "family_id": "catalog_helm",
+    "checked_tools": [
+      "kubectl",
+      "helm",
+      "docker_cli",
+      "ansible",
+      "terraform",
+      "k9s"
+    ],
+    "grade_changes": {
+      "k9s": [
+        0,
+        1
+      ]
+    },
+    "evidence": {
+      "helm": "data/raw/hw3_documents/helm/README.md:10",
+      "kubectl": "data/raw/hw3_documents/kubectl/content/en/docs/reference/kubectl/quick-reference.md:277",
+      "k9s": "https://github.com/derailed/k9s/blob/7b564d0e301e4997a62161b8f8fd3e782b2ebecc/internal/view/helm_history.go#L83",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13",
+      "terraform": "data/raw/hw3_documents/terraform/website/docs/cli/commands/plan.mdx:10",
+      "docker_cli": "data/raw/hw3_documents/docker_cli/README.md"
+    },
+    "rationale": "Helm устанавливает charts, обновляет и откатывает releases. Kubectl откатывает отдельный Deployment. K9s показывает Helm history и имеет действие rollback в закреплённом internal/view/helm_history.go, но не заменяет полный CLI управления chart-установками. Ansible с отдельной коллекцией лишь вызывает стороннюю Helm-установку."
+  },
+  {
+    "family_id": "catalog_docker_cli",
+    "checked_tools": [
+      "cadvisor",
+      "kubectl",
+      "docker_cli",
+      "podman",
+      "ansible",
+      "packer",
+      "k9s",
+      "just"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "docker_cli": "data/raw/hw3_documents/docker_cli/README.md",
+      "podman": "data/raw/hw3_documents/podman/README.md:3",
+      "kubectl": "data/raw/hw3_documents/kubectl/content/en/docs/reference/kubectl/quick-reference.md",
+      "k9s": "data/raw/hw3_documents/k9s/README.md:36",
+      "packer": "data/raw/hw3_documents/packer/website/content/docs/commands/build.mdx:12",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13",
+      "just": "data/raw/hw3_documents/just/README.md:24",
+      "cadvisor": "data/raw/hw3_documents/cadvisor/README.md"
+    },
+    "rationale": "Docker CLI и Podman покрывают локальную сборку образа, запуск и журнал. Kubernetes и K9s показывают логи уже развёрнутых контейнеров, но задача включает локальную сборку и запуск; Packer строит артефакты, а не управляет жизненным циклом обычного локального контейнера. just и Ansible могут запускать внешние команды."
+  },
+  {
+    "family_id": "catalog_podman",
+    "checked_tools": [
+      "kubectl",
+      "docker_cli",
+      "podman",
+      "ansible",
+      "packer",
+      "k9s"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "podman": "data/raw/hw3_documents/podman/README.md:76",
+      "docker_cli": "data/raw/hw3_documents/docker_cli/README.md",
+      "kubectl": "data/raw/hw3_documents/kubectl/content/en/docs/reference/kubectl/quick-reference.md",
+      "k9s": "data/raw/hw3_documents/k9s/README.md:6",
+      "packer": "data/raw/hw3_documents/packer/website/content/docs/commands/build.mdx:12",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13"
+    },
+    "rationale": "Podman выполняет rootless OCI операции без постоянно работающего управляющего daemon. Docker также может быть rootless, но его официальное описание указывает на Docker daemon, запущенный от непривилегированного пользователя. kubectl и K9s используют кластерный runtime и не обеспечивают целевой локальный daemonless режим."
+  },
+  {
+    "family_id": "catalog_ansible",
+    "checked_tools": [
+      "docker_cli",
+      "podman",
+      "ansible",
+      "terraform",
+      "packer",
+      "just"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13",
+      "terraform": "data/raw/hw3_documents/terraform/website/docs/cli/commands/plan.mdx:10",
+      "packer": "data/raw/hw3_documents/packer/website/content/docs/commands/build.mdx:12",
+      "just": "data/raw/hw3_documents/just/README.md:24",
+      "docker_cli": "data/raw/hw3_documents/docker_cli/README.md",
+      "podman": "data/raw/hw3_documents/podman/README.md:3"
+    },
+    "rationale": "Ansible поддерживает конфигурацию групп узлов по SSH без агента и YAML playbooks. Terraform планирует ресурсы, Packer собирает образ, just исполняет локальные команды. Ни один из этих вариантов сам не заменяет идемпотентную настройку группы уже работающих SSH-хостов по inventory."
+  },
+  {
+    "family_id": "catalog_terraform",
+    "checked_tools": [
+      "kubectl",
+      "helm",
+      "docker_cli",
+      "podman",
+      "ansible",
+      "terraform",
+      "packer"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "terraform": "data/raw/hw3_documents/terraform/website/docs/cli/commands/plan.mdx:10",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13",
+      "packer": "data/raw/hw3_documents/packer/website/content/docs/commands/build.mdx:12",
+      "kubectl": "data/raw/hw3_documents/kubectl/content/en/docs/reference/kubectl/quick-reference.md",
+      "helm": "data/raw/hw3_documents/helm/README.md:10",
+      "docker_cli": "data/raw/hw3_documents/docker_cli/README.md",
+      "podman": "data/raw/hw3_documents/podman/README.md:3"
+    },
+    "rationale": "Terraform строит план по конфигурации, состоянию и реальным ресурсам, включая изменения до apply. Ansible может участвовать в cloud provisioning, но проверка playbook не представляет весь reconciliation/state контракт. Packer строит образы, kubectl и Helm работают с объектами Kubernetes, а не общим планом облачной инфраструктуры."
+  },
+  {
+    "family_id": "catalog_packer",
+    "checked_tools": [
+      "docker_cli",
+      "podman",
+      "ansible",
+      "terraform",
+      "packer",
+      "just"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "packer": "data/raw/hw3_documents/packer/website/content/docs/commands/build.mdx:12",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13",
+      "terraform": "data/raw/hw3_documents/terraform/website/docs/cli/commands/plan.mdx:10",
+      "docker_cli": "data/raw/hw3_documents/docker_cli/README.md",
+      "podman": "data/raw/hw3_documents/podman/README.md:90",
+      "just": "data/raw/hw3_documents/just/README.md:24"
+    },
+    "rationale": "Packer запускает несколько builds из одного template и выдаёт артефакты под разные платформы. Ansible подходит как provisioner для настройки гостевой системы, но не заменяет создание образа. Terraform планирует ресурсы, а Docker CLI/Podman собирают контейнерные образы. Podman machine управляет вспомогательной VM, а не выпускает кроссплатформенные VM images по шаблону."
+  },
+  {
+    "family_id": "catalog_k9s",
+    "checked_tools": [
+      "grafana",
+      "cadvisor",
+      "kubectl",
+      "helm",
+      "docker_cli",
+      "podman",
+      "k9s"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "k9s": "data/raw/hw3_documents/k9s/README.md:36",
+      "kubectl": "data/raw/hw3_documents/kubectl/content/en/docs/reference/kubectl/quick-reference.md:184",
+      "helm": "data/raw/hw3_documents/helm/README.md:10",
+      "grafana": "data/raw/documents/grafana/README.md",
+      "cadvisor": "data/raw/hw3_documents/cadvisor/README.md",
+      "podman": "data/raw/hw3_documents/podman/README.md:3",
+      "docker_cli": "data/raw/hw3_documents/docker_cli/README.md"
+    },
+    "rationale": "K9s документирует терминальную навигацию по ресурсам, namespace и логам. Kubectl даёт логи и операции просмотра в отдельных CLI командах, поэтому 1. Helm сфокусирован на chart-релизах, cAdvisor выдаёт метрики, Grafana имеет отдельный визуальный интерфейс. Эти возможности не заменяют работу с ресурсами в TUI."
+  },
+  {
+    "family_id": "catalog_just",
+    "checked_tools": [
+      "hyperfine",
+      "docker_cli",
+      "podman",
+      "ansible",
+      "terraform",
+      "packer",
+      "just"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "just": "data/raw/hw3_documents/just/README.md:34",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13",
+      "packer": "data/raw/hw3_documents/packer/website/content/docs/commands/build.mdx:12",
+      "terraform": "data/raw/hw3_documents/terraform/website/docs/cli/commands/plan.mdx:10",
+      "docker_cli": "data/raw/hw3_documents/docker_cli/README.md",
+      "podman": "data/raw/hw3_documents/podman/README.md:3",
+      "hyperfine": "data/raw/documents/hyperfine/README.md"
+    },
+    "rationale": "just хранит именованные recipes в justfile с параметрами и зависимостями. Ansible загружает playbooks для оркестрации, Packer и Terraform исполняют собственные декларативные задачи, Docker CLI/Podman работают с контейнерами. Возможность запустить shell-команду через другой инструмент не даёт готового project command runner."
+  },
+  {
+    "family_id": "git_secret_detection",
+    "checked_tools": [
+      "bpftrace",
+      "gdb",
+      "lldb",
+      "systemtap",
+      "ansible",
+      "terraform",
+      "just"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "ansible": "data/raw/hw3_documents/ansible/README.md",
+      "just": "data/raw/hw3_documents/just/README.md",
+      "gdb": "data/raw/hw3_documents/gdb/gdb/README:3",
+      "lldb": "data/raw/hw3_documents/lldb/lldb/docs/use/tutorial.md:209-214",
+      "bpftrace": "data/raw/documents/bpftrace/README.md:12-14",
+      "systemtap": "data/raw/hw3_documents/systemtap/README:1",
+      "terraform": "data/raw/hw3_documents/terraform/website/docs/cli/commands/plan.mdx"
+    },
+    "rationale": "Сохранить no-answer: среди всех 100 карточек нет специализированного поиска секретов в истории Git с путями и commit hashes. Отладчики и eBPF наблюдают выполнение; Ansible/just умеют запустить внешний сканер, но сами не реализуют требуемый анализ. Наличие secret stores/переменных у платформенных инструментов не равно обнаружению утечек во всей Git history."
+  },
+  {
+    "family_id": "http_waf_enforcement",
+    "checked_tools": [
+      "tcpdump",
+      "curl",
+      "iproute2",
+      "wireshark",
+      "socat",
+      "nftables",
+      "wireguard_tools",
+      "blackbox_exporter",
+      "hurl",
+      "apachebench",
+      "fortio",
+      "ansible"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "nftables": "data/raw/hw3_documents/nftables/doc/nft.txt",
+      "socat": "data/raw/hw3_documents/socat/README",
+      "fortio": "data/raw/hw3_documents/fortio/README.md:24",
+      "wireshark": "data/raw/hw3_documents/wireshark/README.md",
+      "tcpdump": "data/raw/documents/tcpdump/README.md",
+      "blackbox_exporter": "data/raw/hw3_documents/blackbox_exporter/README.md:8",
+      "apachebench": "data/raw/hw3_documents/apachebench/docs/manual/programs/ab.xml",
+      "curl": "data/raw/documents/curl/README.md",
+      "iproute2": "data/raw/hw3_documents/iproute2/man/man8/ip.8",
+      "wireguard_tools": "data/raw/hw3_documents/wireguard_tools/src/man/wg.8",
+      "hurl": "data/raw/hw3_documents/hurl/README.md:14",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13"
+    },
+    "rationale": "Запрос требует входящего шлюза для HTTPS с TLS termination и проверкой HTTP body по правилам OWASP CRS. nftables управляет пакетной фильтрацией, socat и Fortio поддерживают отдельные прокси-функции без WAF, анализ дампов и внешние пробы не фильтруют запросы. ApacheBench из каталога является клиентским бенчмарком, а не сервером Apache с отдельно устанавливаемым WAF-модулем."
+  },
+  {
+    "family_id": "audio_transcription",
+    "checked_tools": [
+      "curl",
+      "rr",
+      "otel_collector",
+      "wget",
+      "ansible",
+      "just"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "rr": "data/raw/hw3_documents/rr/README.md:5",
+      "otel_collector": "data/raw/hw3_documents/otel_collector/README.md:61",
+      "curl": "data/raw/documents/curl/README.md:9",
+      "wget": "data/raw/hw3_documents/wget/README:6",
+      "just": "data/raw/hw3_documents/just/README.md:34",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13"
+    },
+    "rationale": "Требуется расшифровка аудио, местами с говорящими или временем. rr записывает выполнение процессов, OpenTelemetry Collector обрабатывает телеметрию, а передача WAV через HTTP не распознаёт речь. Подходящей ASR в каталоге нет."
+  },
+  {
+    "family_id": "mechanical_cad",
+    "checked_tools": [
+      "docker_cli",
+      "podman",
+      "ansible",
+      "terraform",
+      "packer",
+      "just"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "packer": "data/raw/hw3_documents/packer/website/content/docs/commands/build.mdx:10",
+      "docker_cli": "data/raw/hw3_documents/docker_cli/README.md:11",
+      "podman": "data/raw/hw3_documents/podman/README.md:14",
+      "terraform": "data/raw/hw3_documents/terraform/website/docs/cli/commands/plan.mdx:10",
+      "just": "data/raw/hw3_documents/just/README.md:34",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13"
+    },
+    "rationale": "Нужна параметрическая геометрия твердотельной детали и производственный формат STEP. Packer и контейнерные CLI собирают образы сред исполнения. Текстовое описание инфраструктурных ресурсов и скриптов не даёт редактора эскизов или экспорта STEP."
+  },
+  {
+    "family_id": "cxx_static_analysis",
+    "checked_tools": [
+      "gdb",
+      "lldb",
+      "valgrind",
+      "heaptrack",
+      "bcc",
+      "systemtap",
+      "ansible",
+      "just"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "valgrind": "data/raw/hw3_documents/valgrind/README:16-24",
+      "heaptrack": "data/raw/hw3_documents/heaptrack/README.md:5-17",
+      "gdb": "data/raw/hw3_documents/gdb/gdb/README:3",
+      "lldb": "data/raw/hw3_documents/lldb/lldb/docs/use/tutorial.md:454-461",
+      "bcc": "data/raw/hw3_documents/bcc/README.md:12-16",
+      "systemtap": "data/raw/hw3_documents/systemtap/README:105-118",
+      "ansible": "data/raw/hw3_documents/ansible/README.md",
+      "just": "data/raw/hw3_documents/just/README.md"
+    },
+    "rationale": "Сохранить no-answer: требуется автоматический анализ C/C++ исходников без запуска бинарника. Valgrind и Heaptrack - динамические инструменты; GDB/LLDB вычисляют выражения и исследуют процесс, но не проводят SAST путей кода. BCC/SystemTap трассируют исполняемые события. Универсальное выполнение внешнего static analyzer через Ansible/just не меняет собственных возможностей каталога."
+  },
+  {
+    "family_id": "hardware_raid_management",
+    "checked_tools": [
+      "smartmontools",
+      "nvme_cli",
+      "btrfs_progs",
+      "openzfs",
+      "glances",
+      "ansible",
+      "just"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "openzfs": "data/raw/hw3_documents/openzfs/README.md:3",
+      "btrfs_progs": "data/raw/hw3_documents/btrfs_progs/README.md:10",
+      "smartmontools": "data/raw/documents/smartmontools/README.md:2",
+      "glances": "data/raw/hw3_documents/glances/README.rst:532",
+      "nvme_cli": "data/raw/documents/nvme_cli/README.md:4",
+      "ansible": "data/raw/hw3_documents/ansible/README.md",
+      "just": "data/raw/hw3_documents/just/README.md:24"
+    },
+    "rationale": "Требуются операции с прошивкой MegaRAID: изменение RAID 6, состава дисков и политики кэша. ZFS и Btrfs управляют программными томами. smartmontools может читать диагностику диска за поддерживаемым MegaRAID, Glances показывает данные RAID и SMART, nvme-cli управляет NVMe. Эти возможности не изменяют настройки указанного контроллера. Ansible и just могут вызвать внешнюю программу, которая остаётся за пределами каталога. Отказ сохранён."
+  },
+  {
+    "family_id": "document_translation",
+    "checked_tools": [
+      "curl",
+      "rsync",
+      "rclone",
+      "otel_collector",
+      "httpie",
+      "wget",
+      "xh",
+      "hurl",
+      "ansible",
+      "just"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "curl": "data/raw/documents/curl/README.md:9",
+      "wget": "data/raw/hw3_documents/wget/README:6",
+      "otel_collector": "data/raw/hw3_documents/otel_collector/README.md:61",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13",
+      "just": "data/raw/hw3_documents/just/README.md:34"
+    },
+    "rationale": "Все формулировки требуют машинного перевода документа с сохранением терминов. Клиенты HTTP отправляют байты, сборщики и исполнители сценариев потребуют отдельный переводчик. В каталоге нет движка перевода."
+  },
+  {
+    "family_id": "pcb_layout_design",
+    "checked_tools": [
+      "tcpdump",
+      "mtr",
+      "wireshark",
+      "intel_pcm",
+      "likwid",
+      "ansible",
+      "terraform",
+      "packer",
+      "just"
+    ],
+    "grade_changes": {},
+    "evidence": {
+      "likwid": "data/raw/hw3_documents/likwid/README.md:125",
+      "intel_pcm": "data/raw/hw3_documents/intel_pcm/README.md:32",
+      "packer": "data/raw/hw3_documents/packer/website/content/docs/commands/build.mdx:10",
+      "terraform": "data/raw/hw3_documents/terraform/website/docs/cli/commands/plan.mdx:10",
+      "ansible": "data/raw/hw3_documents/ansible/README.md:13",
+      "just": "data/raw/hw3_documents/just/README.md:34"
+    },
+    "rationale": "Требуется редактор схем и разводки платы, проверка правил либо создание Gerber. Сетевая трассировка и топология процессора относятся к другим объектам, а создание VM-образа не создаёт проект платы. Никакой инструмент каталога не реализует соответствующие операции."
+  }
+]

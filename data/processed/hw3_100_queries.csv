@@ -1,0 +1,343 @@
+query_id,family_id,category,split,query_text,origin
+q001,storage_iops,storage,train,Как измерить IOPS SSD случайными чтениями?,author_scenario
+q002,storage_iops,storage,train,Хочу сравнить задержку операций записи на диске под нагрузкой,author_scenario
+q003,storage_iops,storage,train,Нужен генератор разных профилей дискового IO для бенчмарка,author_scenario
+q004,storage_health,storage,test,Какая утилита покажет SMART ошибки и здоровье диска?,author_scenario
+q005,storage_health,storage,test,Надо проверить износ и температуру накопителя,author_scenario
+q006,storage_health,storage,test,Как узнать о деградации SSD по его диагностическим атрибутам,author_scenario
+q007,storage_nvme,storage,validation,Как получить NVMe identify controller и список namespaces?,author_scenario
+q008,storage_nvme,storage,validation,Нужно прочитать журнал здоровья NVMe устройства,author_scenario
+q009,storage_nvme,storage,validation,Хочу посмотреть служебные данные и состояние контроллера нового SSD,author_scenario
+q010,network_bandwidth,network,test,Как измерить TCP throughput между двумя машинами?,author_scenario
+q011,network_bandwidth,network,test,Нужно проверить скорость сети и UDP потери,author_scenario
+q012,network_bandwidth,network,test,Чем прогнать сетевой тест пропускной способности клиент-сервер,author_scenario
+q013,network_packets,network,train,Чем захватить пакеты на интерфейсе с фильтром?,author_scenario
+q014,network_packets,network,train,Нужно увидеть содержимое сетевого трафика при проблемах TCP,author_scenario
+q015,network_packets,network,train,Как сохранить дамп пакетов для последующего разбора протокола,author_scenario
+q016,network_nic,network,train,Как посмотреть статистику ошибок сетевой карты Linux?,author_scenario
+q017,network_nic,network,train,Нужно проверить скорость и duplex Ethernet интерфейса,author_scenario
+q018,network_nic,network,train,Сетевой линк нестабилен хочу проверить драйвер и счётчики NIC,author_scenario
+q019,debug_syscalls,debugging,train,Как посмотреть системные вызовы процесса?,author_scenario
+q020,debug_syscalls,debugging,train,Нужно понять почему программа не может открыть файл,author_scenario
+q021,debug_syscalls,debugging,train,Хочу увидеть обращения к сокетам и файлам во время запуска,author_scenario
+q022,debug_kernel,debugging,train,Чем отследить kernel tracepoints и задержки вызовов через eBPF?,author_scenario
+q023,debug_kernel,debugging,train,Нужна динамическая трассировка событий ядра,author_scenario
+q024,debug_kernel,debugging,train,Хочу быстро посчитать вызовы функции ядра без пересборки программы,author_scenario
+q025,debug_cpu,debugging,validation,Как найти горячие функции и CPU bottleneck Linux процесса?,author_scenario
+q026,debug_cpu,debugging,validation,Программа тормозит хочу построить профиль вызовов CPU,author_scenario
+q027,debug_cpu,debugging,validation,Нужно понять какая часть кода больше всего нагружает процессор,author_scenario
+q028,perf_stress,performance,train,Как создать высокую нагрузку на CPU и RAM для стресс теста?,author_scenario
+q029,perf_stress,performance,train,Нужно проверить стабильность сервера под интенсивной нагрузкой,author_scenario
+q030,perf_stress,performance,train,Хочу воспроизвести ресурсное давление на систему,author_scenario
+q031,perf_command,performance,train,Как сравнить скорость выполнения двух shell команд статистически?,author_scenario
+q032,perf_command,performance,train,Хочу измерить время команды с прогревом и повторениями,author_scenario
+q033,perf_command,performance,train,Нужно найти более быстрый вариант скрипта через серию замеров,author_scenario
+q034,mon_host,monitoring,train,Чем экспортировать метрики CPU памяти и диска для Prometheus?,author_scenario
+q035,mon_host,monitoring,train,Надо получать показатели Linux хоста в формате metrics,author_scenario
+q036,mon_host,monitoring,train,Ищу агент который отдаёт показатели ОС в систему мониторинга,author_scenario
+q037,mon_alert,monitoring,train,Как настроить сбор временных рядов и оповещения по метрикам?,author_scenario
+q038,mon_alert,monitoring,train,Нужно обнаруживать превышение порога ошибок на сервисе,author_scenario
+q039,mon_alert,monitoring,train,Хочу хранить метрики и запускать правила alerting,author_scenario
+q040,mon_dashboard,monitoring,validation,В чём строить дашборды по метрикам Prometheus?,author_scenario
+q041,mon_dashboard,monitoring,validation,Нужны графики для обзора состояния приложений,author_scenario
+q042,mon_dashboard,monitoring,validation,Ищу интерфейс с панелями мониторинга и визуализацией,author_scenario
+q043,http_debug,http,train,Как отправить GET запрос и посмотреть HTTP заголовки?,author_scenario
+q044,http_debug,http,train,Нужно проверить ответ API и TLS соединение вручную,author_scenario
+q045,http_debug,http,train,Хочу воспроизвести запрос к веб сервису из терминала,author_scenario
+q046,http_load,http,train,Чем нагрузить HTTP сервер множеством параллельных запросов?,author_scenario
+q047,http_load,http,train,Хочу замерить RPS и задержку API при большой конкуренции,author_scenario
+q048,http_load,http,train,Нужен нагрузочный тест веб сервиса с заданным числом соединений,author_scenario
+q049,out_of_scope,other,test,Чем редактировать PDF документ?,author_scenario
+q050,out_of_scope,other,test,Нужно изменить текст внутри PDF без конвертации,author_scenario
+q051,out_of_scope,other,test,Нужна программа для исправления страниц в PDF файле,author_scenario
+q052,network_offload_config,network,validation,Нужно включить или отключить TCP segmentation offload на сетевом интерфейсе Linux,validation_scenario
+q053,network_offload_config,network,validation,Хочу изменить параметры GRO и TSO для Ethernet карты,validation_scenario
+q054,network_offload_config,network,validation,Чем переключить сетевые offload функции TSO и GRO для выбранного NIC,validation_scenario
+q055,http_resume_download,http,validation,HTTP сервер поддерживает Range нужно докачать частично сохранённый файл после обрыва,validation_scenario
+q056,http_resume_download,http,validation,Хочу продолжить прерванную HTTPS загрузку с сохранённого байтового смещения,validation_scenario
+q057,http_resume_download,http,validation,Чем возобновить скачивание файла по HTTP вместо повторной передачи уже полученных байтов,validation_scenario
+q058,performance_counter_report,performance,validation,Нужна готовая сводка cycles instructions IPC и cache misses для одной Linux команды,validation_scenario
+q059,performance_counter_report,performance,validation,Чем получить встроенный отчёт аппаратных счётчиков процесса без написания tracing скрипта,validation_scenario
+q060,performance_counter_report,performance,validation,Нужен встроенный отчёт по CPU циклам инструкциям и промахам кэша за запуск программы,validation_scenario
+q061,network_firewall_rules,network,validation,Нужно настроить правила firewall Linux и разрешить входящие TCP соединения на порт 443,validation_scenario
+q062,network_firewall_rules,network,validation,Чем изменить правила пакетной фильтрации и запретить доступ к порту с выбранного IP,validation_scenario
+q063,network_firewall_rules,network,validation,Хочу добавить правило сетевого экрана которое разрешает один адрес и блокирует остальные,validation_scenario
+q064,storage_ext4_repair,storage,validation,Нужно проверить и исправить структуру повреждённой файловой системы ext4,validation_scenario
+q065,storage_ext4_repair,storage,validation,Чем восстановить повреждённые inode и записи каталогов на разделе ext4,validation_scenario
+q066,storage_ext4_repair,storage,validation,Хочу исправить логические ошибки файловой системы Linux после некорректного выключения,validation_scenario
+q067,container_rollout,other,validation,Нужно развернуть новую версию контейнерного приложения в Kubernetes без остановки сервиса,validation_scenario
+q068,container_rollout,other,validation,Чем управлять rolling update и откатом версии моего приложения в кластере Kubernetes,validation_scenario
+q069,container_rollout,other,validation,Хочу выполнить rollout контейнерного сервиса и дождаться готовности новых pod,validation_scenario
+q070,ocr_scanned_images,other,validation,Чем распознать текст на сканированных изображениях JPG и сохранить его в текстовый файл,validation_scenario
+q071,ocr_scanned_images,other,validation,Нужно извлечь печатные слова с фотографии документа в формате PNG,validation_scenario
+q072,ocr_scanned_images,other,validation,Хочу преобразовать сканы страниц из изображений в доступный для поиска текст,validation_scenario
+q073,catalog_rsync,storage,train,Как обновлять копию каталога по SSH и пересылать только изменённые блоки больших файлов?,expanded_catalog_mapping
+q074,catalog_rsync,storage,train,Нужно поддерживать зеркало дерева на соседней машине с сохранением ссылок и прав. Хочу передавать дельту файла.,expanded_catalog_mapping
+q075,catalog_rsync,storage,train,"Чем повторно синхронизировать две Linux-папки по SSH, чтобы слегка изменившийся большой файл не уходил целиком?",expanded_catalog_mapping
+q076,catalog_rclone,storage,train,Как перенести файлы между бакетами двух разных облачных провайдеров и сравнить содержимое после копирования?,expanded_catalog_mapping
+q077,catalog_rclone,storage,train,Нужна CLI для копирования объектов из одного облачного хранилища в другое с проверкой результата.,expanded_catalog_mapping
+q078,catalog_rclone,storage,train,"Чем массово скопировать объекты между облачными бакетами и проверить, что назначения совпадают с источником?",expanded_catalog_mapping
+q079,catalog_borg,storage,train,"Как настроить дедуплицируемые копии через SSH так, чтобы клиент не мог физически очищать старые сегменты репозитория?",expanded_catalog_mapping
+q080,catalog_borg,storage,train,Нужен репозиторий резервных копий на другом сервере. Один SSH-ключ должен только добавлять данные без очистки старых сегментов.,expanded_catalog_mapping
+q081,catalog_borg,storage,train,"Как дать узлу по SSH возможность писать дедуплицированные архивы, оставив физическую уборку репозитория отдельному ключу?",expanded_catalog_mapping
+q082,catalog_restic,storage,validation,Чем складывать зашифрованные дедуплицированные снимки прямо в S3 из стабильного релиза и держать копии за несколько дней?,expanded_catalog_mapping
+q083,catalog_restic,storage,validation,"Требуются снимки файлов в S3 с шифрованием на клиенте, дедупликацией между снимками и правилами хранения по дням.",expanded_catalog_mapping
+q084,catalog_restic,storage,validation,Нужно регулярно снимать версии каталогов в S3 и сохранять только заданное число дневных копий. Хранилище должно получать зашифрованные данные без повторной записи одинаковых блоков.,expanded_catalog_mapping
+q085,catalog_rdiff_backup,storage,test,"Как делать копию, где свежие файлы на диске лежат обычным деревом, а вчерашнюю версию можно восстановить по дельтам?",expanded_catalog_mapping
+q086,catalog_rdiff_backup,storage,test,Нужно зеркало для аварийного чтения без распаковки архива и история для восстановления файла на вчерашнюю дату. Что подойдёт?,expanded_catalog_mapping
+q087,catalog_rdiff_backup,storage,test,Хочу видеть последнюю резервную копию как папку с файлами и откатывать отдельный файл к прежним состояниям без набора полных зеркал.,expanded_catalog_mapping
+q088,catalog_duplicity,storage,train,"Чем отправлять инкрементальные копии на удалённое хранилище, шифруя только открытым OpenPGP-ключом получателя?",expanded_catalog_mapping
+q089,catalog_duplicity,storage,train,"На машине бэкапа есть только публичный ключ. Нужны полные и последующие инкрементальные копии, которые расшифруются ключом у ответственного за восстановление.",expanded_catalog_mapping
+q090,catalog_duplicity,storage,train,"Как делать инкрементальный бэкап по сети, если закрытый ключ расшифрования хранится отдельно от узла записи?",expanded_catalog_mapping
+q091,catalog_e2fsprogs,storage,train,На стенде есть пустой раздел. Чем создать на нём ext4 и задать метку файловой системы?,expanded_catalog_mapping
+q092,catalog_e2fsprogs,storage,train,Хочу подготовить ext4 на уже выделенном тестовом разделе с читаемым именем тома. Какая утилита создаёт саму ФС?,expanded_catalog_mapping
+q093,catalog_e2fsprogs,storage,train,Как отформатировать новый тестовый раздел в ext4 и сразу записать файловую метку для монтирования?,expanded_catalog_mapping
+q094,catalog_xfsprogs,storage,train,"Чем проверить и восстановить структуру XFS, если тестовый раздел перестал монтироваться после сбоя?",expanded_catalog_mapping
+q095,catalog_xfsprogs,storage,train,На отключённом тестовом томе XFS нужно диагностировать повреждение метаданных и при необходимости починить их. Что использовать?,expanded_catalog_mapping
+q096,catalog_xfsprogs,storage,train,Как восстановить повреждённые индексы каталогов и другие служебные структуры на несмонтированной XFS?,expanded_catalog_mapping
+q097,catalog_btrfs_progs,storage,validation,Как сделать снимок подтома Btrfs только для чтения и отправить его на другой Btrfs-том?,expanded_catalog_mapping
+q098,catalog_btrfs_progs,storage,validation,Нужна инкрементальная репликация между двумя файловыми системами Btrfs через снимки подтомов. Чем передать следующее состояние?,expanded_catalog_mapping
+q099,catalog_btrfs_progs,storage,validation,На файловой системе Btrfs хочу зафиксировать состояние подтома и принять поток снимка на резервном томе. Какой пакет нужен?,expanded_catalog_mapping
+q100,catalog_openzfs,storage,test,Чем запустить проверку контрольных сумм на зеркальном пуле ZFS и посмотреть ход проверки?,expanded_catalog_mapping
+q101,catalog_openzfs,storage,test,"Хочу проверить данные на зеркальном ZFS-пуле, чтобы он поправил обнаруженную порчу из второй копии. Как посмотреть итог?",expanded_catalog_mapping
+q102,catalog_openzfs,storage,test,"Как начать полное чтение с проверкой целостности в пуле ZFS и увидеть, сколько данных восстановлено и остались ли ошибки?",expanded_catalog_mapping
+q103,catalog_parted,storage,train,Чем вывести свободные промежутки в GPT и разметить новый тестовый диск с выравниванием по мебибайту?,expanded_catalog_mapping
+q104,catalog_parted,storage,train,Нужен неинтерактивный способ создать раздел в таблице GPT по границам в MiB и проверить оставшееся место.,expanded_catalog_mapping
+q105,catalog_parted,storage,train,Как посмотреть свободные области диска и добавить выровненный раздел GPT из сценария подготовки стенда?,expanded_catalog_mapping
+q106,catalog_ncdu,storage,train,"Заканчивается место, хочу в терминале открыть дерево папок по размеру и проваливаться в самые большие каталоги.",expanded_catalog_mapping
+q107,catalog_ncdu,storage,train,Какая утилита показывает вклад каждого подкаталога в расход диска и даёт интерактивно листать дерево?,expanded_catalog_mapping
+q108,catalog_ncdu,storage,train,Как найти самые тяжёлые вложенные папки через текстовый интерфейс с переходами по каталогам?,expanded_catalog_mapping
+q109,catalog_f3,storage,train,"Как проверить, что пустая USB-флешка действительно вмещает заявленный объём, записав данные и прочитав их обратно?",expanded_catalog_mapping
+q110,catalog_f3,storage,train,"Подозреваю, что контроллер новой флешки завышает ёмкость. Чем на пустом носителе проверить запись по всей доступной области?",expanded_catalog_mapping
+q111,catalog_f3,storage,train,"Нужна проверка поддельного USB-накопителя: заполнить пустую флешку тестовыми файлами и увидеть, какие данные читаются без ошибок.",expanded_catalog_mapping
+q112,catalog_iproute2,network,train,"Чем посмотреть, через какой интерфейс и шлюз Linux отправит пакет к адресу при заданном исходном IP?",expanded_catalog_mapping
+q113,catalog_iproute2,network,train,"У сервера два исходных адреса. Хочу узнать, какой маршрут ядро выберет для конкретной пары адресов, без отправки пакета.",expanded_catalog_mapping
+q114,catalog_iproute2,network,train,Как проверить выбор маршрута и исходящего интерфейса для соединения с заданным источником на многосетевом хосте?,expanded_catalog_mapping
+q115,catalog_mtr,network,train,На маршруте до нашего сервера плавает задержка. Как одним прогоном собрать таблицу задержек и потерь по каждому переходу?,expanded_catalog_mapping
+q116,catalog_mtr,network,train,Нужен отчёт нескольких повторных проб до промежуточных маршрутизаторов с процентом потерь и RTT на каждом участке.,expanded_catalog_mapping
+q117,catalog_mtr,network,train,Как несколько раз измерить путь до хоста и увидеть среднюю задержку и потери отдельно для каждого узла маршрута?,expanded_catalog_mapping
+q118,catalog_wireshark,network,train,"Дамп уже записан. Чем открыть его в графическом интерфейсе, раскрыть поля TLS-рукопожатия и выделить нужный TCP-поток?",expanded_catalog_mapping
+q119,catalog_wireshark,network,train,"Хочу визуально исследовать сохранённый pcap: отфильтровать TLS ClientHello, посмотреть разобранные поля и перейти к связанным пакетам потока.",expanded_catalog_mapping
+q120,catalog_wireshark,network,train,Какая утилита построит дерево полей TLS в сохранённом захвате и позволит мышью отфильтровать один TCP-диалог?,expanded_catalog_mapping
+q121,catalog_nethogs,network,validation,На Linux кто-то занял сеть. Чем посмотреть текущую входящую и исходящую скорость по PID без написания фильтров?,expanded_catalog_mapping
+q122,catalog_nethogs,network,validation,"Хочу увидеть таблицу процессов, которая обновляется в терминале и сортируется по потреблению сетевого трафика.",expanded_catalog_mapping
+q123,catalog_nethogs,network,validation,"Какая CLI показывает прямо сейчас, сколько принимает и передаёт по сети каждый запущенный процесс?",expanded_catalog_mapping
+q124,catalog_iftop,network,test,"Как в терминале посмотреть, какие пары адресов сейчас занимают канал выбранного сетевого интерфейса?",expanded_catalog_mapping
+q125,catalog_iftop,network,test,Трафик на одном интерфейсе вырос. Нужна живая таблица локальных и удалённых пар с текущей скоростью обмена.,expanded_catalog_mapping
+q126,catalog_iftop,network,test,Чем отследить на интерфейсе самые активные разговоры между хостами по входящей и исходящей скорости в текстовом интерфейсе?,expanded_catalog_mapping
+q127,catalog_bmon,network,train,Нужен терминальный график текущей скорости по интерфейсам Linux с деталями счётчиков выбранного интерфейса. Что подойдёт?,expanded_catalog_mapping
+q128,catalog_bmon,network,train,Хочу переключаться между интерфейсами в текстовом окне и видеть график входящего и исходящего потоков и сетевые счётчики.,expanded_catalog_mapping
+q129,catalog_bmon,network,train,Чем посмотреть живые графики пропускной способности отдельно для каждой сетевой карты и рядом сверить её счётчики?,expanded_catalog_mapping
+q130,catalog_vnstat,network,train,Чем собирать постоянную историю объёма трафика по интерфейсу и потом открыть отчёт за прошлый месяц?,expanded_catalog_mapping
+q131,catalog_vnstat,network,train,"Нужно считать переданные и принятые гигабайты по дням и месяцам, чтобы сверять загрузку канала после перезапуска.",expanded_catalog_mapping
+q132,catalog_vnstat,network,train,Как вести историю входящего и исходящего трафика отдельных интерфейсов и получать готовые часовые и месячные итоги?,expanded_catalog_mapping
+q133,catalog_iputils,network,train,"Как из терминала быстро проверить, отвечает ли хост на ICMP Echo, и измерить RTT и долю потерянных пакетов без разбора маршрута?",expanded_catalog_mapping
+q134,catalog_iputils,network,train,Нужно отправить несколько ICMP-проб на один адрес и увидеть задержку и потери по итогам запуска.,expanded_catalog_mapping
+q135,catalog_iputils,network,train,Узел периодически кажется недоступным. Как короткой локальной проверкой снять время ICMP-ответа и процент потерь самого узла?,expanded_catalog_mapping
+q136,catalog_kdig,network,validation,Чем вручную спросить у выбранного DNS-резолвера запись через DNS-over-TLS и посмотреть содержимое его ответа?,expanded_catalog_mapping
+q137,catalog_kdig,network,validation,"Хочу проверить, отвечает ли резолвер по защищённому DNS-транспорту TLS, и увидеть возвращённую A-запись в терминале.",expanded_catalog_mapping
+q138,catalog_kdig,network,validation,Как отправить один пробный DoT-запрос конкретному серверу и разобрать секции DNS-ответа?,expanded_catalog_mapping
+q139,catalog_socat,network,test,Есть локальный сервис в UNIX-сокете со своим протоколом. Как послать ему сырые данные со стандартного ввода и прочитать ответ в терминале?,expanded_catalog_mapping
+q140,catalog_socat,network,test,Нужна утилита для ручного обмена байтами между терминалом и локальным UNIX-сокетом приложения.,expanded_catalog_mapping
+q141,catalog_socat,network,test,Чем подключить stdin и stdout к UNIX-сокету тестового демона для проверки его собственного протокола?,expanded_catalog_mapping
+q142,catalog_nftables,network,train,Как на Linux-шлюзе собственного стенда настроить исходящий NAT для подсети и применить связанный набор правил целиком?,expanded_catalog_mapping
+q143,catalog_nftables,network,train,Нужно включить подмену исходного адреса для трафика из тестовой подсети и атомарно загрузить правила на шлюзе.,expanded_catalog_mapping
+q144,catalog_nftables,network,train,Чем описать маскарадинг исходящих пакетов стенда и применить конфигурацию трансляции адресов одной транзакцией?,expanded_catalog_mapping
+q145,catalog_wireguard_tools,network,train,"На действующем интерфейсе WireGuard нужно узнать последний handshake, адрес и объём передачи для каждого пира. Чем посмотреть?",expanded_catalog_mapping
+q146,catalog_wireguard_tools,network,train,"Как в терминале сверить конечные адреса VPN-пиров WireGuard, время последнего обмена ключами и счётчики по каждому пиру?",expanded_catalog_mapping
+q147,catalog_wireguard_tools,network,train,"Туннель WireGuard настроен. Хочу увидеть, когда каждый участник последний раз прошёл рукопожатие и сколько данных обменял.",expanded_catalog_mapping
+q148,catalog_gdb,debugging,train,Остался ELF core dump от многопоточной C-программы. Чем открыть дамп и сравнить стеки потоков и локальные значения?,expanded_catalog_mapping
+q149,catalog_gdb,debugging,train,"Как после падения Linux-приложения открыть его core вместе с бинарником и посмотреть, где остановились разные потоки?",expanded_catalog_mapping
+q150,catalog_gdb,debugging,train,"Нужна консольная отладка ELF core на Linux с переключением потоков, стеком и чтением локальных переменных.",expanded_catalog_mapping
+q151,catalog_lldb,debugging,train,"Чем подключиться к запущенному нативному C++-процессу Linux, поставить точку останова и вычислить выражение в выбранном кадре?",expanded_catalog_mapping
+q152,catalog_lldb,debugging,train,Хочу прицепиться к тестовому процессу по PID и на остановке проверить значение C++-выражения из контекста текущего кадра.,expanded_catalog_mapping
+q153,catalog_lldb,debugging,train,Как временно остановить работающую C++-программу под отладчиком и интерактивно вычислить выражение с её локальными переменными?,expanded_catalog_mapping
+q154,catalog_delve,debugging,train,"Чем отлаживать Go-сервис, чтобы на точке останова увидеть список goroutine и переменные в выбранной goroutine?",expanded_catalog_mapping
+q155,catalog_delve,debugging,train,"Хочу остановить Go-программу на строке, переключиться между goroutine и посмотреть локальные значения. Что взять?",expanded_catalog_mapping
+q156,catalog_delve,debugging,train,"На тестовом Go-процессе нужно понять, где ждёт нужная goroutine, с её стеком и локальными переменными в отладчике.",expanded_catalog_mapping
+q157,catalog_py_spy,debugging,validation,"Чем снять сэмплы стека уже запущенного сервиса CPython без перезапуска и правок, чтобы понять, какие Python-функции занимают CPU?",expanded_catalog_mapping
+q158,catalog_py_spy,debugging,validation,"На живом Python-процессе выросла загрузка. Нужен профиль именно Python-кадров по PID, который можно собрать без инструментирования кода.",expanded_catalog_mapping
+q159,catalog_py_spy,debugging,validation,"Как извне собрать выборку Python-стеков работающего CPython-процесса и выяснить, в каких функциях он проводит время?",expanded_catalog_mapping
+q160,catalog_valgrind,debugging,test,"Чем на Linux запустить тест нативного приложения и получить один отчёт о чтении за границей, неверном освобождении и утечках памяти?",expanded_catalog_mapping
+q161,catalog_valgrind,debugging,test,"Нужен динамический анализ C++: найти invalid read, ошибочный free и неосвобождённые блоки со стеками в одном тестовом прогоне.",expanded_catalog_mapping
+q162,catalog_valgrind,debugging,test,"Как проверить C-программу на недопустимые обращения к памяти, повторное освобождение и утечки во время запуска?",expanded_catalog_mapping
+q163,catalog_heaptrack,debugging,train,Нужен профиль выделений памяти C++ на Linux с пиком потребления и списком мест с частыми временными аллокациями.,expanded_catalog_mapping
+q164,catalog_heaptrack,debugging,train,"Как за один профиль получить стеки аллокаций, увидеть источник пика кучи и найти объекты, которые сразу освобождаются?",expanded_catalog_mapping
+q165,catalog_heaptrack,debugging,train,"Чем записать профиль вызовов аллокатора и затем разобрать, кто создаёт кратковременные объекты и занимает максимум кучи?",expanded_catalog_mapping
+q166,catalog_ltrace,debugging,train,Хочу увидеть вызовы динамической libc и их аргументы во время запуска приложения. Чем собрать трассу библиотечных функций?,expanded_catalog_mapping
+q167,catalog_ltrace,debugging,train,"Как посмотреть, какие функции из подключённых shared libraries зовёт процесс, включая вызовы, которые не доходят до ядра?",expanded_catalog_mapping
+q168,catalog_ltrace,debugging,train,Нужно проследить вызовы динамических библиотек Linux с отображением аргументов и возвратов в одном запуске.,expanded_catalog_mapping
+q169,catalog_bcc,debugging,train,Как готовой eBPF-утилитой посмотреть гистограмму задержек уже выполняющихся блочных операций отдельно по дискам?,expanded_catalog_mapping
+q170,catalog_bcc,debugging,train,Хочу на работающем Linux-хосте без своего скрипта получить распределение времени обслуживания реального I/O с разделением по устройствам.,expanded_catalog_mapping
+q171,catalog_bcc,debugging,train,Чем собрать гистограммы задержки блочного ввода-вывода для каждого рабочего диска с помощью готового набора проб?,expanded_catalog_mapping
+q172,catalog_rr,debugging,validation,Редкая гонка потоков возникает только при некоторых расписаниях. Чем варьировать расписание при записи и потом повторить именно упавший прогон с обратными шагами?,expanded_catalog_mapping
+q173,catalog_rr,debugging,validation,"Хочу увеличить шанс сбоя, меняя порядок исполнения потоков между попытками, а найденное падение сохранить в трассу для обратной отладки.",expanded_catalog_mapping
+q174,catalog_rr,debugging,validation,Как провести запись многопоточной программы со случайным планированием и позже воспроизвести захваченный сбой с движением назад?,expanded_catalog_mapping
+q175,catalog_pprof,debugging,test,У меня есть профиль CPU Go-сервиса в protobuf. Чем открыть его и посмотреть список горячих функций и граф вызовов без повторного запуска?,expanded_catalog_mapping
+q176,catalog_pprof,debugging,test,Как из готового профильного файла Go получить отчёт по горячим функциям и картину их связей?,expanded_catalog_mapping
+q177,catalog_pprof,debugging,test,Сэмплы CPU уже сохранены в профиль protobuf от Go. Нужно построить табличный отчёт и цепочки вызовов из этого файла.,expanded_catalog_mapping
+q178,catalog_sysdig,debugging,train,"Нужно записать события контейнера на Linux в файл, а позже отфильтровать открытия файлов и обращения к сокетам. Чем это делать?",expanded_catalog_mapping
+q179,catalog_sysdig,debugging,train,Хочу собрать трассу системных событий с контекстом контейнера и пересмотреть её после остановки тестового сервиса.,expanded_catalog_mapping
+q180,catalog_sysdig,debugging,train,Как сохранить поток событий ядра по контейнеру для офлайн-диагностики работы с файлами и сетью?,expanded_catalog_mapping
+q181,catalog_systemtap,debugging,train,"Как поставить трассировочную пробу в нативную программу по файлу и строке, а значение локальной переменной агрегировать скриптом без пересборки?",expanded_catalog_mapping
+q182,catalog_systemtap,debugging,train,Нужно по отладочным символам привязать сбор значений к строке исходника процесса Linux и обрабатывать события небольшим скриптом. Что поддерживает такое?,expanded_catalog_mapping
+q183,catalog_systemtap,debugging,train,"Хочу для запускаемой команды посчитать распределение локальной переменной в конкретной строке C-кода, указав её имя в трассировочном сценарии.",expanded_catalog_mapping
+q184,catalog_sysbench,performance,train,"Нужна готовая синтетическая нагрузка на MySQL с несколькими клиентами, TPS и задержками транзакций. Чем погонять тестовый сервер?",expanded_catalog_mapping
+q185,catalog_sysbench,performance,train,Как без своего теста запустить стандартный OLTP-сценарий и сравнить транзакции в секунду и задержки при разном числе потоков?,expanded_catalog_mapping
+q186,catalog_sysbench,performance,train,Чем быстро прогнать типовую транзакционную нагрузку на тестовой базе MySQL с готовой статистикой по числу транзакций и времени ответа?,expanded_catalog_mapping
+q187,catalog_unixbench,performance,train,"Чем получить один сравнительный индекс Unix-хоста по набору тестов процессов, каналов, системных вызовов и вычислений?",expanded_catalog_mapping
+q188,catalog_unixbench,performance,train,"Нужен стандартный сводный балл по базовым операциям Unix, чтобы сопоставить две машины на одинаковой батарее тестов.",expanded_catalog_mapping
+q189,catalog_unixbench,performance,train,"Как прогнать набор тестов запуска процессов, pipes и системных вызовов и получить общий индекс производительности Unix-системы?",expanded_catalog_mapping
+q190,catalog_phoronix_test_suite,performance,train,"Как на двух машинах повторить один набор профилей разных бенчмарков, поставить нужные инструменты для каждого и сохранить сопоставимые отчёты?",expanded_catalog_mapping
+q191,catalog_phoronix_test_suite,performance,train,"Нужен менеджер тестов, который готовит рабочую нагрузку из профиля, повторно запускает набор и хранит результаты разных стендов для сравнения.",expanded_catalog_mapping
+q192,catalog_phoronix_test_suite,performance,train,"Чем автоматизировать установку и запуск готовых профилей бенчмарков, чтобы потом сравнить отдельно CPU, диск и память на двух конфигурациях?",expanded_catalog_mapping
+q193,catalog_lmbench,performance,validation,"Как измерить микрозадержки пустого системного вызова, переключения контекста и обращения к памяти на Unix-хосте?",expanded_catalog_mapping
+q194,catalog_lmbench,performance,validation,"Нужна батарея микротестов для времени операций ОС и скорости памяти: интересуют короткие syscalls, контекстные переключения и память.",expanded_catalog_mapping
+q195,catalog_lmbench,performance,validation,"Чем сравнить два стенда по задержке системного вызова и смены контекста, добавив тест пропускной способности памяти?",expanded_catalog_mapping
+q196,catalog_intel_pcm,performance,test,Как посмотреть пропускную способность каналов памяти и расход энергии процессора Intel под рабочей нагрузкой?,expanded_catalog_mapping
+q197,catalog_intel_pcm,performance,test,Нужны аппаратные показатели обмена с DRAM и потребления энергии пакета на сервере Intel,expanded_catalog_mapping
+q198,catalog_intel_pcm,performance,test,Чем наблюдать загрузку памяти по каналам и энергетические счётчики поддерживаемого процессора Intel?,expanded_catalog_mapping
+q199,catalog_likwid,performance,train,Нужно увидеть соответствие аппаратных потоков ядрам и сокетам вместе с уровнями кэша и NUMA доменами,expanded_catalog_mapping
+q200,catalog_likwid,performance,train,Как получить топологию процессора Linux с распределением потоков по кэшам и NUMA узлам?,expanded_catalog_mapping
+q201,catalog_likwid,performance,train,Перед привязкой вычислительных потоков хочу посмотреть сокеты ядра общие кэши и NUMA топологию машины,expanded_catalog_mapping
+q202,catalog_stressapptest,performance,train,Нужно нагрузить оперативную память случайными копированиями с проверкой целостности данных и параллельным дисковым IO,expanded_catalog_mapping
+q203,catalog_stressapptest,performance,train,Как проверить ошибки памяти под интенсивным обменом между CPU RAM и диском с контролем скопированных блоков?,expanded_catalog_mapping
+q204,catalog_stressapptest,performance,train,Хочу воспроизвести нестабильность памяти многопоточным копированием и дисковыми чтениями с проверкой содержимого,expanded_catalog_mapping
+q205,catalog_google_benchmark,performance,train,Как встроить в C++ тест повторного измерения времени функции для нескольких размеров входных данных?,expanded_catalog_mapping
+q206,catalog_google_benchmark,performance,train,Нужна библиотека C++ для микробенчмарков функций с повторами и сравнением разных размеров задачи,expanded_catalog_mapping
+q207,catalog_google_benchmark,performance,train,Хочу измерять небольшие C++ функции внутри программы и повторять замеры на наборах аргументов,expanded_catalog_mapping
+q208,catalog_criterion_rs,performance,validation,Как в Rust сравнивать микробенчмарки функций между версиями и обнаруживать статистически значимое замедление?,expanded_catalog_mapping
+q209,catalog_criterion_rs,performance,validation,Нужна библиотека Rust с повторными измерениями и статистическим анализом изменения скорости функции после правки,expanded_catalog_mapping
+q210,catalog_criterion_rs,performance,validation,Хочу проверять регрессию производительности Rust кода относительно предыдущего прогона и видеть статистику различий,expanded_catalog_mapping
+q211,catalog_nanobench,performance,test,Нужен микробенчмарк короткой операции C++ с подключением библиотеки одним заголовочным файлом,expanded_catalog_mapping
+q212,catalog_nanobench,performance,test,Как многократно измерять маленький участок C++ кода без сборки отдельной библиотеки тестирования?,expanded_catalog_mapping
+q213,catalog_nanobench,performance,test,Хочу добавить в C++ проект один header и получить статистику времени очень коротких операций,expanded_catalog_mapping
+q214,catalog_collectd,monitoring,train,Чем периодически собирать системные метрики плагинами и записывать их в локальные RRD файлы?,expanded_catalog_mapping
+q215,catalog_collectd,monitoring,train,Нужен фоновый сбор CPU памяти и дисковых показателей с плагинным выводом в RRD хранилище,expanded_catalog_mapping
+q216,catalog_collectd,monitoring,train,Как организовать плагинный сбор показателей Linux с сохранением значений в round robin базах?,expanded_catalog_mapping
+q217,catalog_netdata,monitoring,train,Нужно сразу видеть в браузере живые метрики хоста и контейнеров без ручной сборки всех панелей,expanded_catalog_mapping
+q218,catalog_netdata,monitoring,train,Как получить готовый веб обзор загрузки сервера и его контейнеров с частым обновлением показателей?,expanded_catalog_mapping
+q219,catalog_netdata,monitoring,train,Хочу после установки агента открыть живые графики CPU памяти дисков и контейнеров на одном узле,expanded_catalog_mapping
+q220,catalog_telegraf,monitoring,train,Нужен агент метрик с TOML настройкой входных плагинов обработки значений и отправки в разные хранилища,expanded_catalog_mapping
+q221,catalog_telegraf,monitoring,train,Как собрать показатели несколькими входными плагинами обработать их и экспортировать по TOML конфигурации?,expanded_catalog_mapping
+q222,catalog_telegraf,monitoring,train,Хочу описать в TOML цепочку сбора преобразования и выгрузки метрик одним агентом,expanded_catalog_mapping
+q223,catalog_zabbix,monitoring,validation,Нужен центральный мониторинг серверов с шаблонами проверок триггерами проблем и историей уведомлений в веб интерфейсе,expanded_catalog_mapping
+q224,catalog_zabbix,monitoring,validation,Как настроить наблюдение за группой хостов по шаблонам и получать события при превышении порогов?,expanded_catalog_mapping
+q225,catalog_zabbix,monitoring,validation,Хочу централизованно отслеживать состояние серверов и сервисов через шаблоны и триггеры с уведомлениями,expanded_catalog_mapping
+q226,catalog_nagios_core,monitoring,test,Чем по расписанию запускать внешние плагины проверок хостов и сервисов с состояниями OK WARNING CRITICAL?,expanded_catalog_mapping
+q227,catalog_nagios_core,monitoring,test,Нужен центральный планировщик сервисных проверок через плагины и отправка уведомлений об изменении состояния,expanded_catalog_mapping
+q228,catalog_nagios_core,monitoring,test,Как выполнять проверки доступности внешними плагинами и вести историю состояний и уведомлений по сервисам?,expanded_catalog_mapping
+q229,catalog_victoriametrics,monitoring,train,Нужно принимать remote_write от нескольких сборщиков метрик и хранить временные ряды для запросов PromQL,expanded_catalog_mapping
+q230,catalog_victoriametrics,monitoring,train,Как организовать единое хранилище временных рядов с приёмом remote_write и совместимыми PromQL запросами?,expanded_catalog_mapping
+q231,catalog_victoriametrics,monitoring,train,Хочу объединить потоки метрик в сервере временных рядов с API remote_write и поиском на PromQL,expanded_catalog_mapping
+q232,catalog_otel_collector,monitoring,train,Нужен единый приёмник OTLP для трассировок метрик и логов с обработкой и пересылкой в разные backend системы,expanded_catalog_mapping
+q233,catalog_otel_collector,monitoring,train,Как собрать traces metrics logs в одном конвейере и перенаправить телеметрию разным получателям?,expanded_catalog_mapping
+q234,catalog_otel_collector,monitoring,train,Хочу принимать по OTLP три типа телеметрии преобразовывать и отправлять их дальше одним коллектором,expanded_catalog_mapping
+q235,catalog_alertmanager,monitoring,train,Как группировать и дедуплицировать уже сформированные оповещения перед отправкой разным дежурным?,expanded_catalog_mapping
+q236,catalog_alertmanager,monitoring,train,Нужна маршрутизация потока alerts с подавлением повторов группировкой и временным отключением уведомлений,expanded_catalog_mapping
+q237,catalog_alertmanager,monitoring,train,Хочу убрать дубли тревог сгруппировать связанные события и направлять уведомления нужным получателям,expanded_catalog_mapping
+q238,catalog_blackbox_exporter,monitoring,validation,Как регулярно проверять HTTP DNS и TCP доступность извне и отдавать результаты в формате метрик для scrape?,expanded_catalog_mapping
+q239,catalog_blackbox_exporter,monitoring,validation,Нужен exporter активных проб доступности HTTP TCP DNS с показателями успешности и длительности проверки,expanded_catalog_mapping
+q240,catalog_blackbox_exporter,monitoring,validation,Хочу наблюдать внешнюю доступность сервисов активными HTTP и DNS пробами через endpoint метрик,expanded_catalog_mapping
+q241,catalog_cadvisor,monitoring,test,Чем собирать CPU память и сетевое использование отдельно для каждого контейнера на Linux узле и экспортировать метрики?,expanded_catalog_mapping
+q242,catalog_cadvisor,monitoring,test,Нужен daemon наблюдения за ресурсами запущенных контейнеров с отдельной статистикой по каждому,expanded_catalog_mapping
+q243,catalog_cadvisor,monitoring,test,Как получить историю расхода ресурсов и сетевые счётчики работающих контейнеров на одном хосте?,expanded_catalog_mapping
+q244,catalog_glances,monitoring,train,Нужен один терминальный экран с CPU памятью дисками сетью и наиболее активными процессами Linux,expanded_catalog_mapping
+q245,catalog_glances,monitoring,train,Как быстро посмотреть в консоли все основные ресурсы хоста включая дисковый IO и сетевой обмен?,expanded_catalog_mapping
+q246,catalog_glances,monitoring,train,Хочу открыть системный обзор в терминале и одновременно видеть процессы память CPU диски и сеть,expanded_catalog_mapping
+q247,catalog_sysstat,monitoring,train,Как собирать ежедневную историю CPU памяти и дискового IO и затем выгружать архив системной активности в CSV?,expanded_catalog_mapping
+q248,catalog_sysstat,monitoring,train,Нужна запись системной статистики Linux в суточные файлы с последующим табличным отчётом по CPU и дискам,expanded_catalog_mapping
+q249,catalog_sysstat,monitoring,train,Хочу разобрать архив нагрузки хоста за вчера и экспортировать сохранённые показатели в CSV без централизованного сервера,expanded_catalog_mapping
+q250,catalog_atop,monitoring,train,Как после инцидента посмотреть из локального архива какие процессы грузили CPU память и диск включая завершившиеся?,expanded_catalog_mapping
+q251,catalog_atop,monitoring,train,Нужна история потребления ресурсов по процессам Linux чтобы расследовать всплеск уже после завершения виновника,expanded_catalog_mapping
+q252,catalog_atop,monitoring,train,Хочу открыть записанные интервалы системной нагрузки и увидеть в них ресурсное потребление ушедших процессов,expanded_catalog_mapping
+q253,catalog_monit,monitoring,validation,Чем следить за локальным процессом и автоматически перезапускать его если проверки работоспособности не проходят?,expanded_catalog_mapping
+q254,catalog_monit,monitoring,validation,Нужен watchdog сервиса с периодическими проверками и автоматическим восстановлением по правилам,expanded_catalog_mapping
+q255,catalog_monit,monitoring,validation,Как настроить наблюдение за локальной службой с уведомлением и запуском восстановления при сбое?,expanded_catalog_mapping
+q256,catalog_httpie,http,train,Нужен удобный терминальный HTTP клиент для JSON с сохранением cookies и авторизации между вызовами,expanded_catalog_mapping
+q257,catalog_httpie,http,train,Как отправлять запросы к JSON API и повторно использовать сохранённую HTTP сессию из терминала?,expanded_catalog_mapping
+q258,catalog_httpie,http,train,Хочу видеть читаемый JSON и заголовки ответа а параметры авторизации и cookies сохранять между запросами,expanded_catalog_mapping
+q259,catalog_wget,http,train,Как рекурсивно скачать статический сайт с изображениями и стилями и переделать ссылки для просмотра без сети?,expanded_catalog_mapping
+q260,catalog_wget,http,train,Нужно сделать локальное зеркало HTML документации вместе с ресурсами и рабочими относительными ссылками,expanded_catalog_mapping
+q261,catalog_wget,http,train,Хочу сохранить дерево страниц сайта и связанные CSS картинки чтобы читать копию офлайн,expanded_catalog_mapping
+q262,catalog_xh,http,train,Как передать поля типизированного JSON короткими аргументами HTTP клиента и сразу увидеть форматированный ответ?,expanded_catalog_mapping
+q263,catalog_xh,http,train,Нужен консольный HTTP запрос с JSON полями без ручного написания всего тела и с читаемым выводом,expanded_catalog_mapping
+q264,catalog_xh,http,train,Хочу быстро задать строковые и числовые поля POST запроса в командной строке и проверить JSON ответ,expanded_catalog_mapping
+q265,catalog_hurl,http,validation,Нужно хранить цепочку HTTP запросов в простом текстовом файле извлекать токен и проверять поля ответа,expanded_catalog_mapping
+q266,catalog_hurl,http,validation,Как выполнить текстовый сценарий запросов с передачей значения из ответа в следующий запрос и assertions?,expanded_catalog_mapping
+q267,catalog_hurl,http,validation,Хочу запускать файл HTTP проверок который сначала получает токен затем использует его и проверяет JSON,expanded_catalog_mapping
+q268,catalog_jmeter,http,test,Как в графическом редакторе собрать HTTP план нагрузки с группами пользователей и записью сценария без написания кода?,expanded_catalog_mapping
+q269,catalog_jmeter,http,test,Нужен визуальный редактор серверного нагрузочного теста с группами потоков и записью действий браузера,expanded_catalog_mapping
+q270,catalog_jmeter,http,test,Хочу создать и отладить план HTTP нагрузки через GUI затем запускать этот план автоматически,expanded_catalog_mapping
+q271,catalog_k6,http,train,Нужен нагрузочный сценарий на JavaScript с ростом виртуальных пользователей и проверкой порога p95 в CI,expanded_catalog_mapping
+q272,catalog_k6,http,train,Как описать HTTP нагрузку JavaScript кодом и завершать проверку неуспехом при нарушении порога задержки?,expanded_catalog_mapping
+q273,catalog_k6,http,train,Хочу моделировать HTTP пользователей в JavaScript и автоматически проверять percentile latency по заданному SLO,expanded_catalog_mapping
+q274,catalog_vegeta,http,train,Как из текстового списка разных HTTP адресов поддерживать заданное число запросов в секунду и получить отчёт задержек?,expanded_catalog_mapping
+q275,catalog_vegeta,http,train,Нужен готовый CLI тест который читает несколько HTTP целей из файла и поддерживает установленный QPS,expanded_catalog_mapping
+q276,catalog_vegeta,http,train,Хочу подать файл HTTP запросов на постоянную частоту отправки и затем посмотреть перцентили и ошибки,expanded_catalog_mapping
+q277,catalog_autocannon,http,train,Как встроить HTTP нагрузочный тест в Node.js программу и управлять соединениями и pipelining через JavaScript API?,expanded_catalog_mapping
+q278,catalog_autocannon,http,train,Нужна библиотека для Node.js которая создаёт HTTP нагрузку с несколькими соединениями и конвейеризацией запросов,expanded_catalog_mapping
+q279,catalog_autocannon,http,train,Хочу из JavaScript кода Node запускать HTTP benchmark с настроенным concurrency и глубиной pipeline,expanded_catalog_mapping
+q280,catalog_apachebench,http,validation,Нужно одной командой отправить тысячу HTTP запросов к одному URL с двадцатью одновременными соединениями,expanded_catalog_mapping
+q281,catalog_apachebench,http,validation,Как без сценарного файла выполнить фиксированное число HTTP запросов с заданным concurrency и получить RPS?,expanded_catalog_mapping
+q282,catalog_apachebench,http,validation,Хочу простой CLI замер одного HTTP endpoint с ограничением общего количества запросов и числа соединений,expanded_catalog_mapping
+q283,catalog_gatling,http,test,Как описать HTTP пользовательский путь в Java DSL с сессиями проверками ответов и постепенным добавлением пользователей?,expanded_catalog_mapping
+q284,catalog_gatling,http,test,Нужен нагрузочный сценарий на JVM где цепочка HTTP действий и рост числа виртуальных пользователей заданы кодом Java,expanded_catalog_mapping
+q285,catalog_gatling,http,test,Хочу версионировать Java сценарий HTTP нагрузки с состоянием сессии проверками и профилем прихода пользователей,expanded_catalog_mapping
+q286,catalog_locust,http,train,Как писать поведение HTTP пользователей на Python с ветвлениями ожиданием и использованием обычных Python библиотек?,expanded_catalog_mapping
+q287,catalog_locust,http,train,Нужен нагрузочный тест API где сценарии пользователей это Python функции с циклами и паузами,expanded_catalog_mapping
+q288,catalog_locust,http,train,Хочу моделировать HTTP нагрузку Python кодом и видеть throughput ошибки и задержки по запросам,expanded_catalog_mapping
+q289,catalog_fortio,http,train,Нужен готовый CLI нагрузочный замер gRPC health сервиса с заданной частотой запросов и гистограммой задержек,expanded_catalog_mapping
+q290,catalog_fortio,http,train,Как нагрузить gRPC проверку здоровья без написания сценария и увидеть распределение времени ответа?,expanded_catalog_mapping
+q291,catalog_fortio,http,train,Хочу запустить фиксированную QPS нагрузку на gRPC health endpoint и сохранить latency histogram,expanded_catalog_mapping
+q292,catalog_kubectl,platform,train,Как посмотреть состояние Deployment и его подов в Kubernetes затем изменить число реплик существующего приложения?,expanded_catalog_mapping
+q293,catalog_kubectl,platform,train,Нужна утилита для просмотра объектов кластера и изменения replicas у развёрнутого Deployment,expanded_catalog_mapping
+q294,catalog_kubectl,platform,train,Хочу проверить состояние подов Kubernetes и масштабировать текущий Deployment до нужного числа экземпляров,expanded_catalog_mapping
+q295,catalog_helm,platform,train,Как устанавливать Kubernetes приложение из chart пакета хранить версии релиза и откатывать неудачное обновление?,expanded_catalog_mapping
+q296,catalog_helm,platform,train,Нужен пакетный менеджер Kubernetes с параметрами установки upgrade и возвратом к предыдущему релизу,expanded_catalog_mapping
+q297,catalog_helm,platform,train,Хочу развернуть приложение из набора chart шаблонов и затем обновлять или откатывать весь релиз,expanded_catalog_mapping
+q298,catalog_docker_cli,platform,train,Как собрать контейнерный образ из файла сборки запустить его локально и посмотреть логи контейнера?,expanded_catalog_mapping
+q299,catalog_docker_cli,platform,train,Нужен CLI для сборки образа запуска контейнера и управления его остановкой и журналом,expanded_catalog_mapping
+q300,catalog_docker_cli,platform,train,Хочу локально собрать образ приложения создать из него контейнер и проверить stdout процесса,expanded_catalog_mapping
+q301,catalog_podman,platform,validation,Как запускать OCI контейнеры обычным пользователем без постоянно работающего привилегированного daemon?,expanded_catalog_mapping
+q302,catalog_podman,platform,validation,Нужен rootless запуск контейнера на Linux с управлением образом без отдельного фонового демона,expanded_catalog_mapping
+q303,catalog_podman,platform,validation,Хочу собирать и запускать OCI контейнеры от непривилегированного пользователя в daemonless режиме,expanded_catalog_mapping
+q304,catalog_ansible,platform,test,Как по SSH привести группу серверов к одинаковой конфигурации пакетов файлов и сервисов по inventory и YAML сценарию?,expanded_catalog_mapping
+q305,catalog_ansible,platform,test,Нужна автоматизация настройки нескольких хостов без установки агента с идемпотентными задачами по SSH,expanded_catalog_mapping
+q306,catalog_ansible,platform,test,Хочу описать установку пакетов конфиги и запуск служб один раз и повторять это на группе серверов,expanded_catalog_mapping
+q307,catalog_terraform,platform,train,Как описать облачную инфраструктуру кодом увидеть план создания изменения и удаления ресурсов перед применением?,expanded_catalog_mapping
+q308,catalog_terraform,platform,train,Нужен инструмент инфраструктуры с провайдерами состоянием и предварительным планом изменений виртуальных машин и сети,expanded_catalog_mapping
+q309,catalog_terraform,platform,train,Хочу версионировать описание ресурсов облака и согласовывать вычисленный план перед приведением инфраструктуры к нему,expanded_catalog_mapping
+q310,catalog_packer,platform,train,Как воспроизводимо собирать одинаково настроенные образы виртуальных машин для разных платформ из одного шаблона?,expanded_catalog_mapping
+q311,catalog_packer,platform,train,Нужен конвейер создания готовых VM images с одинаковым набором ПО для облака и локального гипервизора,expanded_catalog_mapping
+q312,catalog_packer,platform,train,Хочу автоматизировать подготовку базового образа виртуальной машины под несколько целевых платформ,expanded_catalog_mapping
+q313,catalog_k9s,platform,train,Как интерактивно просматривать поды и события Kubernetes в терминальном интерфейсе и быстро открывать логи?,expanded_catalog_mapping
+q314,catalog_k9s,platform,train,Нужен TUI для переключения между ресурсами namespaces кластера и просмотра журналов подов,expanded_catalog_mapping
+q315,catalog_k9s,platform,train,Хочу исследовать Kubernetes кластер из одного терминального экрана с навигацией по объектам и логам,expanded_catalog_mapping
+q316,catalog_just,platform,validation,Как хранить проектные команды как именованные рецепты с параметрами и зависимостями и запускать их одной командой?,expanded_catalog_mapping
+q317,catalog_just,platform,validation,Нужен простой исполнитель повторяемых задач проекта с рецептами для сборки проверки и запуска,expanded_catalog_mapping
+q318,catalog_just,platform,validation,Хочу описать команды разработки в одном файле давать им имена и запускать рецепты с аргументами,expanded_catalog_mapping
+q319,git_secret_detection,debugging,validation,Нужно найти случайно закоммиченные API ключи и пароли во всей истории Git репозитория,expanded_catalog_mapping
+q320,git_secret_detection,debugging,validation,Чем просканировать все старые коммиты проекта на утечки токенов доступа и приватных ключей,expanded_catalog_mapping
+q321,git_secret_detection,debugging,validation,Хочу проверить Git историю на секреты и получить отчёт с файлами и хешами коммитов,expanded_catalog_mapping
+q322,http_waf_enforcement,http,validation,Нужно терминировать HTTPS и проверять HTTP body правилами OWASP CRS для блокировки SQL injection,expanded_catalog_mapping
+q323,http_waf_enforcement,http,validation,Чем поставить перед приложением WAF который расшифрует TLS и заблокирует XSS в теле HTTP запросов,expanded_catalog_mapping
+q324,http_waf_enforcement,http,validation,Хочу фильтровать содержимое входящих HTTPS запросов веб файрволом с TLS termination и правилами против SQL injection,expanded_catalog_mapping
+q325,audio_transcription,other,validation,Нужно преобразовать аудиозапись совещания в русский текст с разбивкой по говорящим,expanded_catalog_mapping
+q326,audio_transcription,other,validation,Чем автоматически расшифровать речь из WAV файла и отметить время каждой реплики,expanded_catalog_mapping
+q327,audio_transcription,other,validation,Хочу получить текстовую стенограмму разговора из звуковой записи,expanded_catalog_mapping
+q328,mechanical_cad,other,validation,Нужно построить параметрическую 3D модель механической детали и экспортировать STEP,expanded_catalog_mapping
+q329,mechanical_cad,other,validation,Чем задать размеры и зависимости эскиза чтобы получить твердотельную модель детали,expanded_catalog_mapping
+q330,mechanical_cad,other,validation,Хочу спроектировать корпус устройства как CAD модель для последующего изготовления,expanded_catalog_mapping
+q331,cxx_static_analysis,debugging,test,Нужно статически проверить C++ исходники на разыменование нулевого указателя без запуска программы,expanded_catalog_mapping
+q332,cxx_static_analysis,debugging,test,Чем найти возможное использование неинициализированных переменных в C коде только по исходникам,expanded_catalog_mapping
+q333,cxx_static_analysis,debugging,test,Хочу провести статический анализ путей выполнения C и C++ проекта без выполнения бинарника,expanded_catalog_mapping
+q334,hardware_raid_management,storage,test,Нужно создать аппаратный RAID 6 на контроллере MegaRAID и задать политику его кэша,expanded_catalog_mapping
+q335,hardware_raid_management,storage,test,Чем управлять физическими дисками и логическими массивами в прошивке контроллера MegaRAID,expanded_catalog_mapping
+q336,hardware_raid_management,storage,test,Хочу добавить диски к аппаратному RAID массиву и изменить настройки контроллера MegaRAID,expanded_catalog_mapping
+q337,document_translation,other,test,Нужно автоматически перевести русскую техническую инструкцию на немецкий язык,expanded_catalog_mapping
+q338,document_translation,other,test,Чем получить машинный перевод текста документа между английским и русским,expanded_catalog_mapping
+q339,document_translation,other,test,Хочу перевести руководство пользователя на другой язык сохранив смысл технических терминов,expanded_catalog_mapping
+q340,pcb_layout_design,other,test,Нужно нарисовать электрическую схему платы и выполнить разводку печатных дорожек,expanded_catalog_mapping
+q341,pcb_layout_design,other,test,Чем разместить электронные компоненты на PCB и проверить правила расстояний между дорожками,expanded_catalog_mapping
+q342,pcb_layout_design,other,test,Хочу подготовить Gerber файлы печатной платы после трассировки электрических соединений,expanded_catalog_mapping
